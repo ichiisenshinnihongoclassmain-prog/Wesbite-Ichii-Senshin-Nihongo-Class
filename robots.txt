@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/sitemap.xml
