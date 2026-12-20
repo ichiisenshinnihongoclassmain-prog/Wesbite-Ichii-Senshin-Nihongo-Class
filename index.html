@@ -1405,7 +1405,7 @@
 
   <script>
     (function () {
-      const API_URL = 'https://script.google.com/macros/s/AKfycbxEuk4KsEvWrfuFyw4ujfLfaoyvA8aNW5V6FNk0OhmTWexiO4MqQJxX3c4lDSqwL7_V/exec';
+      const API_URL = 'https://script.google.com/macros/s/AKfycbwYBLZovcgpC-do21G82QJ394flctrrtsUdMyoNFiP8Hy61BQH3ssKBCd1qc2d5fsXY0Q/exec';
 
       // Helper: Contoh kosakata N5–N1 (dari list database website saja; rata tengah; klik -> pindah ke Moji Goi)
       function loadKanjiVocabByLevel(ch, targetId) {
@@ -1649,11 +1649,11 @@
 
         // Mondai 1 (漢字読み): bold + underline pada kata dalam 「...」
         if (!isPassage && j.includes('漢字読み')) {
-          out = out.replace(/「([^」]+)」/g, '「<span class="jlpt-bold-ul">$1</span>」');
+          out = out.replace(/「([^」]+)」/g, '<span class="jlpt-bold-ul">$1</span>');
         }
         // Mondai 2 (表記) & Mondai 5 (言い換え類義): underline saja
         else if (!isPassage && (j.includes('表記') || j.includes('言い換え'))) {
-          out = out.replace(/「([^」]+)」/g, '「<span class="jlpt-ul">$1</span>」');
+          out = out.replace(/「([^」]+)」/g, '<span class="jlpt-ul">$1</span>');
         }
 
         // Mondai 3 (語形成), 4 (文脈規定), 7 (文法形式の判断): kurung rumpang rapi
@@ -1681,17 +1681,45 @@
         return out;
       }
 
-      function formatPenjelasanHtml(raw) {
+      function formatBacaanHtml(raw) {
         if (!raw) return '';
-        const cleaned = String(raw).replace(/\*\*/g, '').replace(/^\s*\*\s*/gm, '');
-        const lines = cleaned.split(/\r?\n/);
+        const lines = String(raw).replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
         return lines.map(line => {
           const t = line.trim();
-          if (!t) return '<div style="height:6px;"></div>';
-          if (/^(?:\d+\s*答え|🗺️|🔗)/.test(t)) return '<div class="exp-head">' + formatJpText(t) + '</div>';
-          if (/^(?:[1-4]：|•|Langkah\s)/i.test(t)) return '<div class="exp-sub">' + formatJpText(t) + '</div>';
-          const formatted = formatJpText(t).replace(/^((?:🔍|💡|🔗|❌|📍|🧠|✅)\s*[^:：]+[:：]|(?:Yomikata|Berasal dari Kanji|Derived from Kanji|Pemahaman Absurd[^:]*|コロケーション|慣用句|Trik Pra-Baca[^:]*|Peta Paragraf[^:]*)[:：])/i, '<strong>$1</strong>');
-          return '<div>' + formatted + '</div>';
+          if (!t) return '<div style="height:10px;"></div>';
+          // Label teks perbandingan Dokkai (A / B / ① / ②) sebagai badge rapi
+          if (/^(?:[A-D]|[①②③④])$/.test(t)) {
+            return '<div style="display:inline-block;margin:10px 0 4px;padding:1px 10px;border-radius:6px;background:#0f172a;color:#ffffff;font-weight:800;font-size:0.88rem;line-height:1.5;">' + escHtml(t) + '</div>';
+          }
+          return '<p style="margin:0 0 8px 0;text-align:justify;line-height:1.95;">' + formatJpText(t) + '</p>';
+        }).join('');
+      }
+
+      function formatPenjelasanHtml(raw) {
+        if (!raw) return '';
+        // Normalisasi baris: pisah "| 2：" / "| 3：" / "| 4：" agar pengecoh mudah dibaca
+        const normalized = String(raw)
+          .replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+          .replace(/\*\*/g, '')
+          .replace(/\s*\|\s*(?=[1-4]：|Soal\s*2\s*=)/g, '\n  • ');
+        const lines = normalized.split('\n');
+        return lines.map(line => {
+          const indent = (line.match(/^\s+/) || [''])[0].length;
+          const isBullet = /^\s*[\*\-•]\s+/.test(line);
+          const t = line.replace(/^\s*[\*\-•]\s+/, '').trim();
+          if (!t) return '<div style="height:8px;"></div>';
+          if (/^(?:\d+[\s　]+答え|🗺️|🔗)/.test(t)) {
+            return '<div class="exp-head" style="margin-top:8px;">' + formatJpText(t) + '</div>';
+          }
+          const styled = formatJpText(t).replace(
+            /^((?:🔍|💡|🔗|❌|📍|🧠|✅)\s*[^:：]+[:：]|(?:Langkah\s*\d+[^:：]*|Sikap\s*&amp;\s*Sinyal[^:：]*|Titik\s*Temu[^:：]*|Titik\s*Beda[^:：]*|Yomikata|Berasal dari Kanji|Derived from Kanji|Pemahaman Absurd[^:：]*|コロケーション|慣用句|Trik Pra-Baca[^:：]*|Peta Paragraf[^:：]*)[:：])/i,
+            '<strong>$1</strong>'
+          );
+          if (isBullet || /^[1-4]：/.test(t)) {
+            const padLeft = indent >= 2 ? 22 : 12;
+            return '<div class="exp-sub" style="padding-left:' + padLeft + 'px;margin:2px 0;line-height:1.65;">• ' + styled + '</div>';
+          }
+          return '<div style="margin:2px 0;line-height:1.68;">' + styled + '</div>';
         }).join('');
       }
 
@@ -1850,7 +1878,7 @@
           const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
           const picked = answers[idx];
           const kunci = String(q.Kunci || '').trim();
-          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3">${formatJpText(q.Bacaan)}</div>` : '';
+          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3" style="white-space:normal;">${formatBacaanHtml(q.Bacaan)}</div>` : '';
           box.innerHTML = `
             <div class="p-4 sm:p-5 rounded-xl surface-soft space-y-3">
               <div class="flex items-center justify-between text-xs text-muted-theme">
@@ -2367,7 +2395,7 @@
           const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
           const picked = answers[idx];
           const kunci = String(q.Kunci || '').trim();
-          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3">${formatJpText(q.Bacaan)}</div>` : '';
+          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3" style="white-space:normal;">${formatBacaanHtml(q.Bacaan)}</div>` : '';
           box.innerHTML = `
             <div class="p-4 sm:p-5 rounded-xl surface-soft space-y-3">
               <div class="flex items-center justify-between text-xs text-muted-theme">
@@ -2377,7 +2405,7 @@
               ${bacaanHtml}
               <div class="jp-paper text-sm sm:text-base leading-relaxed">
                 <span class="jlpt-qno">問${idx + 1}</span>
-                <span>${formatJpText(q.Pertanyaan || '')}</span>
+                <span>${formatJlptText(q.Pertanyaan || '', q.Jenis_Mondai, false)}</span>
               </div>
               <div class="space-y-2">
                 ${opts.map((opt, i) => {
@@ -3396,7 +3424,7 @@
           <div class="text-xs font-bold mb-3" style="color: var(--accent);">${escHtml(q.Bagian || '')} — ${escHtml(q.Jenis_Mondai || '')}</div>
           <div class="jp-paper text-base sm:text-lg leading-relaxed mb-4">
             <span class="jlpt-qno">問${currentQIdx + 1}</span>
-            <span>${formatJpText(q.Pertanyaan || '')}</span>
+            <span>${formatJlptText(q.Pertanyaan || '', q.Jenis_Mondai, false)}</span>
           </div>
           <div class="space-y-2">
             ${opts.map((opt, idx) => {
@@ -3548,7 +3576,7 @@
               <div class="p-5 rounded-2xl surface-card border notranslate" translate="no" style="border-color: ${ok ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)'};">
                 <div class="font-bold text-sm mb-2">${ok ? '✅' : '❌'} 問${idx + 1} (${escHtml(q.Bagian || '')}${q.Jenis_Mondai ? ' — ' + escHtml(q.Jenis_Mondai) : ''}) — Jawaban Anda: ${escHtml(ans)} | Kunci: ${escHtml(q.Kunci || '-')}</div>
                 ${q.Bacaan ? `<div class="wacana-box jp-paper text-xs mb-2">${formatJpText(q.Bacaan)}</div>` : ''}
-                <div class="jp-paper text-sm mb-2">${formatJpText(q.Pertanyaan || '')}</div>
+                <div class="jp-paper text-sm mb-2">${formatJlptText(q.Pertanyaan || '', q.Jenis_Mondai, false)}</div>
                 <div class="exp-box">${formatPenjelasanHtml(q.Penjelasan || q.Pembahasan || '')}</div>
               </div>`;
           }).join('');
