@@ -1479,15 +1479,6 @@
           });
 
           let apiInfo = null;
-          // Muat Flashcard 4.500+ kata di background agar tidak memperlambat tampilan awal
-        fetch(API_URL + '?action=getKanjiFlashcards').then(r => r.json()).then(resFc => {
-          if (resFc && resFc.ok && resFc.flashcards) {
-            flashcardBank = resFc.flashcards;
-            shuffleAllFlashcards();
-            currentFcIdx = 0;
-            renderFlashcard();
-          }
-        }).catch(() => {});
         try {
             const resp = await fetch('https://kanjiapi.dev/v1/kanji/' + encodeURIComponent(ch));
             if (resp.ok) apiInfo = await resp.json();
@@ -3812,6 +3803,15 @@
 
       async function loadInitialData() {
         loadSavedEmails();
+        // Muat Flashcard 4.500+ kata secara paralel di background agar tidak memperlambat tampilan awal
+        fetch(API_URL + '?action=getKanjiFlashcards').then(r => r.json()).then(resFc => {
+          if (resFc && resFc.ok && resFc.flashcards) {
+            flashcardBank = resFc.flashcards;
+            shuffleAllFlashcards();
+            currentFcIdx = 0;
+            renderFlashcard();
+          }
+        }).catch(() => {});
         try {
           const [resExam, resFc, resTree, resBunpou, resLinks] = await Promise.all([
             fetch(API_URL + '?action=getExamData').then(r => r.json()).catch(() => null),
