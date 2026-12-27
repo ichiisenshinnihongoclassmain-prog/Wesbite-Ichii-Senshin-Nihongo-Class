@@ -1949,10 +1949,51 @@
 
       el('qmodal-meta').textContent = `JLPT ${state.level} • Part ${state.part} • ${item.dm} ${item.name}`;
       el('qmodal-title').textContent = `Soal No. ${q}`;
-      el('qmodal-body').textContent =
-        `[${item.dm} — ${item.name} • Nomor ${q}]
-` +
-        `Teks soal resmi JLPT ${state.level} Part ${state.part} akan tampil di sini setelah file soal dihubungkan. Pilih jawaban Anda di bawah ini.`;
+
+      const liveKey = `${state.level}-${String(state.part).padStart(2, '0')}`;
+      const livePkg = window.ISNC_LIVE_CBT && window.ISNC_LIVE_CBT[liveKey];
+      const normJenis = s => String(s || '').replace(/\s+/g, '').trim();
+      const targetJenis = normJenis(item.name);
+      let liveQ = null;
+      if (livePkg && livePkg.items) {
+        const pool = [].concat(
+          livePkg.items.mojigoi || [],
+          livePkg.items.bunpou || [],
+          livePkg.items.dokkai || [],
+          livePkg.items.choukai || []
+        );
+        const matches = pool.filter(x => {
+          const j = normJenis(x.jenis);
+          return j && (j === targetJenis || j.includes(targetJenis) || targetJenis.includes(j));
+        });
+        liveQ = matches[q - 1] || null;
+      }
+
+      const bodyEl = el('qmodal-body');
+      if (liveQ) {
+        const esc = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const fmt = str => esc(str)
+          .replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, '<u class="underline decoration-2 underline-offset-4">$1</u>')
+          .replace(/__([^_]+)__/g, '<u class="underline decoration-2 underline-offset-4">$1</u>')
+          .replace(/\n/g, '<br>');
+        let html = '';
+        if (liveQ.passageOrAudio && /^https?:\/\//i.test(String(liveQ.passageOrAudio).trim())) {
+          html += `<audio controls class="w-full mb-3" src="${esc(liveQ.passageOrAudio)}"></audio>`;
+        } else if (liveQ.passageOrAudio) {
+          html += `<div class="mb-3 p-3 rounded-lg bg-white/5 border border-white/10 text-sm leading-relaxed">${fmt(liveQ.passageOrAudio)}</div>`;
+        }
+        if (liveQ.imageUrl) {
+          html += `<img src="${esc(liveQ.imageUrl)}" alt="Gambar soal" class="max-h-72 mx-auto rounded-lg mb-3 border border-white/10" />`;
+        }
+        html += `<div class="jp text-base leading-relaxed">${fmt(liveQ.question)}</div>`;
+        bodyEl.innerHTML = html;
+      } else if (livePkg && livePkg.status && livePkg.status !== 'ACC') {
+        bodyEl.textContent = `Paket JLPT ${state.level} Part ${state.part} saat ini berstatus "${livePkg.status}". Ubah Status Paket CBT ke ACC di Dashboard spreadsheet agar soal tampil.`;
+      } else {
+        bodyEl.textContent =
+          `[${item.dm} — ${item.name} • Nomor ${q}]\n` +
+          `Sedang memuat soal JLPT ${state.level} Part ${state.part} dari server...`;
+      }
 
       const choicesEl = el('qmodal-choices');
       choicesEl.innerHTML = '';
@@ -1964,8 +2005,9 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.disabled = isFinished;
-        b.className = `choice-btn py-2.5 rounded-xl text-sm font-bold jp ${state.answers[key] === c ? 'active' : ''} ${isFinished ? 'opacity-60 cursor-not-allowed' : ''}`;
-        b.textContent = symbols[c - 1];
+        b.className = `choice-btn py-2.5 px-3 rounded-xl text-sm font-bold jp text-left ${state.answers[key] === c ? 'active' : ''} ${isFinished ? 'opacity-60 cursor-not-allowed' : ''}`;
+        const optText = liveQ ? String(liveQ[`opt${c}`] || '').trim() : '';
+        b.textContent = optText && optText !== String(c) ? `${symbols[c - 1]}  ${optText}` : symbols[c - 1];
         b.addEventListener('click', () => {
           if (isFinished) return;
           if (state.answers[key] === c) delete state.answers[key];
