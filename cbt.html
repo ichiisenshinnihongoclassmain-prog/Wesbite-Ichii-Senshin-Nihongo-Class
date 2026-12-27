@@ -1638,6 +1638,36 @@
     }
 
     // Deterministic simulated answer key (1..choices) so review works smoothly offline
+    function getLiveQuestion(level, part, jenisName, q) {
+      const liveKey = `${level}-${String(part).padStart(2, '0')}`;
+      const livePkg = window.ISNC_LIVE_CBT && window.ISNC_LIVE_CBT[liveKey];
+      if (!livePkg || !livePkg.items) return null;
+      const norm = s => String(s || '').replace(/\s+/g, '').trim();
+      const target = norm(jenisName);
+      if (!target) return null;
+      const pool = [].concat(
+        livePkg.items.mojigoi || [],
+        livePkg.items.bunpou || [],
+        livePkg.items.dokkai || [],
+        livePkg.items.choukai || []
+      );
+      const matches = pool.filter(x => {
+        const j = norm(x.jenis);
+        return j && (j === target || j.includes(target) || target.includes(j));
+      });
+      return matches[q - 1] || null;
+    }
+
+    function formatLiveExplain(raw) {
+      const esc = str => String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return esc(raw)
+        .replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi, '<u class="underline decoration-2 underline-offset-4">$1</u>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\s+\*\s+/g, '<br>• ')
+        .replace(/^\*\s+/gm, '• ')
+        .replace(/\n/g, '<br>');
+    }
+
     function getSampleKey(level, partId, slug, q, choices) {
       const seedStr = `${level}:${partId}:${slug}:${q}`;
       let h = 0;
@@ -1716,7 +1746,8 @@
             totalQ++;
             cats[cat].t++;
             const ans = state.answers[`${p.id}:${it.slug}:${q}`];
-            const key = getSampleKey(state.level, p.id, it.slug, q, it.choices);
+            const liveQScore = getLiveQuestion(state.level, state.part, it.name, q);
+            const key = (liveQScore && Number(liveQScore.key) >= 1) ? Number(liveQScore.key) : getSampleKey(state.level, p.id, it.slug, q, it.choices);
             if (!ans) totalEmpty++;
             else if (ans === key) { totalCorrect++; cats[cat].c++; }
             else totalWrong++;
@@ -1882,7 +1913,8 @@
 
         for (let q = 1; q <= item.count; q++) {
           const ans = state.answers[`${p.id}:${item.slug}:${q}`];
-          const key = getSampleKey(state.level, p.id, item.slug, q, item.choices);
+          const liveQRev = getLiveQuestion(state.level, state.part, item.name, q);
+          const key = (liveQRev && Number(liveQRev.key) >= 1) ? Number(liveQRev.key) : getSampleKey(state.level, p.id, item.slug, q, item.choices);
           const isEmpty = !ans;
           const isCorrect = ans === key;
 
@@ -1909,9 +1941,9 @@
               </div>
               <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px]" style="background: ${badgeBg}; color: ${badgeColor};">${badgeText}</span>
             </div>
-            <p class="text-muted-theme leading-relaxed">
-              <strong>Penjelasan (${item.name} No. ${q}):</strong> Pilihan yang tepat adalah <strong class="jp">${symbols[key - 1]}</strong>. ${isEmpty ? 'Anda belum mengisi nomor ini.' : (isCorrect ? 'Jawaban Anda sudah sesuai dengan kunci.' : `Anda memilih ${symbols[ans - 1]}; periksa kembali pola/makna soal pada lembar ${item.dm}.`)}
-            </p>
+            <div class="text-muted-theme leading-relaxed jp">
+              <strong>Penjelasan (${item.name} No. ${q}):</strong> ${liveQRev && liveQRev.explain ? `<div class="mt-1">${formatLiveExplain(liveQRev.explain)}</div>` : `Pilihan yang tepat adalah <strong class="jp">${symbols[key - 1]}</strong>. ${isEmpty ? 'Anda belum mengisi nomor ini.' : (isCorrect ? 'Jawaban Anda sudah sesuai dengan kunci.' : `Anda memilih ${symbols[ans - 1]}; periksa kembali pola/makna soal pada lembar ${item.dm}.`)}`}
+            </div>
           `;
           itemsWrap.appendChild(row);
         }
@@ -2006,7 +2038,7 @@
         b.type = 'button';
         b.disabled = isFinished;
         b.className = `choice-btn py-2.5 px-3 rounded-xl text-sm font-bold jp text-left ${state.answers[key] === c ? 'active' : ''} ${isFinished ? 'opacity-60 cursor-not-allowed' : ''}`;
-        const optText = liveQ ? String(liveQ[`opt${c}`] || '').trim() : '';
+        const optText = liveQ ? String((Array.isArray(liveQ.options) ? liveQ.options[c - 1] : liveQ[`opt${c}`]) || '').trim() : '';
         b.textContent = optText && optText !== String(c) ? `${symbols[c - 1]}  ${optText}` : symbols[c - 1];
         b.addEventListener('click', () => {
           if (isFinished) return;
