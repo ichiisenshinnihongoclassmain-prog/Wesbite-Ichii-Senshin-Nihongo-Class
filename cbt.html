@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Try Out &amp; Lembar CBT Fokus 一意専心日本語クラス (Ichii Senshin Nihongo Class) — JLPT N5–N1." />
+  <title>一意専心 Nihongo Class — Portal &amp; CBT Fokus (N5–N1)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #050507;
+      --bg-card: #0c0c12;
+      --bg-card-soft: #13131c;
+      --border-card: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --accent: #ef233c;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.22);
+      --accent-glow: rgba(239, 35, 60, 0.5);
+      --nav-bg: rgba(8, 8, 12, 0.42);
+      --hero-bg: radial-gradient(ellipse at 50% 0%, #241226 0%, #120912 42%, #050507 82%);
+    }
+
+    html[data-theme="light"] {
+      --bg-page: #f4f9fc;
+      --bg-card: #ffffff;
+      --bg-card-soft: #e8f4fa;
+      --border-card: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.16);
+      --accent-glow: rgba(14, 165, 233, 0.4);
+      --nav-bg: rgba(15, 23, 42, 0.46);
+      --hero-bg: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.14) 0%, #f4f9fc 65%);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: var(--hero-bg);
+      background-attachment: fixed;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      user-select: text !important;
+    }
+
+    .font-jp, .jp, .jp-paper {
+      font-family: 'Yu Mincho', 'YuMincho', '游明朝', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', Georgia, serif;
+    }
+
+    /* Flush right-edge vertical tab header (matching index.html) */
+    .top-nav-right {
+      position: fixed;
+      top: 10px;
+      right: 0;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .nav-item-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .nav-pill {
+      width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: right;
+      gap: 6px;
+      padding: 7px 14px 7px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.92);
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-item-wrap:hover .nav-pill,
+    .nav-item-wrap.open .nav-pill,
+    .nav-pill:hover {
+      width: 158px;
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: -4px 0 18px var(--accent-glow);
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: -4px 0 16px var(--accent-glow);
+    }
+    .nav-sub-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.32s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+    .nav-item-wrap:hover .nav-sub-list,
+    .nav-item-wrap.open .nav-sub-list {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 3px;
+    }
+    .nav-sub-btn {
+      width: 112px;
+      text-align: right;
+      padding: 5px 14px 5px 10px;
+      border-radius: 8px 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(10, 10, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-sub-btn:hover, .nav-sub-btn.active {
+      width: 126px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .theme-btn {
+      width: 132px;
+      text-align: right;
+      padding: 6px 14px 6px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* Hide Google Translate top banner cleanly */
+    .goog-te-banner-frame.skiptranslate,
+    iframe.goog-te-banner-frame,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    #google_translate_element,
+    .skiptranslate {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+    }
+    body { top: 0px !important; position: static !important; }
+
+    .lang-menu-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .lang-trigger-btn {
+      width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      padding: 6px 14px 6px 12px;
+      border-radius: 10px 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .lang-trigger-btn:hover,
+    #main-header.lang-open .lang-trigger-btn,
+    #mobile-menu.lang-open .lang-trigger-btn {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: -4px 0 18px var(--accent-glow);
+    }
+    .lang-trigger-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .lang-list {
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      padding: 3px 0 0 0;
+    }
+    .lang-list.open { display: flex; }
+    .lang-option-btn {
+      width: 112px;
+      text-align: right;
+      padding: 5px 14px 5px 10px;
+      border-radius: 8px 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(10, 10, 16, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: none;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .lang-option-btn:hover,
+    .lang-option-btn.active {
+      width: 124px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    #main-header.lang-open #theme-toggle,
+    #main-header.lang-open #right-nav-list,
+    #mobile-menu.lang-open #theme-toggle-mob,
+    #mobile-menu.lang-open .mob-divider,
+    #mobile-menu.lang-open .nav-item-wrap {
+      display: none !important;
+    }
+
+    /* Surfaces */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
+    }
+    .surface-soft {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+    }
+    .text-muted-theme { color: var(--text-muted); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 20px var(--accent-glow);
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    .btn-accent:active { transform: translateY(1px); }
+
+    /* Hero & Explorer Cards (matching Tentang Jepang / index.html) */
+    .jp-hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(239, 35, 60, 0.16) 0%, rgba(12, 12, 18, 0.92) 55%, rgba(245, 158, 11, 0.09) 100%);
+      border: 1px solid var(--border-card);
+    }
+    html[data-theme="light"] .jp-hero-banner {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(2, 132, 199, 0.08) 100%);
+    }
+    .jp-explorer-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .jp-explorer-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.45;
+      transition: opacity 0.22s ease;
+    }
+    .jp-explorer-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 0 0 18px var(--accent-soft);
+    }
+    .jp-explorer-card:hover::before { opacity: 1; }
+    .jp-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-card);
+      font-size: 1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Official JLPT Booklet & Answer Sheet Styling */
+    .jlpt-qno {
+      display: inline-block;
+      border: 1.5px solid currentColor;
+      padding: 1px 8px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 4px;
+    }
+    .choice-btn {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .choice-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .tab-btn {
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .field-input {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    select.field-input option {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    /* Layout spacing to clear the flush right-edge vertical nav on desktop */
+    .page-shell {
+      width: 100%;
+      flex: 1;
+      padding: 20px 16px 40px;
+    }
+    @media (min-width: 768px) {
+      .page-shell {
+        padding: 24px 168px 48px 28px;
+      }
+      .footer-shell {
+        padding-right: 168px;
+        padding-left: 28px;
+      }
+    }
+    @media (min-width: 1600px) {
+      .page-shell {
+        padding: 32px 184px 56px 48px;
+      }
+      .footer-shell {
+        padding-right: 184px;
+        padding-left: 48px;
+      }
+    }
+
+    /* View fade-in */
+    @keyframes slideInCard {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: slideInCard 0.28s ease forwards;
+    }
+
+    @media print {
+      .top-nav-right, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .page-shell, .footer-shell { padding: 12px !important; }
+      .surface-card, .surface-soft, .jp-explorer-card { background: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLUSH RIGHT-EDGE VERTICAL HEADER (IDENTICAL LIST TO index.html) -->
+  <header id="main-header" class="top-nav-right no-print" aria-label="Navigasi Utama">
+    <div class="flex flex-col items-end gap-1">
+      <div id="lang-menu-desk" class="hidden md:flex lang-menu-wrap notranslate">
+        <button id="lang-trigger-desk" type="button" class="lang-trigger-btn" aria-expanded="false" aria-label="Translate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span class="lang-trigger-label">Translate</span>
+        </button>
+        <div id="lang-list-desk" class="lang-list" role="menu">
+          <button type="button" class="lang-option-btn" data-lang="id" data-label="Indonesia">Indonesia</button>
+          <button type="button" class="lang-option-btn" data-lang="en" data-label="English">English</button>
+          <button type="button" class="lang-option-btn" data-lang="ja" data-label="日本語">日本語</button>
+          <button type="button" class="lang-option-btn" data-lang="vi" data-label="Tiếng Việt">Tiếng Việt</button>
+          <button type="button" class="lang-option-btn" data-lang="hi" data-label="हिन्दी (India)">हिन्दी (India)</button>
+          <button type="button" class="lang-option-btn" data-lang="zh-CN" data-label="中文 (China)">中文 (China)</button>
+          <button type="button" class="lang-option-btn" data-lang="ko" data-label="한국어">한국어</button>
+          <button type="button" class="lang-option-btn" data-lang="th" data-label="ไทย">ไทย</button>
+        </div>
+      </div>
+      <div id="google_translate_element"></div>
+      <button id="theme-toggle" type="button" class="hidden md:block theme-btn" aria-label="Ganti Tema Dark atau Light">🌙 Dark</button>
+      <button id="mobile-menu-btn" type="button" class="md:hidden theme-btn" style="width:auto;padding:7px 14px;border-radius:12px 0 0 12px;" aria-label="Buka Menu">☰ Menu</button>
+    </div>
+
+    <nav id="right-nav-list" class="hidden md:flex nav-stack">
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#home" class="nav-pill">Beranda</a>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5" class="nav-pill notranslate" translate="no">JLPT N5</a>
+        <div class="nav-sub-list">
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5-kanji" class="nav-sub-btn notranslate" translate="no">Kanji</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5-moji-goi" class="nav-sub-btn notranslate" translate="no">Moji Goi</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5-bunpou" class="nav-sub-btn notranslate" translate="no">Bunpou</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5-dokkai" class="nav-sub-btn notranslate" translate="no">Dokkai</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5-choukai" class="nav-sub-btn notranslate" translate="no">Choukai</a>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4" class="nav-pill notranslate" translate="no">JLPT N4</a>
+        <div class="nav-sub-list">
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4-kanji" class="nav-sub-btn notranslate" translate="no">Kanji</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4-moji-goi" class="nav-sub-btn notranslate" translate="no">Moji Goi</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4-bunpou" class="nav-sub-btn notranslate" translate="no">Bunpou</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4-dokkai" class="nav-sub-btn notranslate" translate="no">Dokkai</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n4-choukai" class="nav-sub-btn notranslate" translate="no">Choukai</a>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3" class="nav-pill notranslate" translate="no">JLPT N3</a>
+        <div class="nav-sub-list">
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3-kanji" class="nav-sub-btn notranslate" translate="no">Kanji</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3-moji-goi" class="nav-sub-btn notranslate" translate="no">Moji Goi</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3-bunpou" class="nav-sub-btn notranslate" translate="no">Bunpou</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3-dokkai" class="nav-sub-btn notranslate" translate="no">Dokkai</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n3-choukai" class="nav-sub-btn notranslate" translate="no">Choukai</a>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2" class="nav-pill notranslate" translate="no">JLPT N2</a>
+        <div class="nav-sub-list">
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2-kanji" class="nav-sub-btn notranslate" translate="no">Kanji</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2-moji-goi" class="nav-sub-btn notranslate" translate="no">Moji Goi</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2-bunpou" class="nav-sub-btn notranslate" translate="no">Bunpou</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2-dokkai" class="nav-sub-btn notranslate" translate="no">Dokkai</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n2-choukai" class="nav-sub-btn notranslate" translate="no">Choukai</a>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1" class="nav-pill notranslate" translate="no">JLPT N1</a>
+        <div class="nav-sub-list">
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1-kanji" class="nav-sub-btn notranslate" translate="no">Kanji</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1-moji-goi" class="nav-sub-btn notranslate" translate="no">Moji Goi</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1-bunpou" class="nav-sub-btn notranslate" translate="no">Bunpou</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1-dokkai" class="nav-sub-btn notranslate" translate="no">Dokkai</a>
+          <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n1-choukai" class="nav-sub-btn notranslate" translate="no">Choukai</a>
+        </div>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#flashcard" class="nav-pill">Flashcard</a>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#kanken" class="nav-pill notranslate" translate="no">Kanji Kantei</a>
+      </div>
+      <div class="nav-item-wrap">
+        <button id="nav-cbt-btn" type="button" class="nav-pill active">Tryout CBT</button>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#artikel" class="nav-pill">Tentang Jepang</a>
+      </div>
+      <div class="nav-item-wrap">
+        <a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#stats" class="nav-pill">Statistik PDF</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu (Identical to index.html) -->
+  <div id="mobile-menu" class="hidden fixed top-[48px] right-0 z-[9999] flex-col items-end gap-1.5 p-2.5 rounded-l-2xl bg-black/85 backdrop-blur-xl border border-r-0 border-white/15 shadow-2xl no-print">
+    <div id="lang-menu-mob" class="lang-menu-wrap notranslate">
+      <button id="lang-trigger-mob" type="button" class="lang-trigger-btn" aria-expanded="false" aria-label="Translate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        <span class="lang-trigger-label">Translate</span>
+      </button>
+      <div id="lang-list-mob" class="lang-list" role="menu">
+        <button type="button" class="lang-option-btn" data-lang="id" data-label="Indonesia">Indonesia</button>
+        <button type="button" class="lang-option-btn" data-lang="en" data-label="English">English</button>
+        <button type="button" class="lang-option-btn" data-lang="ja" data-label="日本語">日本語</button>
+        <button type="button" class="lang-option-btn" data-lang="vi" data-label="Tiếng Việt">Tiếng Việt</button>
+        <button type="button" class="lang-option-btn" data-lang="hi" data-label="हिन्दी (India)">हिन्दी (India)</button>
+        <button type="button" class="lang-option-btn" data-lang="zh-CN" data-label="中文 (China)">中文 (China)</button>
+        <button type="button" class="lang-option-btn" data-lang="ko" data-label="한국어">한국어</button>
+        <button type="button" class="lang-option-btn" data-lang="th" data-label="ไทย">ไทย</button>
+      </div>
+    </div>
+    <button id="theme-toggle-mob" type="button" class="theme-btn" aria-label="Ganti Tema Dark atau Light">🌙 Dark</button>
+    <div class="mob-divider w-full h-px bg-white/15 my-0.5"></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#home" class="nav-pill">Beranda</a></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#n5" class="nav-pill">JLPT N5–N1</a></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#flashcard" class="nav-pill">Flashcard</a></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#kanken" class="nav-pill notranslate" translate="no">Kanji Kantei</a></div>
+    <div class="nav-item-wrap"><button id="nav-cbt-mob" type="button" class="nav-pill active">Tryout CBT</button></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#artikel" class="nav-pill">Tentang Jepang</a></div>
+    <div class="nav-item-wrap"><a href="https://ichiisenshinnihongoclassmain-prog.github.io/Wesbite-Ichii-Senshin-Nihongo-Class/#stats" class="nav-pill">Statistik PDF</a></div>
+  </div>
+
+  <!-- TOP BRANDING BAR (Top-Left Logo + Live Status & Timer) -->
+  <div class="page-shell space-y-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 pr-24 md:pr-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full border bg-black/35 font-jp text-base font-bold overflow-hidden shadow-md shrink-0" style="border-color: var(--border-card); color: var(--text-main);">
+          <span id="brand-logo-fallback">一</span>
+          <img id="brand-logo-img" src="https://drive.google.com/thumbnail?id=1lnMkq-NXuwv_u_0te6WxDyJmbGaVK9vF&sz=w256" alt="Logo Ichii Senshin" class="w-full h-full object-cover hidden" />
+        </span>
+        <div class="min-w-0">
+          <div class="font-jp text-sm sm:text-lg tracking-wide font-bold leading-tight truncate notranslate" translate="no">一意専心 Nihongo Class</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="timer-box" class="hidden px-3 py-1.5 rounded-xl surface-card font-mono font-bold text-xs sm:text-sm tracking-wider" style="border-color: var(--accent); color: var(--accent); box-shadow: 0 0 14px var(--accent-soft);">
+          70:00
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: PORTAL WEBSITE UTAMA -->
+    <main id="portal-view" class="max-w-6xl mx-auto space-y-6 view-animate">
+      <section class="jp-hero-banner rounded-3xl p-6 md:p-9 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.18em]" style="background: var(--accent-soft); color: var(--accent);">
+              <span>一意専心日本語クラス</span>
+              <span>•</span>
+              <span>JLPT N5 ~ N1</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+              Portal Try Out &amp; Lembar CBT JLPT
+            </h1>
+            <p class="text-xs sm:text-sm text-muted-theme leading-relaxed">
+              Pilih level dan part di samping, lalu tekan <strong style="color: var(--text-main);">Mulai CBT</strong> untuk masuk ke ruang ujian fokus lengkap dengan timer resmi dan audio Choukai otomatis.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full surface-soft">⏱ Timer Resmi</span>
+              <span class="px-2.5 py-1 rounded-full surface-soft">🎧 Audio Auto-Playlist</span>
+              <span class="px-2.5 py-1 rounded-full surface-soft">100% Gratis</span>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5 w-full lg:w-80 shrink-0 space-y-3.5 shadow-lg">
+            <div>
+              <label for="level-select" class="block text-xs font-semibold text-muted-theme mb-1.5">Level JLPT</label>
+              <select id="level-select" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                <option value="N1">JLPT N1 (2 Sesi • 108 Soal)</option>
+                <option value="N2">JLPT N2 (2 Sesi • 107 Soal)</option>
+                <option value="N3">JLPT N3 (3 Sesi • 102 Soal)</option>
+                <option value="N4">JLPT N4 (3 Sesi • 98 Soal)</option>
+                <option value="N5" selected>JLPT N5 (3 Sesi • 91 Soal)</option>
+              </select>
+            </div>
+            <div>
+              <label for="part-input" class="block text-xs font-semibold text-muted-theme mb-1.5">Kode Part</label>
+              <select id="part-input" class="field-input w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold">
+                <option value="01" selected>Part 01</option>
+                <option value="02">Part 02</option>
+                <option value="03">Part 03</option>
+                <option value="04">Part 04</option>
+                <option value="05">Part 05</option>
+              </select>
+            </div>
+            <button id="start-cbt-btn" type="button" class="w-full py-3 rounded-xl btn-accent text-sm font-bold">
+              Mulai CBT
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- VIEW 2: RUANG UJIAN CBT FOKUS -->
+    <main id="cbt-view" class="hidden max-w-6xl mx-auto space-y-4 view-animate">
+      <!-- Exam Header Bar -->
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold jp" id="cbt-title">JLPT N5 — Part 01 (3 Sesi)</h2>
+          <p class="text-xs text-muted-theme mt-0.5 jp" id="cbt-session-subtitle">Sesi 1: 第1部：文字・語彙 • Durasi 20 menit</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <div class="text-xs px-3 py-1.5 rounded-xl surface-soft font-semibold">
+            Terjawab: <span id="answered-count" class="font-bold" style="color: var(--accent);">0</span> / <span id="total-q-count" class="font-bold">91</span>
+          </div>
+          <button id="back-portal-btn" type="button" class="px-3.5 py-2 rounded-xl surface-soft border text-xs font-bold hover:opacity-90" style="border-color: var(--border-card);">
+            Portal CBT
+          </button>
+          <button id="timer-toggle-btn" type="button" class="px-3.5 py-2 rounded-xl surface-soft border text-xs font-bold hover:opacity-90" style="border-color: var(--border-card);">
+            Jeda Timer
+          </button>
+          <button id="finish-btn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">
+            Selesai Sesi
+          </button>
+        </div>
+      </div>
+
+      <!-- Session Tabs -->
+      <div id="session-tabs" class="surface-card rounded-2xl px-4 flex items-center gap-5 overflow-x-auto"></div>
+      <div id="session-lock-warn" class="hidden px-4 py-2.5 rounded-xl text-xs font-semibold border" style="background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #fca5a5;">
+        Selesaikan atau tutup sesi yang sedang berjalan terlebih dahulu sebelum membuka sesi lain.
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 surface-soft rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full transition-all duration-300" style="width:0%; background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);"></div>
+      </div>
+
+      <!-- LOCKED / START SESSION CONFIRMATION CARD (Questions hidden until confirmed) -->
+      <section id="session-lock-card" class="hidden surface-card rounded-3xl p-8 sm:p-10 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl font-bold" style="background: var(--accent-soft); color: var(--accent);">
+          🔒
+        </div>
+        <div class="space-y-1.5 max-w-md mx-auto">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);" id="lock-badge">Konfirmasi Mulai Sesi</p>
+          <h3 class="text-xl font-bold jp" id="lock-title">Sesi 1 — 第1部：文字・語彙</h3>
+          <p class="text-xs sm:text-sm text-muted-theme leading-relaxed" id="lock-desc">
+            Timer akan mulai berjalan begitu Anda menekan tombol di bawah. Soal dan lembar jawaban disembunyikan sampai sesi dimulai.
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button id="lock-start-btn" type="button" class="px-6 py-3 rounded-xl btn-accent text-sm font-bold">
+            Mulai Sesi Sekarang
+          </button>
+        </div>
+      </section>
+
+      <!-- PAUSED OVERLAY CARD (Questions hidden while paused) -->
+      <section id="session-pause-card" class="hidden surface-card rounded-3xl p-8 sm:p-10 text-center space-y-4" style="border-color: var(--accent);">
+        <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl font-bold" style="background: var(--accent-soft); color: var(--accent);">
+          ⏸
+        </div>
+        <div class="space-y-1.5 max-w-md mx-auto">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Timer Dijeda</p>
+          <h3 class="text-xl font-bold">Ujian Sedang Dijeda</h3>
+          <p class="text-xs sm:text-sm text-muted-theme leading-relaxed">
+            Soal dan lembar jawaban disembunyikan sementara selama jeda. Tekan tombol di bawah untuk melanjutkan timer dan membuka kembali lembar jawaban.
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button id="resume-session-btn" type="button" class="px-6 py-3 rounded-xl btn-accent text-sm font-bold">
+            ▶ Lanjutkan Ujian
+          </button>
+        </div>
+      </section>
+
+      <!-- Choukai Auto-Playlist Bar (shown only on active Choukai session) -->
+      <section id="choukai-panel" class="hidden surface-card rounded-2xl p-4 sm:p-5 space-y-3.5" style="border-color: var(--accent);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);">Auto-Playlist Choukai • Berurutan Otomatis</div>
+            <div class="text-sm sm:text-base font-bold jp mt-0.5" id="now-playing-label">Siap diputar — Klik Mulai Playlist</div>
+            <div class="text-xs text-muted-theme mt-0.5" id="playlist-status">Mode simulasi nada aktif di pratinjau.</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button id="pl-prev-btn" type="button" class="px-3 py-2 rounded-xl surface-soft border text-xs font-bold hover:opacity-90" style="border-color: var(--border-card);">Sebelumnya</button>
+            <button id="pl-play-btn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">▶ Mulai Playlist</button>
+            <button id="pl-next-btn" type="button" class="px-3 py-2 rounded-xl surface-soft border text-xs font-bold hover:opacity-90" style="border-color: var(--border-card);">Berikutnya</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-3 border-t" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between surface-soft rounded-xl px-3.5 py-2.5">
+            <span class="text-muted-theme font-medium">Jeda antar nomor</span>
+            <select id="gap-select" class="field-input rounded-lg px-2 py-1 font-mono text-xs font-semibold">
+              <option value="2">2 dtk</option>
+              <option value="5" selected>5 dtk</option>
+              <option value="8">8 dtk</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between surface-soft rounded-xl px-3.5 py-2.5">
+            <span class="text-muted-theme font-medium">Sumber Audio</span>
+            <select id="audio-mode-select" class="field-input rounded-lg px-2 py-1 text-xs font-semibold">
+              <option value="sim" selected>Simulasi Nada (Test)</option>
+              <option value="cdn">Audio Asli</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between surface-soft rounded-xl px-3.5 py-2.5">
+            <span class="text-muted-theme font-medium">Track Saat Ini</span>
+            <span id="track-counter" class="font-mono font-bold" style="color: var(--accent);">1 / 24</span>
+          </div>
+        </div>
+
+        <audio id="exam-audio" preload="none" class="w-full h-9 hidden"></audio>
+      </section>
+
+      <!-- Answer Sheet Grid -->
+      <section id="answer-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+      <!-- Template Downloads (Exact order: Soal, Answer Sheet, Kunci Jawaban, Scoresheet) -->
+      <section id="cbt-template-cards" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <a id="dl-soal-pdf" href="https://drive.google.com/drive/folders/1dnhKmPazWlIjZJtxG5DdaGzfgrL-ttYc" target="_blank" rel="noopener noreferrer"
+           class="jp-explorer-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="jp-icon-badge font-jp">問</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted-theme">PDF • A4</span>
+          </div>
+          <div id="dl-soal-title" class="text-sm sm:text-base font-bold leading-snug">Soal PDF — JLPT N5</div>
+          <p class="text-xs text-muted-theme leading-relaxed flex-1">Unduh berkas soal sesuai level yang dipilih.</p>
+          <div class="text-xs font-bold pt-1" style="color: var(--accent);">Download PDF</div>
+        </a>
+
+        <a id="dl-answer-pdf" href="https://docs.google.com/spreadsheets/d/1Ej3Lytopv0deR7TVAL__njKrgqqccmGD/export?format=pdf&size=A4&portrait=false&scale=4&top_margin=0.20&bottom_margin=0.20&left_margin=0.20&right_margin=0.20&horizontal_alignment=CENTER&vertical_alignment=MIDDLE&gridlines=false&printtitle=false&sheetnames=false" target="_blank" rel="noopener noreferrer" download
+           class="jp-explorer-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="jp-icon-badge font-jp">答</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted-theme">PDF • A4</span>
+          </div>
+          <div id="dl-answer-title" class="text-sm sm:text-base font-bold leading-snug">Answer Sheet PDF — JLPT N5</div>
+          <p class="text-xs text-muted-theme leading-relaxed flex-1">Lembar jawaban cetak khusus level yang dipilih.</p>
+          <div class="text-xs font-bold pt-1" style="color: var(--accent);">Download PDF</div>
+        </a>
+
+        <a id="dl-kunci-pdf" href="https://drive.google.com/drive/folders/1dnhKmPazWlIjZJtxG5DdaGzfgrL-ttYc" target="_blank" rel="noopener noreferrer"
+           class="jp-explorer-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="jp-icon-badge font-jp">鍵</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted-theme">PDF • A4</span>
+          </div>
+          <div id="dl-kunci-title" class="text-sm sm:text-base font-bold leading-snug">Kunci Jawaban PDF — JLPT N5</div>
+          <p class="text-xs text-muted-theme leading-relaxed flex-1">Kunci jawaban &amp; pembahasan sesuai level yang dipilih.</p>
+          <div class="text-xs font-bold pt-1" style="color: var(--accent);">Download PDF</div>
+        </a>
+
+        <a id="dl-score-pdf" href="https://docs.google.com/spreadsheets/d/15dFbH7bx1LR_Izn8ymNg6euBBafOI1B6/export?format=pdf&size=A4&portrait=false&scale=4&top_margin=0.20&bottom_margin=0.20&left_margin=0.20&right_margin=0.20&horizontal_alignment=CENTER&vertical_alignment=MIDDLE&gridlines=false&printtitle=false&sheetnames=false" target="_blank" rel="noopener noreferrer" download
+           class="jp-explorer-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="jp-icon-badge font-jp">点</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted-theme">PDF • A4</span>
+          </div>
+          <div id="dl-score-title" class="text-sm sm:text-base font-bold leading-snug">Scoresheet PDF — JLPT N5</div>
+          <p class="text-xs text-muted-theme leading-relaxed flex-1">Tabel hitung skor khusus level yang dipilih.</p>
+          <div class="text-xs font-bold pt-1" style="color: var(--accent);">Download PDF</div>
+        </a>
+      </section>
+    </main>
+
+    <!-- VIEW 3: HASIL & PEMBAHASAN SETELAH DIKUMPULKAN -->
+    <main id="result-view" class="hidden max-w-6xl mx-auto space-y-5 view-animate">
+      <div class="jp-hero-banner rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Hasil &amp; Pembahasan Ujian</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold jp" id="result-title">JLPT N5 — Part 01</h2>
+          <p class="text-xs sm:text-sm text-muted-theme" id="result-note">Pembahasan lengkap per nomor (kunci jawaban simulasi — siap diganti kunci resmi dari Google Sheet/JSON Anda).</p>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <button id="result-portal-btn" type="button" class="px-4 py-2.5 rounded-xl surface-card text-xs font-bold hover:opacity-90">Portal CBT</button>
+          <button id="result-retry-btn" type="button" class="px-4 py-2.5 rounded-xl btn-accent text-xs font-bold">Ulangi Ujian</button>
+        </div>
+      </div>
+
+      <div id="result-pass-panel" class="surface-card rounded-3xl p-5 sm:p-6 space-y-4"></div>
+      <div id="result-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="result-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+      <div id="result-tabs" class="surface-card rounded-2xl px-4 flex items-center gap-5 overflow-x-auto"></div>
+      <div id="result-list" class="space-y-3"></div>
+    </main>
+  </div>
+
+  <!-- SUMMARY MODAL (2 choices: Kembali ke Ujian / Kumpulkan) -->
+  <div id="summary-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[10000] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);">Rekap Lembar Jawaban</p>
+        <h3 class="text-lg font-bold mt-0.5">Ringkasan Pengisian CBT</h3>
+      </div>
+      <div id="summary-body" class="space-y-2 text-sm"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t" style="border-color: var(--border-card);">
+        <button id="close-modal-btn" type="button" class="px-4 py-2.5 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Kembali ke Ujian</button>
+        <button id="submit-exam-btn" type="button" class="px-5 py-2.5 rounded-xl btn-accent text-xs font-bold">Kumpulkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIME UP WARNING MODAL -->
+  <div id="timeup-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[10001] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 space-y-4 text-center shadow-2xl" style="border-color: var(--accent);">
+      <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center text-xl font-bold" style="background: var(--accent-soft); color: var(--accent);">⏱</div>
+      <div class="space-y-1">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Waktu Habis</p>
+        <h3 class="text-lg font-bold" id="timeup-title">Waktu Sesi 1 Sudah Habis!</h3>
+        <p class="text-xs sm:text-sm text-muted-theme leading-relaxed" id="timeup-desc">Anda akan dialihkan ke sesi berikutnya.</p>
+      </div>
+      <button id="timeup-next-btn" type="button" class="w-full py-2.5 rounded-xl btn-accent text-sm font-bold">Lanjut ke Sesi Berikutnya</button>
+    </div>
+  </div>
+
+  <!-- EARLY FINISH CONFIRMATION MODAL (When time still remains) -->
+  <div id="early-finish-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[10001] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 space-y-4 text-center shadow-2xl" style="border-color: var(--accent);">
+      <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center text-xl font-bold" style="background: var(--accent-soft); color: var(--accent);">⏱</div>
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Konfirmasi Selesai Sesi</p>
+        <h3 class="text-lg font-bold" id="early-title">Selesaikan Sesi 1?</h3>
+        <p class="text-xs sm:text-sm text-muted-theme leading-relaxed" id="early-desc">
+          Timer dihentikan sementara dan soal disembunyikan.
+        </p>
+        <div class="inline-block px-4 py-1.5 rounded-xl surface-soft font-mono font-bold text-sm mt-1" style="color: var(--accent);" id="early-remaining">
+          Sisa waktu: 00:00
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <button id="early-no-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Tidak</button>
+        <button id="early-yes-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl btn-accent text-xs font-bold">Ya, Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT CONFIRMATION MODAL (STEP 1 of 2) -->
+  <div id="exit-modal-1" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-[10002] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-sm w-full p-6 space-y-4 text-center shadow-2xl">
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);">Konfirmasi 1 / 2</p>
+        <h3 class="text-base font-bold">Kembali ke Portal CBT?</h3>
+        <p class="text-xs sm:text-sm text-muted-theme leading-relaxed">Jawaban Anda belum dikumpulkan. Apakah Anda yakin ingin keluar dari ruang ujian?</p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="exit1-cancel-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Batal</button>
+        <button id="exit1-next-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl btn-accent text-xs font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT CONFIRMATION MODAL (STEP 2 of 2) -->
+  <div id="exit-modal-2" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-[10003] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-sm w-full p-6 space-y-4 text-center shadow-2xl" style="border-color: var(--accent);">
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);">Konfirmasi Akhir 2 / 2</p>
+        <h3 class="text-base font-bold">Yakin Ingin Membatalkan Ujian?</h3>
+        <p class="text-xs sm:text-sm text-muted-theme leading-relaxed">Seluruh jawaban pada sesi ini akan hilang dan tidak bisa dikembalikan.</p>
+      </div>
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="exit2-cancel-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Tetap di Ujian</button>
+        <button id="exit2-confirm-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl btn-accent text-xs font-bold">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION DETAIL MODAL (Opens when clicking a question number) -->
+  <div id="question-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[10004] flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b pb-3" style="border-color: var(--border-card);">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);" id="qmodal-meta">JLPT N5 • 問題 1</p>
+          <h3 class="text-base sm:text-lg font-bold jp mt-0.5" id="qmodal-title">Soal No. 1</h3>
+        </div>
+        <button id="qmodal-close-btn" type="button" class="px-3 py-1.5 rounded-lg surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Tutup</button>
+      </div>
+      <div id="qmodal-body" class="surface-soft rounded-xl p-4 text-sm leading-relaxed jp-paper whitespace-pre-wrap"></div>
+      <div id="qmodal-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border-card);">
+        <button id="qmodal-prev-btn" type="button" class="px-4 py-2 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Sebelumnya</button>
+        <button id="qmodal-next-btn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Berikutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-shell border-t py-5 px-4 mt-4" style="border-color: var(--border-card); background: var(--bg-card);">
+    <div class="max-w-6xl mx-auto text-center text-[11px] text-muted-theme space-y-1.5">
+      <p>Disclaimer: Soal ini adalah simulasi latihan orisinal &amp; GRATIS untuk belajar (dilarang diperjualbelikan tanpa izin), bukan bocoran ujian resmi, serta independen tanpa afiliasi dengan The Japan Foundation maupun JEES.</p>
+      <p class="font-bold jp" style="color: var(--text-main);">© 2024 ICHII SENSHIN NIHONGO CLASS | 一意専心日本語クラス</p>
+    </div>
+  </footer>
+
+  <script>
+    // Official JLPT structure matching 00a/00b/00c templates
+    const EXAM_DATA = {
+      N5: {
+        sessions: 3,
+        minutes: 70,
+        parts: [
+          {
+            id: 'mg', label: '第1部：文字・語彙', short: '文字・語彙', minutes: 20,
+            items: [
+              { dm: '問題 1', name: '漢字読み', count: 12, choices: 4, slug: '01-kanji' },
+              { dm: '問題 2', name: '表記', count: 8, choices: 4, slug: '02-hyoki' },
+              { dm: '問題 3', name: '文脈規定', count: 10, choices: 4, slug: '04-bunmyaku' },
+              { dm: '問題 4', name: '言い換え類義', count: 5, choices: 4, slug: '05-iikae' },
+            ]
+          },
+          {
+            id: 'bd', label: '第2部：文法・読解', short: '文法・読解', minutes: 40,
+            items: [
+              { dm: '問題 1', name: '文法形式の判断', count: 16, choices: 4, slug: '07-bunpou' },
+              { dm: '問題 2', name: '文の組み立て', count: 5, choices: 4, slug: '08-kumitate' },
+              { dm: '問題 3', name: '文章の文法', count: 5, choices: 4, slug: '09-bunshou' },
+              { dm: '問題 4', name: '内容理解（短文）', count: 3, choices: 4, slug: '10-tanbun' },
+              { dm: '問題 5', name: '内容理解（中文）', count: 2, choices: 4, slug: '11-chubun' },
+              { dm: '問題 6', name: '情報検索', count: 1, choices: 4, slug: '13-johou' },
+            ]
+          },
+          {
+            id: 'ck', label: '第3部：聴解', short: '聴解', isAudio: true, minutes: 30,
+            items: [
+              { dm: '問題 1', name: '課題理解', count: 7, choices: 4, slug: '14-kadai' },
+              { dm: '問題 2', name: 'ポイント理解', count: 6, choices: 4, slug: '15-point' },
+              { dm: '問題 3', name: '発話表現', count: 5, choices: 3, slug: '17-hatsuwa' },
+              { dm: '問題 4', name: '即時応答', count: 6, choices: 3, slug: '18-sokuji' },
+            ]
+          }
+        ]
+      },
+      N4: {
+        sessions: 3,
+        minutes: 80,
+        parts: [
+          {
+            id: 'mg', label: '第1部：文字・語彙', short: '文字・語彙', minutes: 25,
+            items: [
+              { dm: '問題 1', name: '漢字読み', count: 9, choices: 4, slug: '01-kanji' },
+              { dm: '問題 2', name: '表記', count: 6, choices: 4, slug: '02-hyoki' },
+              { dm: '問題 3', name: '文脈規定', count: 10, choices: 4, slug: '04-bunmyaku' },
+              { dm: '問題 4', name: '言い換え類義', count: 5, choices: 4, slug: '05-iikae' },
+              { dm: '問題 5', name: '用法', count: 5, choices: 4, slug: '06-youhou' },
+            ]
+          },
+          {
+            id: 'bd', label: '第2部：文法・読解', short: '文法・読解', minutes: 55,
+            items: [
+              { dm: '問題 1', name: '文法形式の判断', count: 15, choices: 4, slug: '07-bunpou' },
+              { dm: '問題 2', name: '文の組み立て', count: 5, choices: 4, slug: '08-kumitate' },
+              { dm: '問題 3', name: '文章の文法', count: 5, choices: 4, slug: '09-bunshou' },
+              { dm: '問題 4', name: '内容理解（短文）', count: 4, choices: 4, slug: '10-tanbun' },
+              { dm: '問題 5', name: '内容理解（中文）', count: 4, choices: 4, slug: '11-chubun' },
+              { dm: '問題 6', name: '情報検索', count: 2, choices: 4, slug: '13-johou' },
+            ]
+          },
+          {
+            id: 'ck', label: '第3部：聴解', short: '聴解', isAudio: true, minutes: 35,
+            items: [
+              { dm: '問題 1', name: '課題理解', count: 8, choices: 4, slug: '14-kadai' },
+              { dm: '問題 2', name: 'ポイント理解', count: 7, choices: 4, slug: '15-point' },
+              { dm: '問題 3', name: '発話表現', count: 5, choices: 3, slug: '17-hatsuwa' },
+              { dm: '問題 4', name: '即時応答', count: 8, choices: 3, slug: '18-sokuji' },
+            ]
+          }
+        ]
+      },
+      N3: {
+        sessions: 3,
+        minutes: 100,
+        parts: [
+          {
+            id: 'mg', label: '第1部：文字・語彙', short: '文字・語彙', minutes: 30,
+            items: [
+              { dm: '問題 1', name: '漢字読み', count: 8, choices: 4, slug: '01-kanji' },
+              { dm: '問題 2', name: '表記', count: 6, choices: 4, slug: '02-hyoki' },
+              { dm: '問題 3', name: '文脈規定', count: 11, choices: 4, slug: '04-bunmyaku' },
+              { dm: '問題 4', name: '言い換え類義', count: 5, choices: 4, slug: '05-iikae' },
+              { dm: '問題 5', name: '用法', count: 5, choices: 4, slug: '06-youhou' },
+            ]
+          },
+          {
+            id: 'bd', label: '第2部：文法・読解', short: '文法・読解', minutes: 70,
+            items: [
+              { dm: '問題 1', name: '文法形式の判断', count: 13, choices: 4, slug: '07-bunpou' },
+              { dm: '問題 2', name: '文の組み立て', count: 5, choices: 4, slug: '08-kumitate' },
+              { dm: '問題 3', name: '文章の文法', count: 5, choices: 4, slug: '09-bunshou' },
+              { dm: '問題 4', name: '内容理解（短文）', count: 4, choices: 4, slug: '10-tanbun' },
+              { dm: '問題 5', name: '内容理解（中文）', count: 6, choices: 4, slug: '11-chubun' },
+              { dm: '問題 6', name: '内容理解（長文）', count: 4, choices: 4, slug: '11b-choubun' },
+              { dm: '問題 7', name: '情報検索', count: 2, choices: 4, slug: '13-johou' },
+            ]
+          },
+          {
+            id: 'ck', label: '第3部：聴解', short: '聴解', isAudio: true, minutes: 40,
+            items: [
+              { dm: '問題 1', name: '課題理解', count: 6, choices: 4, slug: '14-kadai' },
+              { dm: '問題 2', name: 'ポイント理解', count: 6, choices: 4, slug: '15-point' },
+              { dm: '問題 3', name: '概要理解', count: 3, choices: 4, slug: '16-gaiyou' },
+              { dm: '問題 4', name: '発話表現', count: 4, choices: 3, slug: '17-hatsuwa' },
+              { dm: '問題 5', name: '即時応答', count: 9, choices: 3, slug: '18-sokuji' },
+            ]
+          }
+        ]
+      },
+      N2: {
+        sessions: 2,
+        minutes: 105,
+        parts: [
+          {
+            id: 's1', label: '第1部：言語知識・読解', short: '言語知識・読解', minutes: 105,
+            items: [
+              { dm: '問題 1', name: '漢字読み', count: 5, choices: 4, slug: '01-kanji' },
+              { dm: '問題 2', name: '表記', count: 5, choices: 4, slug: '02-hyoki' },
+              { dm: '問題 3', name: '語形成', count: 5, choices: 4, slug: '03-gokeisei' },
+              { dm: '問題 4', name: '文脈規定', count: 7, choices: 4, slug: '04-bunmyaku' },
+              { dm: '問題 5', name: '言い換え類義', count: 5, choices: 4, slug: '05-iikae' },
+              { dm: '問題 6', name: '用法', count: 5, choices: 4, slug: '06-youhou' },
+              { dm: '問題 7', name: '文法形式の判断', count: 12, choices: 4, slug: '07-bunpou' },
+              { dm: '問題 8', name: '文の組み立て', count: 5, choices: 4, slug: '08-kumitate' },
+              { dm: '問題 9', name: '文章の文法', count: 5, choices: 4, slug: '09-bunshou' },
+              { dm: '問題 10', name: '内容理解（短文）', count: 5, choices: 4, slug: '10-tanbun' },
+              { dm: '問題 11', name: '内容理解（中文）', count: 9, choices: 4, slug: '11-chubun' },
+              { dm: '問題 12', name: '統合理解', count: 2, choices: 4, slug: '12-tougou' },
+              { dm: '問題 13', name: '主張理解（長文）', count: 3, choices: 4, slug: '12b-shuchou' },
+              { dm: '問題 14', name: '情報検索', count: 2, choices: 4, slug: '13-johou' },
+            ]
+          },
+          {
+            id: 'ck', label: '第2部：聴解', short: '聴解', isAudio: true, minutes: 50,
+            items: [
+              { dm: '問題 1', name: '課題理解', count: 5, choices: 4, slug: '14-kadai' },
+              { dm: '問題 2', name: 'ポイント理解', count: 6, choices: 4, slug: '15-point' },
+              { dm: '問題 3', name: '概要理解', count: 5, choices: 4, slug: '16-gaiyou' },
+              { dm: '問題 4', name: '即時応答', count: 12, choices: 3, slug: '18-sokuji' },
+              { dm: '問題 5', name: '統合理解', count: 4, choices: 4, slug: '19-tougou' },
+            ]
+          }
+        ]
+      },
+      N1: {
+        sessions: 2,
+        minutes: 110,
+        parts: [
+          {
+            id: 's1', label: '第1部：言語知識・読解', short: '言語知識・読解', minutes: 110,
+            items: [
+              { dm: '問題 1', name: '漢字読み', count: 6, choices: 4, slug: '01-kanji' },
+              { dm: '問題 2', name: '文脈規定', count: 7, choices: 4, slug: '04-bunmyaku' },
+              { dm: '問題 3', name: '言い換え類義', count: 6, choices: 4, slug: '05-iikae' },
+              { dm: '問題 4', name: '用法', count: 6, choices: 4, slug: '06-youhou' },
+              { dm: '問題 5', name: '文法形式の判断', count: 10, choices: 4, slug: '07-bunpou' },
+              { dm: '問題 6', name: '文の組み立て', count: 5, choices: 4, slug: '08-kumitate' },
+              { dm: '問題 7', name: '文章の文法', count: 5, choices: 4, slug: '09-bunshou' },
+              { dm: '問題 8', name: '内容理解（短文）', count: 4, choices: 4, slug: '10-tanbun' },
+              { dm: '問題 9', name: '内容理解（中文）', count: 9, choices: 4, slug: '11-chubun' },
+              { dm: '問題 10', name: '内容理解（長文）', count: 4, choices: 4, slug: '11b-choubun' },
+              { dm: '問題 11', name: '統合理解', count: 3, choices: 4, slug: '12-tougou' },
+              { dm: '問題 12', name: '主張理解（長文）', count: 4, choices: 4, slug: '12b-shuchou' },
+              { dm: '問題 13', name: '情報検索', count: 2, choices: 4, slug: '13-johou' },
+            ]
+          },
+          {
+            id: 'ck', label: '第2部：聴解', short: '聴解', isAudio: true, minutes: 55,
+            items: [
+              { dm: '問題 1', name: '課題理解', count: 6, choices: 4, slug: '14-kadai' },
+              { dm: '問題 2', name: 'ポイント理解', count: 7, choices: 4, slug: '15-point' },
+              { dm: '問題 3', name: '概要理解', count: 6, choices: 4, slug: '16-gaiyou' },
+              { dm: '問題 4', name: '即時応答', count: 14, choices: 3, slug: '18-sokuji' },
+              { dm: '問題 5', name: '統合理解', count: 4, choices: 4, slug: '19-tougou' },
+            ]
+          }
+        ]
+      }
+    };
+
+    const state = {
+      view: 'portal',
+      level: 'N5',
+      part: '01',
+      activeTab: 'mg',
+      answers: {},
+      sessionTimers: {},   // { [partId]: remainingSec }
+      sessionStarted: {},  // { [partId]: boolean }
+      sessionFinished: {}, // { [partId]: boolean }
+      sessionPaused: false,
+      timerRunning: false,
+      timerId: null,
+      playlist: [],
+      trackIdx: 0,
+      isPlayingPlaylist: false,
+      gapTimer: null,
+      pendingTimeupNextId: null,
+      resultTab: 'mg',
+      resultFilter: 'all',
+      openSessionId: null, // strictly at most 1 session open at any time
+      qModalRef: null,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    // Logo graceful load
+    const logoImg = el('brand-logo-img');
+    const logoFallback = el('brand-logo-fallback');
+    if (logoImg) {
+      logoImg.addEventListener('load', () => {
+        logoImg.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+      });
+      logoImg.addEventListener('error', () => {
+        logoImg.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
+      });
+    }
+
+    // Dark / Light Theme System
+    function applyTheme(theme) {
+      const next = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.body.classList.toggle('theme-light', next === 'light');
+      const label = next === 'light' ? '☀️ Light' : '🌙 Dark';
+      el('theme-toggle').textContent = label;
+      el('theme-toggle-mob').textContent = label;
+      try { localStorage.setItem('isnc_cbt_theme', next); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('isnc_cbt_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+    }
+
+    function syncNavActive() {
+      el('nav-cbt-btn').classList.add('active');
+      el('nav-cbt-mob').classList.add('active');
+    }
+
+    const GH_USER = 'ichiisenshin';
+    const GH_REPO = 'isnc-choukai-audio';
+
+    // Konfigurasi URL PDF per level (ganti nilai &gid= atau URL file jika sudah punya file terpisah per level)
+    const ANS_BASE = 'https://docs.google.com/spreadsheets/d/1Ej3Lytopv0deR7TVAL__njKrgqqccmGD/export?format=pdf&size=A4&portrait=false&scale=4&top_margin=0.20&bottom_margin=0.20&left_margin=0.20&right_margin=0.20&horizontal_alignment=CENTER&vertical_alignment=MIDDLE&gridlines=false&printtitle=false&sheetnames=false';
+    const SCR_BASE = 'https://docs.google.com/spreadsheets/d/15dFbH7bx1LR_Izn8ymNg6euBBafOI1B6/export?format=pdf&size=A4&portrait=false&scale=4&top_margin=0.20&bottom_margin=0.20&left_margin=0.20&right_margin=0.20&horizontal_alignment=CENTER&vertical_alignment=MIDDLE&gridlines=false&printtitle=false&sheetnames=false';
+    const SOAL_FOLDER = 'https://drive.google.com/drive/folders/1dnhKmPazWlIjZJtxG5DdaGzfgrL-ttYc';
+
+    const LEVEL_PDF_LINKS = {
+      N1: { soal: SOAL_FOLDER, answer: ANS_BASE, kunci: SOAL_FOLDER, score: SCR_BASE },
+      N2: { soal: SOAL_FOLDER, answer: ANS_BASE, kunci: SOAL_FOLDER, score: SCR_BASE },
+      N3: { soal: SOAL_FOLDER, answer: ANS_BASE, kunci: SOAL_FOLDER, score: SCR_BASE },
+      N4: { soal: SOAL_FOLDER, answer: ANS_BASE, kunci: SOAL_FOLDER, score: SCR_BASE },
+      N5: { soal: SOAL_FOLDER, answer: ANS_BASE, kunci: SOAL_FOLDER, score: SCR_BASE },
+    };
+
+    function applyLevelPdfCards(level) {
+      const cfg = LEVEL_PDF_LINKS[level] || LEVEL_PDF_LINKS.N5;
+      el('dl-soal-title').textContent = `Soal PDF — JLPT ${level}`;
+      el('dl-answer-title').textContent = `Answer Sheet PDF — JLPT ${level}`;
+      el('dl-kunci-title').textContent = `Kunci Jawaban PDF — JLPT ${level}`;
+      el('dl-score-title').textContent = `Scoresheet PDF — JLPT ${level}`;
+      el('dl-soal-pdf').href = cfg.soal;
+      el('dl-answer-pdf').href = cfg.answer;
+      el('dl-kunci-pdf').href = cfg.kunci;
+      el('dl-score-pdf').href = cfg.score;
+    }
+
+    function buildPlaylist(level, part) {
+      const ckPart = EXAM_DATA[level].parts.find(p => p.isAudio);
+      if (!ckPart) return [];
+      const list = [];
+      ckPart.items.forEach(item => {
+        for (let q = 1; q <= item.count; q++) {
+          list.push({
+            label: `${item.dm} ${item.name} — No. ${q}`,
+            url: `https://cdn.jsdelivr.net/gh/${GH_USER}/${GH_REPO}@main/${level.toLowerCase()}/part-${part}/${item.slug}/q${q}.mp3`
+          });
+        }
+      });
+      return list;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function stopPlaylist() {
+      state.isPlayingPlaylist = false;
+      clearTimeout(state.gapTimer);
+      const audio = el('exam-audio');
+      audio.pause();
+      el('pl-play-btn').textContent = '▶ Mulai Playlist';
+      el('playlist-status').textContent = 'Playlist dijeda.';
+    }
+
+    function playCurrentTrack() {
+      if (!state.playlist.length) return;
+      if (state.trackIdx >= state.playlist.length) {
+        stopPlaylist();
+        el('now-playing-label').textContent = 'Semua audio Choukai selesai diputar!';
+        el('playlist-status').textContent = 'Silakan tekan Selesai & Ringkas untuk memeriksa jawaban.';
+        return;
+      }
+      const track = state.playlist[state.trackIdx];
+      el('now-playing-label').textContent = track.label;
+      el('track-counter').textContent = `${state.trackIdx + 1} / ${state.playlist.length}`;
+      const mode = el('audio-mode-select').value;
+      const audio = el('exam-audio');
+      const gapSec = Number(el('gap-select').value || 5);
+
+      if (mode === 'sim') {
+        audio.classList.add('hidden');
+        playChime();
+        el('playlist-status').textContent = `Simulasi pemutaran aktif, lanjut otomatis dalam ${gapSec} detik.`;
+        state.gapTimer = setTimeout(() => {
+          if (!state.isPlayingPlaylist) return;
+          state.trackIdx++;
+          playCurrentTrack();
+        }, gapSec * 1000);
+      } else {
+        audio.classList.remove('hidden');
+        audio.src = track.url;
+        el('playlist-status').textContent = `Memutar audio: ${track.label}`;
+        audio.play().catch(() => {
+          el('playlist-status').textContent = 'File audio belum tersedia — beralih ke mode Simulasi Nada untuk uji alur.';
+          stopPlaylist();
+        });
+        audio.onended = () => {
+          if (!state.isPlayingPlaylist) return;
+          el('playlist-status').textContent = `Jeda ${gapSec} detik sebelum nomor berikutnya...`;
+          state.gapTimer = setTimeout(() => {
+            state.trackIdx++;
+            playCurrentTrack();
+          }, gapSec * 1000);
+        };
+      }
+    }
+
+    function getPartObj(partId) {
+      return EXAM_DATA[state.level].parts.find(p => p.id === partId) || EXAM_DATA[state.level].parts[0];
+    }
+
+    function totalQuestionsForLevel(level) {
+      return EXAM_DATA[level].parts.reduce((acc, p) => acc + p.items.reduce((s, it) => s + it.count, 0), 0);
+    }
+
+    function updateProgress() {
+      const total = totalQuestionsForLevel(state.level);
+      const answered = Object.keys(state.answers).length;
+      el('answered-count').textContent = answered;
+      el('total-q-count').textContent = total;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      el('progress-bar').style.width = `${pct}%`;
+    }
+
+    function formatTimer(sec) {
+      const s0 = Math.max(0, sec);
+      const m = Math.floor(s0 / 60);
+      const s = s0 % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function stopTimerLoop() {
+      clearInterval(state.timerId);
+      state.timerId = null;
+      state.timerRunning = false;
+    }
+
+    function startActiveSessionTimer() {
+      stopTimerLoop();
+      const pid = state.activeTab;
+      if (!state.sessionStarted[pid] || state.sessionFinished[pid] || state.sessionPaused) return;
+      state.timerRunning = true;
+      el('timer-toggle-btn').textContent = 'Jeda Timer';
+      el('timer-box').textContent = formatTimer(state.sessionTimers[pid]);
+      state.timerId = setInterval(() => {
+        if (!state.timerRunning || state.sessionPaused) return;
+        const curPid = state.activeTab;
+        if (state.sessionTimers[curPid] > 0) {
+          state.sessionTimers[curPid]--;
+          el('timer-box').textContent = formatTimer(state.sessionTimers[curPid]);
+        } else {
+          handleSessionTimeUp(curPid);
+        }
+      }, 1000);
+    }
+
+    function handleSessionTimeUp(partId) {
+      stopTimerLoop();
+      stopPlaylist();
+      state.sessionFinished[partId] = true;
+      if (state.openSessionId === partId) state.openSessionId = null;
+      const parts = EXAM_DATA[state.level].parts;
+      const idx = parts.findIndex(p => p.id === partId);
+      const curPart = parts[idx];
+      const nextPart = parts.find((p, i) => i !== idx && !state.sessionFinished[p.id]) || null;
+
+      el('timeup-title').textContent = `Waktu Sesi ${idx + 1} (${curPart.short}) Sudah Habis!`;
+      if (nextPart) {
+        state.pendingTimeupNextId = nextPart.id;
+        el('timeup-desc').textContent = `Anda tidak dapat mengubah jawaban Sesi ${idx + 1} lagi. Lanjutkan ke Sesi ${idx + 2} (${nextPart.short} • ${nextPart.minutes} menit).`;
+        el('timeup-next-btn').textContent = `Lanjut ke Sesi ${idx + 2}`;
+      } else {
+        state.pendingTimeupNextId = null;
+        el('timeup-desc').textContent = 'Seluruh sesi ujian telah selesai. Lihat rekap lembar jawaban untuk mengumpulkan ujian.';
+        el('timeup-next-btn').textContent = 'Lihat Rekap & Kumpulkan';
+      }
+      el('timeup-modal').classList.remove('hidden');
+      renderSessionTabs();
+      renderAnswerGrid();
+    }
+
+    function showSessionLockWarning(msg) {
+      const w = el('session-lock-warn');
+      if (!w) return;
+      w.textContent = msg;
+      w.classList.remove('hidden');
+      clearTimeout(showSessionLockWarning._t);
+      showSessionLockWarning._t = setTimeout(() => w.classList.add('hidden'), 3500);
+    }
+
+    function renderSessionTabs() {
+      const container = el('session-tabs');
+      const parts = EXAM_DATA[state.level].parts;
+      container.innerHTML = '';
+
+      parts.forEach((p, idx) => {
+        const pCount = p.items.reduce((s, it) => s + it.count, 0);
+        const isCurrent = p.id === state.activeTab;
+        const isFinished = !!state.sessionFinished[p.id];
+        const isOpenNow = state.openSessionId === p.id;
+        const blockedByOtherOpen = state.openSessionId !== null && state.openSessionId !== p.id;
+        const statusTag = isFinished ? ' ✓' : (isOpenNow ? ' • Aktif' : ' 🔒');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab-btn py-3.5 px-2 text-xs sm:text-sm whitespace-nowrap jp ${isCurrent ? 'active' : ''} ${blockedByOtherOpen ? 'opacity-50' : ''}`;
+        btn.textContent = `Sesi ${idx + 1}: ${p.short} (${pCount}問 • ${p.minutes}m)${statusTag}`;
+        btn.addEventListener('click', () => {
+          if (p.id === state.activeTab) return;
+          if (state.openSessionId !== null && state.openSessionId !== p.id) {
+            const openIdx = parts.findIndex(x => x.id === state.openSessionId);
+            showSessionLockWarning(`Sesi ${openIdx + 1} sedang terbuka. Tutup/selesaikan Sesi ${openIdx + 1} terlebih dahulu sebelum membuka Sesi ${idx + 1}.`);
+            return;
+          }
+          el('session-lock-warn').classList.add('hidden');
+          state.activeTab = p.id;
+          renderSessionTabs();
+          renderAnswerGrid();
+        });
+        container.appendChild(btn);
+      });
+
+      // Update Selesai Sesi / Kumpulkan button label
+      const fBtn = el('finish-btn');
+      if (fBtn) {
+        const allDone = parts.every(p => state.sessionFinished[p.id]);
+        const curIdx = parts.findIndex(p => p.id === state.activeTab);
+        fBtn.textContent = allDone ? 'Kumpulkan Ujian' : `Selesai Sesi ${curIdx + 1}`;
+      }
+    }
+
+    function renderAnswerGrid() {
+      const parts = EXAM_DATA[state.level].parts;
+      const idx = parts.findIndex(p => p.id === state.activeTab);
+      const partObj = parts[idx >= 0 ? idx : 0];
+      const sessionNum = (idx >= 0 ? idx : 0) + 1;
+
+      const isStarted = !!state.sessionStarted[partObj.id];
+      const isFinished = !!state.sessionFinished[partObj.id];
+      const isPaused = state.sessionPaused;
+
+      el('cbt-session-subtitle').textContent = `Sesi ${sessionNum}: ${partObj.label} • Durasi ${partObj.minutes} menit` + (isFinished ? ' (Waktu Habis / Terkunci)' : '');
+      el('timer-box').textContent = formatTimer(state.sessionTimers[partObj.id] ?? partObj.minutes * 60);
+
+      // Update Pause/Resume button visibility & state
+      const pauseBtn = el('timer-toggle-btn');
+      pauseBtn.disabled = !isStarted || isFinished;
+      pauseBtn.classList.toggle('opacity-50', !isStarted || isFinished);
+      pauseBtn.classList.toggle('cursor-not-allowed', !isStarted || isFinished);
+      pauseBtn.textContent = isPaused ? 'Lanjutkan Timer' : 'Jeda Timer';
+
+      const lockCard = el('session-lock-card');
+      const pauseCard = el('session-pause-card');
+      const choukaiPanel = el('choukai-panel');
+      const grid = el('answer-grid');
+
+      if (!isStarted && !isFinished) {
+        lockCard.classList.remove('hidden');
+        pauseCard.classList.add('hidden');
+        choukaiPanel.classList.add('hidden');
+        grid.classList.add('hidden');
+        el('lock-badge').textContent = `Konfirmasi Mulai Sesi ${sessionNum}`;
+        el('lock-title').textContent = `${partObj.label}`;
+        el('lock-desc').textContent = `Durasi sesi ini ${partObj.minutes} menit. Timer akan langsung berjalan begitu Anda menekan tombol di bawah. Soal dan lembar jawaban disembunyikan sebelum sesi dimulai.`;
+        return;
+      }
+
+      if (isPaused && !isFinished) {
+        lockCard.classList.add('hidden');
+        pauseCard.classList.remove('hidden');
+        choukaiPanel.classList.add('hidden');
+        grid.classList.add('hidden');
+        return;
+      }
+
+      // Active or finished view
+      lockCard.classList.add('hidden');
+      pauseCard.classList.add('hidden');
+      grid.classList.remove('hidden');
+      choukaiPanel.classList.toggle('hidden', !partObj.isAudio || isFinished);
+      if (partObj.isAudio && !isFinished) {
+        el('track-counter').textContent = `${Math.min(state.trackIdx + 1, state.playlist.length)} / ${state.playlist.length}`;
+      }
+
+      grid.innerHTML = '';
+      const symbols = ['①', '②', '③', '④'];
+
+      partObj.items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'surface-card rounded-2xl p-4 space-y-3';
+
+        const hdr = document.createElement('div');
+        hdr.className = 'flex items-center justify-between border-b pb-2.5';
+        hdr.style.borderColor = 'var(--border-card)';
+        hdr.innerHTML = `<div class="text-xs font-bold jp">${item.dm}　${item.name}</div><div class="text-[11px] font-mono font-semibold text-muted-theme">${item.count}問${isFinished ? ' • Terkunci' : ''}</div>`;
+        card.appendChild(hdr);
+
+        const list = document.createElement('div');
+        list.className = 'space-y-1.5';
+        for (let q = 1; q <= item.count; q++) {
+          const key = `${partObj.id}:${item.slug}:${q}`;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 py-0.5';
+
+          const numWrap = document.createElement('button');
+          numWrap.type = 'button';
+          numWrap.className = 'flex-1 flex items-center justify-start gap-2 pr-3 py-0.5 rounded-lg text-left cursor-pointer transition hover:bg-white/5';
+          numWrap.title = 'Klik area ini untuk melihat soal';
+          numWrap.innerHTML = `<span class="jlpt-qno font-mono min-w-[2.2rem] text-center" style="border-color: var(--border-card); color: var(--text-main);">${q}</span><span class="text-[11px] text-muted-theme opacity-0 hover:opacity-100 transition">Lihat soal</span>`;
+          numWrap.addEventListener('click', () => openQuestionModal(partObj.id, item.slug, q));
+          row.appendChild(numWrap);
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex items-center gap-1.5';
+          for (let c = 1; c <= item.choices; c++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.disabled = isFinished;
+            b.className = `choice-btn w-9 h-8 rounded-lg text-xs font-bold jp ${state.answers[key] === c ? 'active' : ''} ${isFinished ? 'opacity-60 cursor-not-allowed' : ''}`;
+            b.textContent = symbols[c - 1];
+            b.addEventListener('click', () => {
+              if (isFinished) return;
+              if (state.answers[key] === c) delete state.answers[key];
+              else state.answers[key] = c;
+              renderAnswerGrid();
+              updateProgress();
+            });
+            btnGroup.appendChild(b);
+          }
+          row.appendChild(btnGroup);
+          list.appendChild(row);
+        }
+        card.appendChild(list);
+        grid.appendChild(card);
+      });
+    }
+
+    function enterCbt() {
+      state.level = el('level-select').value;
+      state.part = (el('part-input').value.trim() || '01').padStart(2, '0');
+      const parts = EXAM_DATA[state.level].parts;
+      state.activeTab = parts[0].id;
+      state.openSessionId = null;
+      state.answers = {};
+      state.sessionTimers = {};
+      state.sessionStarted = {};
+      state.sessionFinished = {};
+      parts.forEach(p => {
+        state.sessionTimers[p.id] = p.minutes * 60;
+        state.sessionStarted[p.id] = false;
+        state.sessionFinished[p.id] = false;
+      });
+      state.sessionPaused = false;
+      state.playlist = buildPlaylist(state.level, state.part);
+      state.trackIdx = 0;
+      stopPlaylist();
+      stopTimerLoop();
+
+      state.view = 'cbt';
+      el('portal-view').classList.add('hidden');
+      el('result-view').classList.add('hidden');
+      el('cbt-view').classList.remove('hidden');
+      el('timer-box').classList.remove('hidden');
+      el('cbt-title').textContent = `JLPT ${state.level} — Part ${state.part} (${EXAM_DATA[state.level].sessions} Sesi)`;
+      applyLevelPdfCards(state.level);
+      el('mobile-menu').classList.add('hidden');
+      el('mobile-menu').classList.remove('flex');
+
+      syncNavActive();
+      renderSessionTabs();
+      renderAnswerGrid();
+      updateProgress();
+    }
+
+    function enterPortalConfirmed() {
+      stopPlaylist();
+      stopTimerLoop();
+      state.sessionPaused = false;
+      state.view = 'portal';
+      el('cbt-view').classList.add('hidden');
+      el('result-view').classList.add('hidden');
+      el('portal-view').classList.remove('hidden');
+      el('timer-box').classList.add('hidden');
+      el('exit-modal-1').classList.add('hidden');
+      el('exit-modal-2').classList.add('hidden');
+      el('summary-modal').classList.add('hidden');
+      el('timeup-modal').classList.add('hidden');
+      el('early-finish-modal').classList.add('hidden');
+      el('mobile-menu').classList.add('hidden');
+      el('mobile-menu').classList.remove('flex');
+      syncNavActive();
+    }
+
+    function requestExitToPortal() {
+      if (state.view !== 'cbt') {
+        enterPortalConfirmed();
+        return;
+      }
+      el('exit-modal-1').classList.remove('hidden');
+    }
+
+    function togglePauseSession() {
+      const pid = state.activeTab;
+      if (!state.sessionStarted[pid] || state.sessionFinished[pid]) return;
+      if (!state.sessionPaused) {
+        state.sessionPaused = true;
+        stopTimerLoop();
+        stopPlaylist();
+      } else {
+        state.sessionPaused = false;
+        startActiveSessionTimer();
+      }
+      renderAnswerGrid();
+    }
+
+    function openSummary() {
+      const parts = EXAM_DATA[state.level].parts;
+      const body = el('summary-body');
+      body.innerHTML = '';
+      parts.forEach((p, idx) => {
+        const tot = p.items.reduce((s, it) => s + it.count, 0);
+        let done = 0;
+        p.items.forEach(it => {
+          for (let q = 1; q <= it.count; q++) {
+            if (state.answers[`${p.id}:${it.slug}:${q}`]) done++;
+          }
+        });
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-soft';
+        row.innerHTML = `<span class="jp font-semibold">Sesi ${idx + 1}: ${p.short}</span><span class="font-mono font-bold" style="color: ${done === tot ? '#34d399' : 'var(--accent)'};">${done} / ${tot} terjawab</span>`;
+        body.appendChild(row);
+      });
+      el('summary-modal').classList.remove('hidden');
+    }
+
+    // Deterministic simulated answer key (1..choices) so review works smoothly offline
+    function getSampleKey(level, partId, slug, q, choices) {
+      const seedStr = `${level}:${partId}:${slug}:${q}`;
+      let h = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+      }
+      return (h % choices) + 1;
+    }
+
+    const JLPT_THRESHOLDS = {
+      N5: { total: 80, combinedGengoDokkai: true, minGengoDokkai: 38, minChoukai: 19 },
+      N4: { total: 90, combinedGengoDokkai: true, minGengoDokkai: 38, minChoukai: 19 },
+      N3: { total: 95, combinedGengoDokkai: false, minGengo: 19, minDokkai: 19, minChoukai: 19 },
+      N2: { total: 90, combinedGengoDokkai: false, minGengo: 19, minDokkai: 19, minChoukai: 19 },
+      N1: { total: 100, combinedGengoDokkai: false, minGengo: 19, minDokkai: 19, minChoukai: 19 },
+    };
+
+    function classifyCategory(slug) {
+      if (slug.startsWith('01-') || slug.startsWith('02-') || slug.startsWith('03-') || slug.startsWith('04-') || slug.startsWith('05-') || slug.startsWith('06-')) return 'mg';
+      if (slug.startsWith('07-') || slug.startsWith('08-') || slug.startsWith('09-')) return 'bp';
+      if (slug.startsWith('10-') || slug.startsWith('11') || slug.startsWith('12') || slug.startsWith('13-')) return 'dk';
+      return 'ck';
+    }
+
+    function setResultFilter(nextFilter) {
+      state.resultFilter = nextFilter;
+      renderResultFilterBar();
+      renderResultList();
+    }
+
+    function renderResultFilterBar() {
+      const bar = el('result-filter-bar');
+      const btns = [
+        { id: 'all', label: 'Lihat Semua' },
+        { id: 'correct', label: 'Benar Saja' },
+        { id: 'wrong', label: 'Salah Saja' },
+        { id: 'empty', label: 'Kosong Saja' },
+      ];
+      bar.innerHTML = '';
+      btns.forEach(b => {
+        const active = state.resultFilter === b.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'btn-accent' : 'surface-card hover:opacity-90'}`;
+        btn.textContent = b.label;
+        btn.addEventListener('click', () => setResultFilter(b.id));
+        bar.appendChild(btn);
+      });
+    }
+
+    function submitAndShowResults() {
+      stopPlaylist();
+      stopTimerLoop();
+      el('summary-modal').classList.add('hidden');
+      el('timeup-modal').classList.add('hidden');
+      el('cbt-view').classList.add('hidden');
+      el('timer-box').classList.add('hidden');
+      el('result-view').classList.remove('hidden');
+      state.view = 'result';
+      state.resultTab = EXAM_DATA[state.level].parts[0].id;
+      state.resultFilter = 'all';
+      el('result-title').textContent = `JLPT ${state.level} — Part ${state.part}`;
+
+      let totalQ = 0, totalCorrect = 0, totalWrong = 0, totalEmpty = 0;
+      const cats = {
+        mg: { label: '文字・語彙 (Moji-Goi)', c: 0, t: 0 },
+        bp: { label: '文法 (Bunpou)', c: 0, t: 0 },
+        dk: { label: '読解 (Dokkai)', c: 0, t: 0 },
+        ck: { label: '聴解 (Choukai)', c: 0, t: 0 },
+      };
+
+      EXAM_DATA[state.level].parts.forEach(p => {
+        p.items.forEach(it => {
+          const cat = classifyCategory(it.slug);
+          for (let q = 1; q <= it.count; q++) {
+            totalQ++;
+            cats[cat].t++;
+            const ans = state.answers[`${p.id}:${it.slug}:${q}`];
+            const key = getSampleKey(state.level, p.id, it.slug, q, it.choices);
+            if (!ans) totalEmpty++;
+            else if (ans === key) { totalCorrect++; cats[cat].c++; }
+            else totalWrong++;
+          }
+        });
+      });
+
+      // Official proportional scores (max 180)
+      const th = JLPT_THRESHOLDS[state.level] || JLPT_THRESHOLDS.N5;
+      const mgPlusBpC = cats.mg.c + cats.bp.c;
+      const mgPlusBpT = Math.max(1, cats.mg.t + cats.bp.t);
+      const dkT = Math.max(1, cats.dk.t);
+      const ckT = Math.max(1, cats.ck.t);
+      const gengoDokkaiC = cats.mg.c + cats.bp.c + cats.dk.c;
+      const gengoDokkaiT = Math.max(1, cats.mg.t + cats.bp.t + cats.dk.t);
+
+      const scoreGengo = Math.round((mgPlusBpC / mgPlusBpT) * 60);
+      const scoreDokkai = Math.round((cats.dk.c / dkT) * 60);
+      const scoreChoukai = Math.round((cats.ck.c / ckT) * 60);
+      const scoreGengoDokkai120 = Math.round((gengoDokkaiC / gengoDokkaiT) * 120);
+      const totalScore180 = th.combinedGengoDokkai ? (scoreGengoDokkai120 + scoreChoukai) : (scoreGengo + scoreDokkai + scoreChoukai);
+
+      const passTotal = totalScore180 >= th.total;
+      let passSections = false;
+      if (th.combinedGengoDokkai) {
+        passSections = scoreGengoDokkai120 >= th.minGengoDokkai && scoreChoukai >= th.minChoukai;
+      } else {
+        passSections = scoreGengo >= th.minGengo && scoreDokkai >= th.minDokkai && scoreChoukai >= th.minChoukai;
+      }
+      const overallPass = passTotal && passSections;
+
+      // Per-category display badge helper
+      const catBadge = (passed) => passed
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: rgba(16,185,129,0.16); color: #34d399;">Lulus</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: rgba(239,68,68,0.16); color: #f87171;">Belum</span>`;
+
+      const mgPct = Math.round((cats.mg.c / Math.max(1, cats.mg.t)) * 100);
+      const bpPct = Math.round((cats.bp.c / Math.max(1, cats.bp.t)) * 100);
+      const dkPct = Math.round((cats.dk.c / Math.max(1, cats.dk.t)) * 100);
+      const ckPct = Math.round((cats.ck.c / Math.max(1, cats.ck.t)) * 100);
+
+      const mgPass = th.combinedGengoDokkai ? (scoreGengoDokkai120 >= th.minGengoDokkai) : (scoreGengo >= th.minGengo);
+      const bpPass = th.combinedGengoDokkai ? (scoreGengoDokkai120 >= th.minGengoDokkai) : (scoreGengo >= th.minGengo);
+      const dkPass = th.combinedGengoDokkai ? (scoreGengoDokkai120 >= th.minGengoDokkai) : (scoreDokkai >= th.minDokkai);
+      const ckPass = scoreChoukai >= th.minChoukai;
+
+      el('result-pass-panel').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-4" style="border-color: var(--border-card);">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent);">Evaluasi Kelulusan JLPT ${state.level}</p>
+            <div class="flex items-baseline gap-2.5 mt-1 flex-wrap">
+              <span class="text-3xl font-extrabold" style="color: ${overallPass ? '#34d399' : '#f87171'};">${totalScore180}</span>
+              <span class="text-sm font-semibold text-muted-theme">/ 180 (Batas 合格点: ${th.total})</span>
+            </div>
+            <p class="text-[11px] text-muted-theme mt-1">
+              ${th.combinedGengoDokkai
+                ? `言語知識・読解: ${scoreGengoDokkai120}/120 (min ${th.minGengoDokkai}) • 聴解: ${scoreChoukai}/60 (min ${th.minChoukai})`
+                : `言語知識: ${scoreGengo}/60 (min ${th.minGengo}) • 読解: ${scoreDokkai}/60 (min ${th.minDokkai}) • 聴解: ${scoreChoukai}/60 (min ${th.minChoukai})`}
+            </p>
+          </div>
+          <div class="px-5 py-2.5 rounded-2xl text-center font-extrabold text-sm jp shrink-0"
+               style="background: ${overallPass ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)'}; color: ${overallPass ? '#34d399' : '#f87171'}; border: 1px solid ${overallPass ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)'};">
+            ${overallPass ? '合格 • LULUS' : '不合格 • BELUM LULUS'}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="surface-soft rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold jp">文字・語彙</span>
+              ${catBadge(mgPass)}
+            </div>
+            <div class="text-lg font-extrabold">${mgPct}% <span class="text-xs font-mono text-muted-theme">(${cats.mg.c}/${cats.mg.t})</span></div>
+            <div class="text-[11px] text-muted-theme">${th.combinedGengoDokkai ? `Bagian 言語・読解: ${scoreGengoDokkai120}/120` : `Sesi 言語知識: ${scoreGengo}/60`}</div>
+          </div>
+
+          <div class="surface-soft rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold jp">文法</span>
+              ${catBadge(bpPass)}
+            </div>
+            <div class="text-lg font-extrabold">${bpPct}% <span class="text-xs font-mono text-muted-theme">(${cats.bp.c}/${cats.bp.t})</span></div>
+            <div class="text-[11px] text-muted-theme">${th.combinedGengoDokkai ? `Bagian 言語・読解: ${scoreGengoDokkai120}/120` : `Sesi 言語知識: ${scoreGengo}/60`}</div>
+          </div>
+
+          <div class="surface-soft rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold jp">読解</span>
+              ${catBadge(dkPass)}
+            </div>
+            <div class="text-lg font-extrabold">${dkPct}% <span class="text-xs font-mono text-muted-theme">(${cats.dk.c}/${cats.dk.t})</span></div>
+            <div class="text-[11px] text-muted-theme">${th.combinedGengoDokkai ? `Bagian 言語・読解: ${scoreGengoDokkai120}/120` : `Skor 読解: ${scoreDokkai}/60`}</div>
+          </div>
+
+          <div class="surface-soft rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold jp">聴解</span>
+              ${catBadge(ckPass)}
+            </div>
+            <div class="text-lg font-extrabold">${ckPct}% <span class="text-xs font-mono text-muted-theme">(${cats.ck.c}/${cats.ck.t})</span></div>
+            <div class="text-[11px] text-muted-theme">Skor 聴解: ${scoreChoukai}/60 (min ${th.minChoukai})</div>
+          </div>
+        </div>
+      `;
+
+      const pct = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+      el('result-stats').innerHTML = `
+        <button type="button" id="stat-correct-btn" class="surface-card rounded-2xl p-4 text-center hover:opacity-90 transition cursor-pointer">
+          <div class="text-2xl font-extrabold" style="color: #34d399;">${totalCorrect}</div>
+          <div class="text-xs text-muted-theme mt-0.5">Benar</div>
+        </button>
+        <button type="button" id="stat-wrong-btn" class="surface-card rounded-2xl p-4 text-center hover:opacity-90 transition cursor-pointer">
+          <div class="text-2xl font-extrabold" style="color: #f87171;">${totalWrong}</div>
+          <div class="text-xs text-muted-theme mt-0.5">Salah</div>
+        </button>
+        <button type="button" id="stat-empty-btn" class="surface-card rounded-2xl p-4 text-center hover:opacity-90 transition cursor-pointer">
+          <div class="text-2xl font-extrabold text-muted-theme">${totalEmpty}</div>
+          <div class="text-xs text-muted-theme mt-0.5">Kosong</div>
+        </button>
+        <button type="button" id="stat-all-btn" class="surface-card rounded-2xl p-4 text-center hover:opacity-90 transition cursor-pointer">
+          <div class="text-2xl font-extrabold" style="color: var(--accent);">${pct}%</div>
+          <div class="text-xs text-muted-theme mt-0.5">Skor Akurasi</div>
+        </button>
+      `;
+      el('stat-correct-btn').addEventListener('click', () => setResultFilter('correct'));
+      el('stat-wrong-btn').addEventListener('click', () => setResultFilter('wrong'));
+      el('stat-empty-btn').addEventListener('click', () => setResultFilter('empty'));
+      el('stat-all-btn').addEventListener('click', () => setResultFilter('all'));
+
+      renderResultFilterBar();
+      renderResultTabs();
+      renderResultList();
+    }
+
+    function renderResultTabs() {
+      const container = el('result-tabs');
+      container.innerHTML = '';
+      EXAM_DATA[state.level].parts.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab-btn py-3.5 px-2 text-xs sm:text-sm whitespace-nowrap jp ${state.resultTab === p.id ? 'active' : ''}`;
+        btn.textContent = `Sesi ${idx + 1}: ${p.short}`;
+        btn.addEventListener('click', () => {
+          state.resultTab = p.id;
+          renderResultTabs();
+          renderResultList();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderResultList() {
+      const p = getPartObj(state.resultTab);
+      const listEl = el('result-list');
+      listEl.innerHTML = '';
+      const symbols = ['①', '②', '③', '④'];
+      let shownCount = 0;
+
+      p.items.forEach(item => {
+        const itemsWrap = document.createElement('div');
+        itemsWrap.className = 'space-y-2';
+        let groupMatches = 0;
+
+        for (let q = 1; q <= item.count; q++) {
+          const ans = state.answers[`${p.id}:${item.slug}:${q}`];
+          const key = getSampleKey(state.level, p.id, item.slug, q, item.choices);
+          const isEmpty = !ans;
+          const isCorrect = ans === key;
+
+          if (state.resultFilter === 'correct' && !isCorrect) continue;
+          if (state.resultFilter === 'wrong' && (isEmpty || isCorrect)) continue;
+          if (state.resultFilter === 'empty' && !isEmpty) continue;
+
+          groupMatches++;
+          shownCount++;
+
+          const badgeBg = isEmpty ? 'rgba(148,163,184,0.16)' : (isCorrect ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)');
+          const badgeColor = isEmpty ? '#cbd5e1' : (isCorrect ? '#34d399' : '#f87171');
+          const badgeText = isEmpty ? 'Kosong' : (isCorrect ? 'Benar' : 'Salah');
+
+          const row = document.createElement('div');
+          row.className = 'surface-soft rounded-xl p-3 space-y-1.5 text-xs';
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-semibold">
+                <span class="jlpt-qno font-mono">${q}</span>
+                <span>Jawaban Anda: <strong class="jp">${ans ? symbols[ans - 1] : '—'}</strong></span>
+                <span class="text-muted-theme">•</span>
+                <span>Kunci: <strong class="jp" style="color: #34d399;">${symbols[key - 1]}</strong></span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px]" style="background: ${badgeBg}; color: ${badgeColor};">${badgeText}</span>
+            </div>
+            <p class="text-muted-theme leading-relaxed">
+              <strong>Penjelasan (${item.name} No. ${q}):</strong> Pilihan yang tepat adalah <strong class="jp">${symbols[key - 1]}</strong>. ${isEmpty ? 'Anda belum mengisi nomor ini.' : (isCorrect ? 'Jawaban Anda sudah sesuai dengan kunci.' : `Anda memilih ${symbols[ans - 1]}; periksa kembali pola/makna soal pada lembar ${item.dm}.`)}
+            </p>
+          `;
+          itemsWrap.appendChild(row);
+        }
+
+        if (groupMatches > 0) {
+          const group = document.createElement('div');
+          group.className = 'surface-card rounded-2xl p-4 sm:p-5 space-y-3';
+          group.innerHTML = `<div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-card);"><h3 class="text-sm font-bold jp">${item.dm}　${item.name}</h3><span class="text-xs font-mono text-muted-theme">${groupMatches} / ${item.count}問</span></div>`;
+          group.appendChild(itemsWrap);
+          listEl.appendChild(group);
+        }
+      });
+
+      if (shownCount === 0) {
+        listEl.innerHTML = `<div class="surface-card rounded-2xl p-8 text-center text-sm text-muted-theme">Tidak ada soal pada filter ini untuk sesi <strong>${p.short}</strong>.</div>`;
+      }
+    }
+
+    function getFlatItemsForPart(partObj) {
+      const flat = [];
+      partObj.items.forEach(item => {
+        for (let q = 1; q <= item.count; q++) {
+          flat.push({ partId: partObj.id, item, q });
+        }
+      });
+      return flat;
+    }
+
+    function openQuestionModal(partId, slug, q) {
+      const partObj = getPartObj(partId);
+      const item = partObj.items.find(it => it.slug === slug) || partObj.items[0];
+      const flat = getFlatItemsForPart(partObj);
+      const idx = flat.findIndex(f => f.item.slug === slug && f.q === q);
+      state.qModalRef = { partId, slug, q };
+
+      el('qmodal-meta').textContent = `JLPT ${state.level} • Part ${state.part} • ${item.dm} ${item.name}`;
+      el('qmodal-title').textContent = `Soal No. ${q}`;
+      el('qmodal-body').textContent =
+        `[${item.dm} — ${item.name} • Nomor ${q}]
+` +
+        `Teks soal resmi JLPT ${state.level} Part ${state.part} akan tampil di sini setelah file soal dihubungkan. Pilih jawaban Anda di bawah ini.`;
+
+      const choicesEl = el('qmodal-choices');
+      choicesEl.innerHTML = '';
+      const symbols = ['①', '②', '③', '④'];
+      const key = `${partId}:${slug}:${q}`;
+      const isFinished = !!state.sessionFinished[partId];
+
+      for (let c = 1; c <= item.choices; c++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.disabled = isFinished;
+        b.className = `choice-btn py-2.5 rounded-xl text-sm font-bold jp ${state.answers[key] === c ? 'active' : ''} ${isFinished ? 'opacity-60 cursor-not-allowed' : ''}`;
+        b.textContent = symbols[c - 1];
+        b.addEventListener('click', () => {
+          if (isFinished) return;
+          if (state.answers[key] === c) delete state.answers[key];
+          else state.answers[key] = c;
+          renderAnswerGrid();
+          updateProgress();
+          openQuestionModal(partId, slug, q);
+        });
+        choicesEl.appendChild(b);
+      }
+
+      const prevBtn = el('qmodal-prev-btn');
+      const nextBtn = el('qmodal-next-btn');
+      prevBtn.disabled = idx <= 0;
+      prevBtn.classList.toggle('opacity-45', idx <= 0);
+      prevBtn.onclick = () => {
+        if (idx > 0) {
+          const t = flat[idx - 1];
+          openQuestionModal(t.partId, t.item.slug, t.q);
+        }
+      };
+      nextBtn.disabled = idx >= flat.length - 1;
+      nextBtn.classList.toggle('opacity-45', idx >= flat.length - 1);
+      nextBtn.onclick = () => {
+        if (idx < flat.length - 1) {
+          const t = flat[idx + 1];
+          openQuestionModal(t.partId, t.item.slug, t.q);
+        }
+      };
+
+      el('question-modal').classList.remove('hidden');
+    }
+
+    // Wire events
+    el('theme-toggle').addEventListener('click', toggleTheme);
+    el('theme-toggle-mob').addEventListener('click', toggleTheme);
+    el('mobile-menu-btn').addEventListener('click', () => {
+      const m = el('mobile-menu');
+      const hidden = m.classList.contains('hidden');
+      m.classList.toggle('hidden', !hidden);
+      m.classList.toggle('flex', hidden);
+    });
+
+    el('nav-cbt-btn').addEventListener('click', requestExitToPortal);
+    el('nav-cbt-mob').addEventListener('click', requestExitToPortal);
+    el('back-portal-btn').addEventListener('click', requestExitToPortal);
+
+    // Double-confirmation exit modal events
+    el('exit1-cancel-btn').addEventListener('click', () => el('exit-modal-1').classList.add('hidden'));
+    el('exit1-next-btn').addEventListener('click', () => {
+      el('exit-modal-1').classList.add('hidden');
+      el('exit-modal-2').classList.remove('hidden');
+    });
+    el('exit2-cancel-btn').addEventListener('click', () => el('exit-modal-2').classList.add('hidden'));
+    el('exit2-confirm-btn').addEventListener('click', enterPortalConfirmed);
+
+    // Start session confirmation button
+    el('lock-start-btn').addEventListener('click', () => {
+      const pid = state.activeTab;
+      if (state.openSessionId !== null && state.openSessionId !== pid) return;
+      state.openSessionId = pid;
+      state.sessionStarted[pid] = true;
+      state.sessionPaused = false;
+      renderSessionTabs();
+      renderAnswerGrid();
+      startActiveSessionTimer();
+    });
+
+    // Pause / Resume buttons
+    el('timer-toggle-btn').addEventListener('click', togglePauseSession);
+    el('resume-session-btn').addEventListener('click', togglePauseSession);
+
+    // Time-up modal next button
+    el('timeup-next-btn').addEventListener('click', () => {
+      el('timeup-modal').classList.add('hidden');
+      if (state.pendingTimeupNextId) {
+        state.activeTab = state.pendingTimeupNextId;
+        state.sessionPaused = false;
+        renderSessionTabs();
+        renderAnswerGrid();
+      } else {
+        openSummary();
+      }
+    });
+
+    el('start-cbt-btn').addEventListener('click', enterCbt);
+    el('qmodal-close-btn').addEventListener('click', () => el('question-modal').classList.add('hidden'));
+    el('finish-btn').addEventListener('click', () => {
+      const pid = state.activeTab;
+      const parts = EXAM_DATA[state.level].parts;
+      const curIdx = parts.findIndex(p => p.id === pid);
+      const curPart = parts[curIdx];
+      const remSec = state.sessionTimers[pid] ?? 0;
+
+      // If session not yet started or already finished, just handle normally
+      if (parts.every(p => state.sessionFinished[p.id])) {
+        openSummary();
+        return;
+      }
+      if (!state.sessionStarted[pid] || state.sessionFinished[pid]) {
+        return;
+      }
+
+      // If time really ran out -> mandatory move to next session (no Tidak button)
+      if (remSec <= 0) {
+        handleSessionTimeUp(pid);
+        return;
+      }
+
+      // Time still remains -> pause timer, hide questions, ask Ya / Tidak
+      state.sessionPaused = true;
+      stopTimerLoop();
+      stopPlaylist();
+      renderAnswerGrid();
+
+      el('early-title').textContent = `Selesaikan Sesi ${curIdx + 1} (${curPart.short}) Sekarang?`;
+      el('early-desc').textContent = 'Timer dimatikan sementara dan soal disembunyikan. Apakah Anda yakin ingin mengakhiri sesi ini?';
+      el('early-remaining').textContent = `Sisa waktu: ${formatTimer(remSec)}`;
+      el('early-finish-modal').classList.remove('hidden');
+    });
+
+    el('early-no-btn').addEventListener('click', () => {
+      el('early-finish-modal').classList.add('hidden');
+      state.sessionPaused = false;
+      renderAnswerGrid();
+      startActiveSessionTimer();
+    });
+
+    el('early-yes-btn').addEventListener('click', () => {
+      el('early-finish-modal').classList.add('hidden');
+      const pid = state.activeTab;
+      const parts = EXAM_DATA[state.level].parts;
+      const curIdx = parts.findIndex(p => p.id === pid);
+      state.sessionFinished[pid] = true;
+      if (state.openSessionId === pid) state.openSessionId = null;
+      state.sessionPaused = false;
+      stopTimerLoop();
+      stopPlaylist();
+
+      const nextUnfinished = parts.find(p => !state.sessionFinished[p.id]);
+      if (nextUnfinished) {
+        state.activeTab = nextUnfinished.id;
+        renderSessionTabs();
+        renderAnswerGrid();
+      } else {
+        renderSessionTabs();
+        renderAnswerGrid();
+        openSummary();
+      }
+    });
+    el('close-modal-btn').addEventListener('click', () => el('summary-modal').classList.add('hidden'));
+    el('submit-exam-btn').addEventListener('click', submitAndShowResults);
+
+    el('result-portal-btn').addEventListener('click', enterPortalConfirmed);
+    el('result-retry-btn').addEventListener('click', enterCbt);
+
+    el('pl-play-btn').addEventListener('click', () => {
+      if (state.isPlayingPlaylist) {
+        stopPlaylist();
+      } else {
+        state.isPlayingPlaylist = true;
+        el('pl-play-btn').textContent = '⏸ Jeda Playlist';
+        playCurrentTrack();
+      }
+    });
+    el('pl-prev-btn').addEventListener('click', () => {
+      state.trackIdx = Math.max(0, state.trackIdx - 1);
+      if (state.isPlayingPlaylist) { clearTimeout(state.gapTimer); playCurrentTrack(); }
+      else el('track-counter').textContent = `${state.trackIdx + 1} / ${state.playlist.length}`;
+    });
+    el('pl-next-btn').addEventListener('click', () => {
+      state.trackIdx = Math.min(state.playlist.length - 1, state.trackIdx + 1);
+      if (state.isPlayingPlaylist) { clearTimeout(state.gapTimer); playCurrentTrack(); }
+      else el('track-counter').textContent = `${state.trackIdx + 1} / ${state.playlist.length}`;
+    });
+
+    // Init
+    initTheme();
+    syncNavActive();
+  </script>
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'id',
+          includedLanguages: 'id,en,ja,vi,hi,zh-CN,ko,th',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+    (function() {
+      const LANG_STORAGE_KEY = 'isnc_lang';
+      let currentSiteLang = 'id';
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved) currentSiteLang = saved;
+      } catch (err) {}
+
+      function setGoogTransCookie(lang) {
+        const val = (!lang || lang === 'id') ? '' : ('/id/' + lang);
+        document.cookie = 'googtrans=' + val + '; path=/';
+        if (location.hostname && location.hostname.indexOf('.') !== -1) {
+          document.cookie = 'googtrans=' + val + '; path=/; domain=.' + location.hostname;
+        }
+      }
+
+      function applySiteLang(lang, isReapply) {
+        const targetLang = lang || 'id';
+        currentSiteLang = targetLang;
+        try {
+          if (targetLang === 'id') localStorage.removeItem(LANG_STORAGE_KEY);
+          else localStorage.setItem(LANG_STORAGE_KEY, targetLang);
+        } catch (err) {}
+        setGoogTransCookie(targetLang);
+
+        const gtCombo = document.querySelector('.goog-te-combo');
+        if (gtCombo) {
+          if (targetLang === 'id') {
+            if (!isReapply) {
+              gtCombo.value = 'id';
+              gtCombo.dispatchEvent(new Event('change'));
+              setTimeout(() => {
+                if (document.documentElement.classList.contains('translated-ltr') || document.documentElement.classList.contains('translated-rtl')) {
+                  location.reload();
+                }
+              }, 250);
+            }
+          } else {
+            if (isReapply && gtCombo.value === targetLang) {
+              gtCombo.value = '';
+              gtCombo.dispatchEvent(new Event('change'));
+            }
+            gtCombo.value = targetLang;
+            gtCombo.dispatchEvent(new Event('change'));
+          }
+        } else if (!isReapply && targetLang !== 'id') {
+          location.reload();
+        }
+      }
+
+      const mainHeader = document.getElementById('main-header');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const deskTrigger = document.getElementById('lang-trigger-desk');
+      const deskList = document.getElementById('lang-list-desk');
+      const mobTrigger = document.getElementById('lang-trigger-mob');
+      const mobList = document.getElementById('lang-list-mob');
+
+      function setLangMenuOpen(isOpen) {
+        if (deskList) deskList.classList.toggle('open', isOpen);
+        if (mobList) mobList.classList.toggle('open', isOpen);
+        if (deskTrigger) deskTrigger.setAttribute('aria-expanded', String(isOpen));
+        if (mobTrigger) mobTrigger.setAttribute('aria-expanded', String(isOpen));
+        if (mainHeader) mainHeader.classList.toggle('lang-open', isOpen);
+        if (mobileMenu) mobileMenu.classList.toggle('lang-open', isOpen);
+      }
+
+      function updateSelectedLangUI(lang, label) {
+        document.querySelectorAll('.lang-trigger-label').forEach(el => {
+          el.textContent = label || 'Translate';
+        });
+        document.querySelectorAll('.lang-option-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+      }
+
+      if (currentSiteLang && currentSiteLang !== 'id') {
+        const matchBtn = document.querySelector(`.lang-option-btn[data-lang="${currentSiteLang}"]`);
+        if (matchBtn) {
+          updateSelectedLangUI(currentSiteLang, matchBtn.getAttribute('data-label') || 'Translate');
+        }
+        let tries = 0;
+        const waitGt = setInterval(() => {
+          tries += 1;
+          const gtCombo = document.querySelector('.goog-te-combo');
+          if (gtCombo) {
+            clearInterval(waitGt);
+            applySiteLang(currentSiteLang, true);
+          } else if (tries > 25) {
+            clearInterval(waitGt);
+          }
+        }, 250);
+      }
+
+      [deskTrigger, mobTrigger].forEach(btn => {
+        if (!btn) return;
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const currentlyOpen = (deskList && deskList.classList.contains('open')) || (mobList && mobList.classList.contains('open'));
+          setLangMenuOpen(!currentlyOpen);
+        });
+      });
+
+      document.querySelectorAll('.lang-option-btn').forEach(btn => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const lang = btn.getAttribute('data-lang');
+          const label = btn.getAttribute('data-label') || 'Translate';
+          updateSelectedLangUI(lang, label);
+          setLangMenuOpen(false);
+          applySiteLang(lang, false);
+        });
+      });
+
+      document.addEventListener('click', (ev) => {
+        const insideLang = ev.target.closest('#lang-menu-desk, #lang-menu-mob');
+        if (!insideLang) setLangMenuOpen(false);
+      });
+    })();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    (function () {
+      window.ISNC_CBT_API = 'https://script.google.com/macros/s/AKfycbyQQLavorm4JEXEWRSqUAoffBpxE-nadMa9EepPvbn-aR9stUutiSOf53hgPoVlMxKpiw/exec';
+      window.ISNC_LIVE_CBT = window.ISNC_LIVE_CBT || {};
+
+      async function syncLiveCbtPackage(level, part) {
+        const url = `${window.ISNC_CBT_API}?action=cbt&level=${encodeURIComponent(level)}&part=${encodeURIComponent(part)}`;
+        try {
+          const res = await fetch(url, { method: 'GET' });
+          const data = await res.json();
+          if (!data || !data.ok) return;
+          const key = `${level}-${part}`;
+          window.ISNC_LIVE_CBT[key] = data;
+
+          // Perbarui badge status jika ada elemen dengan data-cbt-status="N5-01"
+          document.querySelectorAll(`[data-cbt-status="${key}"]`).forEach(el => {
+            el.textContent = data.status === 'ACC' ? 'Buka' : (data.status === 'COMING_SOON' ? 'Coming Soon' : 'Draft');
+            el.dataset.state = data.status;
+          });
+
+          document.dispatchEvent(new CustomEvent('isnc:cbt-status', { detail: data }));
+        } catch (err) {
+          // Biarkan silent agar tampilan portal tetap mulus saat offline / belum redeploy
+          console.warn('ISNC CBT live sync skipped:', err);
+        }
+      }
+
+      window.syncLiveCbtPackage = syncLiveCbtPackage;
+      document.addEventListener('DOMContentLoaded', () => {
+        syncLiveCbtPackage('N5', '01');
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // SAKLAR MAINTENANCE:
+      // Ubah false -> true untuk menutup website sementara ke publik.
+      // Tambahkan ?preview=1 di akhir URL agar KAMU tetap bisa lihat & tes tampilan asli.
+      const MAINTENANCE_MODE = false;
+      const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
+
+      if (MAINTENANCE_MODE && !isPreview) {
+        const overlay = document.createElement('div');
+        overlay.id = 'isnc-maintenance-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0f172a;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Inter,system-ui,sans-serif;';
+        overlay.innerHTML = `
+          <div style="max-width:460px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+            <div style="font-size:22px;font-weight:800;letter-spacing:.03em;margin-bottom:8px;">一意専心 Nihongo Class</div>
+            <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,0.16);color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:14px;">SEDANG MAINTENANCE</div>
+            <p style="font-size:14px;line-height:1.6;color:#cbd5e1;margin:0;">
+              Portal Try Out JLPT sedang diperbarui agar tampilan dan fitur ujian lebih nyaman. Silakan kunjungi kembali beberapa saat lagi.
+            </p>
+          </div>`;
+        document.body.style.overflow = 'hidden';
+        document.body.appendChild(overlay);
+      }
+    })();
+  </script>
+</body>
+</html>
