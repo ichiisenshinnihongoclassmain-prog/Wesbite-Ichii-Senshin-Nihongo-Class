@@ -1550,7 +1550,24 @@
         }
       }
 
-      // Active or finished view
+      if (isFinished) {
+        pauseCard.classList.add('hidden');
+        choukaiPanel.classList.add('hidden');
+        grid.classList.add('hidden');
+        lockCard.classList.remove('hidden');
+        el('lock-badge').textContent = 'Sesi Selesai & Terkunci';
+        el('lock-title').textContent = partObj.label;
+        el('lock-desc').textContent = 'Sesi ini sudah dikerjakan dan dikunci. Soal serta jawaban tidak dapat dilihat atau diubah kembali.';
+        const sBtn = el('lock-start-btn');
+        if (sBtn) {
+          sBtn.disabled = true;
+          sBtn.textContent = 'Sudah Dikerjakan';
+          sBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        return;
+      }
+
+      // Active view
       lockCard.classList.add('hidden');
       pauseCard.classList.add('hidden');
       grid.classList.remove('hidden');
@@ -1601,10 +1618,6 @@
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between gap-2 py-0.5';
 
-          const liveQPreview = (typeof getLiveQuestion === 'function') ? getLiveQuestion(state.level, state.part, item.name, q) : null;
-          const plainPreview = liveQPreview && liveQPreview.question
-            ? String(liveQPreview.question).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 32)
-            : '';
           const isAnswered = Boolean(state.answers[key]);
 
           const numWrap = document.createElement('button');
@@ -1613,10 +1626,7 @@
           numWrap.title = 'Ketuk untuk membuka soal dan pilihan jawaban';
           numWrap.innerHTML = `
             <span class="jlpt-qno font-mono min-w-[2.2rem] text-center shrink-0" style="border-color: ${isAnswered ? 'rgba(239,68,68,0.65)' : 'var(--accent)'}; color: ${isAnswered ? '#fca5a5' : 'var(--text-main)'}; background: ${isAnswered ? 'rgba(239,68,68,0.14)' : 'rgba(239,68,68,0.06)'};">${q}</span>
-            <span class="min-w-0 flex flex-col">
-              <span class="text-[11px] font-bold whitespace-nowrap" style="color: ${isAnswered ? 'var(--text-muted)' : 'var(--accent)'};">${isAnswered ? 'Buka Ulang' : 'Buka Soal'}</span>
-              ${plainPreview ? `<span class="text-[10px] text-muted-theme jp truncate max-w-[140px] sm:max-w-[180px]">${plainPreview}${liveQPreview.question.replace(/<[^>]*>/g, '').trim().length > 32 ? '…' : ''}</span>` : ''}
-            </span>
+            <span class="text-[11px] font-bold whitespace-nowrap" style="color: ${isAnswered ? 'var(--text-muted)' : 'var(--accent)'};">${isAnswered ? 'Buka Ulang' : 'Buka Soal'}</span>
           `;
           numWrap.addEventListener('click', () => openQuestionModal(partObj.id, item.slug, q));
           row.appendChild(numWrap);
@@ -2578,9 +2588,12 @@
           <div style="max-width:460px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:32px 24px;box-shadow:0 20px 50px rgba(0,0,0,0.4);">
             <div style="font-size:22px;font-weight:800;letter-spacing:.03em;margin-bottom:8px;">一意専心 Nihongo Class</div>
             <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(245,158,11,0.16);color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:14px;">SEDANG MAINTENANCE</div>
-            <p style="font-size:14px;line-height:1.6;color:#cbd5e1;margin:0;">
+            <p style="font-size:14px;line-height:1.6;color:#cbd5e1;margin:0 0 22px 0;">
               Portal Try Out JLPT sedang diperbarui agar tampilan dan fitur ujian lebih nyaman. Silakan kunjungi kembali beberapa saat lagi.
             </p>
+            <a href="index.html" style="display:inline-block;padding:10px 22px;border-radius:999px;background:#ef4444;color:#ffffff;font-size:13px;font-weight:700;text-decoration:none;">
+              Kembali ke Halaman Utama
+            </a>
           </div>`;
         document.body.style.overflow = 'hidden';
         document.body.appendChild(overlay);
