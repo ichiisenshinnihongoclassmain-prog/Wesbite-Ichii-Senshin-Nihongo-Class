@@ -1463,9 +1463,43 @@
         pauseCard.classList.add('hidden');
         choukaiPanel.classList.add('hidden');
         grid.classList.add('hidden');
-        el('lock-badge').textContent = `Konfirmasi Mulai Sesi ${sessionNum}`;
-        el('lock-title').textContent = `${partObj.label}`;
-        el('lock-desc').textContent = `Durasi sesi ini ${partObj.minutes} menit. Timer akan langsung berjalan begitu Anda menekan tombol di bawah. Soal dan lembar jawaban disembunyikan sebelum sesi dimulai.`;
+        const livePkgLock = window.ISNC_LIVE_CBT && window.ISNC_LIVE_CBT[`${state.level}-${String(state.part).padStart(2, '0')}`];
+        const catLabels = { mojigoi: 'Moji-Goi', bunpou: 'Bunpou', dokkai: 'Dokkai', choukai: 'Choukai' };
+        const blockedCats = [];
+        if (livePkgLock && livePkgLock.categoryStatus && partObj.items) {
+          const seen = new Set();
+          partObj.items.forEach(it => {
+            let ck = 'mojigoi';
+            if (partObj.isAudio) ck = 'choukai';
+            else if (/内容理解|統合理解|主張理解|情報検索/.test(it.name || '')) ck = 'dokkai';
+            else if (/文法|組み立て|文章の文法/.test(it.name || '')) ck = 'bunpou';
+            else ck = 'mojigoi';
+            if (seen.has(ck)) return;
+            seen.add(ck);
+            const cst = String(livePkgLock.categoryStatus[ck] || 'ACC').toUpperCase();
+            if (cst !== 'ACC') blockedCats.push(`${catLabels[ck]} (${cst === 'COMING_SOON' ? 'Coming Soon' : 'Draft'})`);
+          });
+        }
+        const startBtn = el('lock-start-btn');
+        if (blockedCats.length > 0) {
+          el('lock-badge').textContent = `Belum Dibuka • Coming Soon`;
+          el('lock-title').textContent = `${partObj.label}`;
+          el('lock-desc').textContent = `Bagian ${blockedCats.join(' & ')} belum berstatus ACC sehingga sesi ini belum dapat dikerjakan.`;
+          if (startBtn) {
+            startBtn.disabled = true;
+            startBtn.textContent = 'Belum Tersedia';
+            startBtn.classList.add('opacity-50', 'cursor-not-allowed');
+          }
+        } else {
+          el('lock-badge').textContent = `Konfirmasi Mulai Sesi ${sessionNum}`;
+          el('lock-title').textContent = `${partObj.label}`;
+          el('lock-desc').textContent = `Durasi sesi ini ${partObj.minutes} menit. Timer akan langsung berjalan begitu Anda menekan tombol di bawah. Soal dan lembar jawaban disembunyikan sebelum sesi dimulai.`;
+          if (startBtn) {
+            startBtn.disabled = false;
+            startBtn.textContent = 'Mulai Sesi Sekarang';
+            startBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+        }
         return;
       }
 
@@ -1489,6 +1523,28 @@
       grid.innerHTML = '';
       const symbols = ['①', '②', '③', '④'];
 
+      if (!isFinished) {
+        const flatAll = getFlatItemsForPart(partObj);
+        const firstUnanswered = flatAll.find(f => !state.answers[`${partObj.id}:${f.item.slug}:${f.q}`]) || flatAll[0];
+        const hasAnyAns = flatAll.some(f => Boolean(state.answers[`${partObj.id}:${f.item.slug}:${f.q}`]));
+        const guideBar = document.createElement('div');
+        guideBar.className = 'col-span-full surface-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border';
+        guideBar.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        guideBar.style.background = 'rgba(239, 68, 68, 0.08)';
+        guideBar.innerHTML = `
+          <div class="text-xs sm:text-sm leading-relaxed">
+            <span class="font-bold" style="color: var(--accent);">Cara Mengerjakan:</span>
+            <span class="text-muted-theme"> Ketuk tombol <strong>Buka Soal</strong> pada tiap nomor untuk membaca pertanyaan & pilihan jawaban, lalu pilih ①–④.</span>
+          </div>
+          ${firstUnanswered ? `<button id="guide-open-first-btn" type="button" class="shrink-0 px-4 py-2 rounded-xl btn-accent text-xs font-bold">${hasAnyAns ? `Lanjut Soal No. ${firstUnanswered.q}` : `Mulai Kerjakan Soal 1`}</button>` : ''}
+        `;
+        grid.appendChild(guideBar);
+        if (firstUnanswered) {
+          const goBtn = guideBar.querySelector('#guide-open-first-btn');
+          if (goBtn) goBtn.addEventListener('click', () => openQuestionModal(partObj.id, firstUnanswered.item.slug, firstUnanswered.q));
+        }
+      }
+
       partObj.items.forEach(item => {
         const card = document.createElement('div');
         card.className = 'surface-card rounded-2xl p-4 space-y-3';
@@ -1506,11 +1562,23 @@
           const row = document.createElement('div');
           row.className = 'flex items-center justify-between gap-2 py-0.5';
 
+          const liveQPreview = (typeof getLiveQuestion === 'function') ? getLiveQuestion(state.level, state.part, item.name, q) : null;
+          const plainPreview = liveQPreview && liveQPreview.question
+            ? String(liveQPreview.question).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 32)
+            : '';
+          const isAnswered = Boolean(state.answers[key]);
+
           const numWrap = document.createElement('button');
           numWrap.type = 'button';
-          numWrap.className = 'flex-1 flex items-center justify-start gap-2 pr-3 py-0.5 rounded-lg text-left cursor-pointer transition hover:bg-white/5';
-          numWrap.title = 'Klik area ini untuk melihat soal';
-          numWrap.innerHTML = `<span class="jlpt-qno font-mono min-w-[2.2rem] text-center" style="border-color: var(--border-card); color: var(--text-main);">${q}</span><span class="text-[11px] text-muted-theme opacity-0 hover:opacity-100 transition">Lihat soal</span>`;
+          numWrap.className = 'flex-1 min-w-0 flex items-center justify-start gap-2 pr-2 py-1 rounded-xl text-left cursor-pointer transition hover:bg-white/5';
+          numWrap.title = 'Ketuk untuk membuka soal dan pilihan jawaban';
+          numWrap.innerHTML = `
+            <span class="jlpt-qno font-mono min-w-[2.2rem] text-center shrink-0" style="border-color: ${isAnswered ? 'rgba(239,68,68,0.65)' : 'var(--accent)'}; color: ${isAnswered ? '#fca5a5' : 'var(--text-main)'}; background: ${isAnswered ? 'rgba(239,68,68,0.14)' : 'rgba(239,68,68,0.06)'};">${q}</span>
+            <span class="min-w-0 flex flex-col">
+              <span class="text-[11px] font-bold whitespace-nowrap" style="color: ${isAnswered ? 'var(--text-muted)' : 'var(--accent)'};">${isAnswered ? 'Buka Ulang' : 'Buka Soal'}</span>
+              ${plainPreview ? `<span class="text-[10px] text-muted-theme jp truncate max-w-[140px] sm:max-w-[180px]">${plainPreview}${liveQPreview.question.replace(/<[^>]*>/g, '').trim().length > 32 ? '…' : ''}</span>` : ''}
+            </span>
+          `;
           numWrap.addEventListener('click', () => openQuestionModal(partObj.id, item.slug, q));
           row.appendChild(numWrap);
 
@@ -2106,6 +2174,10 @@
       renderSessionTabs();
       renderAnswerGrid();
       startActiveSessionTimer();
+      const partObj = getPartObj(pid);
+      if (partObj && partObj.items && partObj.items.length > 0 && !partObj.isAudio) {
+        openQuestionModal(partObj.id, partObj.items[0].slug, 1);
+      }
     });
 
     // Pause / Resume buttons
@@ -2357,25 +2429,46 @@
       window.ISNC_LIVE_CBT = window.ISNC_LIVE_CBT || {};
 
       async function syncLiveCbtPackage(level, part) {
-        const url = `${window.ISNC_CBT_API}?action=cbt&level=${encodeURIComponent(level)}&part=${encodeURIComponent(part)}`;
+        const padPart = String(part || '01').padStart(2, '0');
+        const staticUrl = `./data/ISNC_${encodeURIComponent(level)}_Part${encodeURIComponent(padPart)}_PaketSoal.json`;
+        const apiUrl = `${window.ISNC_CBT_API}?action=cbt&level=${encodeURIComponent(level)}&part=${encodeURIComponent(padPart)}`;
+        let data = null;
+
         try {
-          const res = await fetch(url, { method: 'GET' });
-          const data = await res.json();
-          if (!data || !data.ok) return;
-          const key = `${level}-${part}`;
-          window.ISNC_LIVE_CBT[key] = data;
+          const sRes = await fetch(staticUrl, { method: 'GET', cache: 'no-cache' });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            if (sData && (sData.ok || sData.items)) {
+              data = sData;
+              if (data.ok === undefined) data.ok = true;
+            }
+          }
+        } catch (_) {}
 
-          // Perbarui badge status jika ada elemen dengan data-cbt-status="N5-01"
-          document.querySelectorAll(`[data-cbt-status="${key}"]`).forEach(el => {
-            el.textContent = data.status === 'ACC' ? 'Buka' : (data.status === 'COMING_SOON' ? 'Coming Soon' : 'Draft');
-            el.dataset.state = data.status;
-          });
-
-          document.dispatchEvent(new CustomEvent('isnc:cbt-status', { detail: data }));
-        } catch (err) {
-          // Biarkan silent agar tampilan portal tetap mulus saat offline / belum redeploy
-          console.warn('ISNC CBT live sync skipped:', err);
+        if (!data) {
+          try {
+            const res = await fetch(apiUrl, { method: 'GET' });
+            const aData = await res.json();
+            if (aData && aData.ok) data = aData;
+          } catch (err) {
+            console.warn('ISNC CBT live sync skipped:', err);
+            return;
+          }
         }
+
+        if (!data) return;
+        const key = `${level}-${padPart}`;
+        window.ISNC_LIVE_CBT[key] = data;
+
+        document.querySelectorAll(`[data-cbt-status="${key}"]`).forEach(el => {
+          el.textContent = data.status === 'ACC' ? 'Buka' : (data.status === 'COMING_SOON' ? 'Coming Soon' : 'Draft');
+          el.dataset.state = data.status;
+        });
+
+        if (typeof renderAnswerGrid === 'function' && window.state && window.state.view === 'cbt') {
+          renderAnswerGrid();
+        }
+        document.dispatchEvent(new CustomEvent('isnc:cbt-status', { detail: data }));
       }
 
       window.syncLiveCbtPackage = syncLiveCbtPackage;
