@@ -2567,7 +2567,7 @@
       // SAKLAR MAINTENANCE:
       // Ubah false -> true untuk menutup website sementara ke publik.
       // Tambahkan ?preview=1 di akhir URL agar KAMU tetap bisa lihat & tes tampilan asli.
-      const MAINTENANCE_MODE = false;
+      const MAINTENANCE_MODE = true;
       const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
 
       if (MAINTENANCE_MODE && !isPreview) {
