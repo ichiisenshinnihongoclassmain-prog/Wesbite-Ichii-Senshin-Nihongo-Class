@@ -2077,10 +2077,11 @@
           .replace(/__([^_]+)__/g, '<u class="underline decoration-2 underline-offset-4">$1</u>')
           .replace(/\n/g, '<br>');
         let html = '';
-        if (liveQ.passageOrAudio && /^https?:\/\//i.test(String(liveQ.passageOrAudio).trim())) {
-          html += `<audio controls class="w-full mb-3" src="${esc(liveQ.passageOrAudio)}"></audio>`;
-        } else if (liveQ.passageOrAudio) {
-          html += `<div class="mb-3 p-3 rounded-lg bg-white/5 border border-white/10 text-sm leading-relaxed">${fmt(liveQ.passageOrAudio)}</div>`;
+        const mediaOrPassage = liveQ.passageOrAudio || liveQ.audioUrl || liveQ.passage || '';
+        if (mediaOrPassage && /^https?:\/\//i.test(String(mediaOrPassage).trim())) {
+          html += `<audio controls class="w-full mb-3" src="${esc(mediaOrPassage)}"></audio>`;
+        } else if (mediaOrPassage) {
+          html += `<div class="mb-3 p-3 rounded-lg bg-white/5 border border-white/10 text-sm leading-relaxed">${fmt(mediaOrPassage)}</div>`;
         }
         if (liveQ.imageUrl) {
           html += `<img src="${esc(liveQ.imageUrl)}" alt="Gambar soal" class="max-h-72 mx-auto rounded-lg mb-3 border border-white/10" />`;
