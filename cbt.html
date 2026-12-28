@@ -1511,6 +1511,45 @@
         return;
       }
 
+      // Double-check per-category ACC lock even if session was opened before JSON finished loading
+      if (!isFinished) {
+        const livePkgActive = window.ISNC_LIVE_CBT && window.ISNC_LIVE_CBT[`${state.level}-${String(state.part).padStart(2, '0')}`];
+        if (livePkgActive && livePkgActive.categoryStatus && partObj.items) {
+          const catLabelsA = { mojigoi: 'Moji-Goi', bunpou: 'Bunpou', dokkai: 'Dokkai', choukai: 'Choukai' };
+          const blockedA = [];
+          const seenA = new Set();
+          partObj.items.forEach(it => {
+            let ck = 'mojigoi';
+            if (partObj.isAudio) ck = 'choukai';
+            else if (/内容理解|統合理解|主張理解|情報検索/.test(it.name || '')) ck = 'dokkai';
+            else if (/文法|組み立て|文章の文法/.test(it.name || '')) ck = 'bunpou';
+            if (seenA.has(ck)) return;
+            seenA.add(ck);
+            const cst = String(livePkgActive.categoryStatus[ck] || 'ACC').toUpperCase();
+            if (cst !== 'ACC') blockedA.push(`${catLabelsA[ck]} (${cst === 'COMING_SOON' ? 'Coming Soon' : 'Draft'})`);
+          });
+          if (blockedA.length > 0) {
+            state.openSessionId = null;
+            state.sessionStarted[partObj.id] = false;
+            stopTimerLoop();
+            pauseCard.classList.add('hidden');
+            choukaiPanel.classList.add('hidden');
+            grid.classList.add('hidden');
+            lockCard.classList.remove('hidden');
+            el('lock-badge').textContent = 'Belum Dibuka • Coming Soon';
+            el('lock-title').textContent = partObj.label;
+            el('lock-desc').textContent = `Bagian ${blockedA.join(' & ')} belum berstatus ACC sehingga sesi ini belum dapat dikerjakan.`;
+            const sBtn = el('lock-start-btn');
+            if (sBtn) {
+              sBtn.disabled = true;
+              sBtn.textContent = 'Belum Tersedia';
+              sBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+            return;
+          }
+        }
+      }
+
       // Active or finished view
       lockCard.classList.add('hidden');
       pauseCard.classList.add('hidden');
@@ -2088,8 +2127,18 @@
         }
         html += `<div class="jp text-base leading-relaxed">${fmt(liveQ.question)}</div>`;
         bodyEl.innerHTML = html;
-      } else if (livePkg && livePkg.status && livePkg.status !== 'ACC') {
-        bodyEl.textContent = `Paket JLPT ${state.level} Part ${state.part} saat ini berstatus "${livePkg.status}". Ubah Status Paket CBT ke ACC di Dashboard spreadsheet agar soal tampil.`;
+      } else if (livePkg && (livePkg.categoryStatus || (livePkg.status && livePkg.status !== 'ACC'))) {
+        let ck = 'mojigoi';
+        if (partObj.isAudio) ck = 'choukai';
+        else if (/内容理解|統合理解|主張理解|情報検索/.test(item.name || '')) ck = 'dokkai';
+        else if (/文法|組み立て|文章の文法/.test(item.name || '')) ck = 'bunpou';
+        const catSt = livePkg.categoryStatus ? String(livePkg.categoryStatus[ck] || 'ACC').toUpperCase() : String(livePkg.status || 'ACC').toUpperCase();
+        const catLabel = { mojigoi: 'Moji-Goi', bunpou: 'Bunpou', dokkai: 'Dokkai', choukai: 'Choukai' }[ck] || ck;
+        if (catSt !== 'ACC') {
+          bodyEl.textContent = `Bagian ${catLabel} (JLPT ${state.level} Part ${state.part}) saat ini berstatus "${catSt}". Belum dapat dibuka sampai berstatus ACC.`;
+        } else {
+          bodyEl.textContent = `[${item.dm} — ${item.name} • Nomor ${q}]\nSoal belum tersedia untuk nomor ini.`;
+        }
       } else {
         bodyEl.textContent =
           `[${item.dm} — ${item.name} • Nomor ${q}]\n` +
@@ -2168,6 +2217,21 @@
     // Start session confirmation button
     el('lock-start-btn').addEventListener('click', () => {
       const pid = state.activeTab;
+      const partObj = getPartObj(pid);
+      const livePkgBtn = window.ISNC_LIVE_CBT && window.ISNC_LIVE_CBT[`${state.level}-${String(state.part).padStart(2, '0')}`];
+      if (livePkgBtn && livePkgBtn.categoryStatus && partObj && partObj.items) {
+        const hasBlocked = partObj.items.some(it => {
+          let ck = 'mojigoi';
+          if (partObj.isAudio) ck = 'choukai';
+          else if (/内容理解|統合理解|主張理解|情報検索/.test(it.name || '')) ck = 'dokkai';
+          else if (/文法|組み立て|文章の文法/.test(it.name || '')) ck = 'bunpou';
+          return String(livePkgBtn.categoryStatus[ck] || 'ACC').toUpperCase() !== 'ACC';
+        });
+        if (hasBlocked) {
+          renderAnswerGrid();
+          return;
+        }
+      }
       if (state.openSessionId !== null && state.openSessionId !== pid) return;
       state.openSessionId = pid;
       state.sessionStarted[pid] = true;
@@ -2175,9 +2239,31 @@
       renderSessionTabs();
       renderAnswerGrid();
       startActiveSessionTimer();
-      const partObj = getPartObj(pid);
       if (partObj && partObj.items && partObj.items.length > 0 && !partObj.isAudio) {
         openQuestionModal(partObj.id, partObj.items[0].slug, 1);
+      }
+    });
+
+    document.addEventListener('isnc:cbt-status', (ev) => {
+      if (state.view === 'cbt') {
+        const partObj = getPartObj(state.activeTab);
+        const data = ev.detail;
+        if (data && data.categoryStatus && partObj && partObj.items) {
+          const hasBlocked = partObj.items.some(it => {
+            let ck = 'mojigoi';
+            if (partObj.isAudio) ck = 'choukai';
+            else if (/内容理解|統合理解|主張理解|情報検索/.test(it.name || '')) ck = 'dokkai';
+            else if (/文法|組み立て|文章の文法/.test(it.name || '')) ck = 'bunpou';
+            return String(data.categoryStatus[ck] || 'ACC').toUpperCase() !== 'ACC';
+          });
+          if (hasBlocked && state.openSessionId === partObj.id) {
+            state.openSessionId = null;
+            state.sessionStarted[partObj.id] = false;
+            stopTimerLoop();
+          }
+        }
+        renderSessionTabs();
+        renderAnswerGrid();
       }
     });
 
@@ -2466,9 +2552,6 @@
           el.dataset.state = data.status;
         });
 
-        if (typeof renderAnswerGrid === 'function' && window.state && window.state.view === 'cbt') {
-          renderAnswerGrid();
-        }
         document.dispatchEvent(new CustomEvent('isnc:cbt-status', { detail: data }));
       }
 
