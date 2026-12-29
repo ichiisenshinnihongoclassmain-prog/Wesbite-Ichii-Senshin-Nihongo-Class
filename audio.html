@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pemutar Audio Choukai — 一意専心 Nihongo Class</title>
+  <title>Pemutar Audio &amp; Gambar Choukai — 一意専心 Nihongo Class</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -17,16 +17,13 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 14px 48px;
+      padding: 20px 14px 56px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 760px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -35,17 +32,13 @@
       margin-bottom: 16px;
     }
     .brand {
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.06em;
       color: var(--muted);
       text-transform: uppercase;
       font-weight: 700;
     }
-    h1 {
-      margin: 4px 0 6px;
-      font-size: 22px;
-      line-height: 1.25;
-    }
+    h1 { margin: 4px 0 6px; font-size: 22px; line-height: 1.25; }
     .badge {
       display: inline-block;
       background: var(--accent-soft);
@@ -72,11 +65,13 @@
       text-decoration: none;
       cursor: pointer;
     }
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
+    .section-head {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 20px 2px 10px;
     }
     .card {
       background: var(--card);
@@ -85,25 +80,40 @@
       padding: 16px 18px;
       margin-bottom: 12px;
     }
-    .track-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 4px;
-    }
-    .track-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-    audio {
-      width: 100%;
-      height: 40px;
-    }
+    .track-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; }
+    .track-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+    audio { width: 100%; height: 42px; }
     .empty {
       text-align: center;
       color: var(--muted);
-      padding: 26px 16px;
+      padding: 24px 16px;
       font-size: 14px;
+    }
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .img-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .img-card img {
+      width: 100%;
+      display: block;
+      background: #fff;
+      object-fit: contain;
+      max-height: 260px;
+    }
+    .img-caption {
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      border-top: 1px solid var(--border);
     }
     .pdf-links {
       display: flex;
@@ -111,8 +121,37 @@
       gap: 8px;
       margin-top: 10px;
     }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 88vh;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      background: var(--card);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
     footer {
-      margin-top: 22px;
+      margin-top: 24px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
@@ -123,7 +162,7 @@
   <div class="wrap">
     <header>
       <div class="brand">ICHII SENSHIN NIHONGO CLASS ｜ 一意専心日本語クラス</div>
-      <h1 id="pageTitle">Pemutar Audio Choukai</h1>
+      <h1 id="pageTitle">Audio &amp; Gambar Choukai</h1>
       <span class="badge" id="partBadge">JLPT N5 · Part 01</span>
       <div class="selectors">
         <select id="levelSel" aria-label="Pilih Level">
@@ -140,15 +179,19 @@
           <option value="04">Part 04</option>
           <option value="05">Part 05</option>
         </select>
-        <a class="btn" href="index.html">Kembali ke Beranda</a>
+        <a class="btn" href="index.html">Beranda</a>
       </div>
     </header>
 
+    <div class="section-head">Audio Listening</div>
     <div id="tracksWrap"></div>
 
-    <div class="card" id="pdfBox">
-      <div class="track-title">Download Hard File PDF</div>
-      <div class="track-sub">File resmi terpisah dari tampilan soal CBT website.</div>
+    <div class="section-head">Gambar &amp; Poster Soal</div>
+    <div id="imagesWrap"></div>
+
+    <div class="section-head">Download Hard File PDF</div>
+    <div class="card">
+      <div class="track-sub" style="margin-bottom:4px;">Terpisah dari tampilan soal CBT online website.</div>
       <div class="pdf-links" id="pdfLinks"></div>
     </div>
 
@@ -157,24 +200,50 @@
     </footer>
   </div>
 
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">Tutup</button>
+    <img id="lightboxImg" src="" alt="Preview gambar soal" onclick="event.stopPropagation()" />
+  </div>
+
   <script>
-    /**
-     * Daftar audio per Level & Part.
-     * Simpan file MP3 di GitHub pada path: audio/{LEVEL}/Part{PART}/<nama_file>.mp3
-     */
-    const AUDIO_CATALOG = {
-      N5: {
-        '01': [
-          // Contoh setelah audio siap di-upload ke GitHub:
-          // { title: '問題 1 — 課題理解', note: '7 soal', file: 'audio/N5/Part01/01_KadaiRikai.mp3' },
-          // { title: '問題 2 — ポイント理解', note: '6 soal', file: 'audio/N5/Part01/02_PointoRikai.mp3' },
-          // { title: '問題 3 — 発話表現', note: '5 soal', file: 'audio/N5/Part01/03_HatsuwaHyougen.mp3' },
-          // { title: '問題 4 — 即時応答', note: '6 soal', file: 'audio/N5/Part01/04_SokujiOutou.mp3' }
-        ],
-        '02': []
-      },
-      N4: {}, N3: {}, N2: {}, N1: {}
-    };
+    const GITHUB_REPO = 'ichiisenshinnihongoclassmain-prog/Wesbite-Ichii-Senshin-Nihongo-Class';
+    const GITHUB_BRANCH = 'main';
+
+    const LABEL_MAP = [
+      [/kadai/i, '課題理解'],
+      [/pointo|point/i, 'ポイント理解'],
+      [/gaiyou|gaiyo/i, '概要理解'],
+      [/hatsuwa/i, '発話表現'],
+      [/sokuji/i, '即時応答'],
+      [/tougou|togo/i, '統合理解'],
+      [/jouhou|poster/i, '情報検索（ポスター）']
+    ];
+
+    function formatLabel(filename, idx, prefix) {
+      const clean = filename.replace(/\.(mp3|m4a|wav|ogg|png|jpg|jpeg|webp)$/i, '').replace(/[_-]+/g, ' ').trim();
+      const matched = LABEL_MAP.find(([re]) => re.test(filename));
+      if (matched) return `${prefix} ${idx + 1} — ${matched[1]}`;
+      return clean || `${prefix} ${idx + 1}`;
+    }
+
+    async function listGithubFiles(path, extRegex) {
+      const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${path}?ref=${GITHUB_BRANCH}`;
+      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return [];
+      const list = await res.json();
+      if (!Array.isArray(list)) return [];
+      return list
+        .filter(item => item.type === 'file' && extRegex.test(item.name))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
 
     const params = new URLSearchParams(location.search);
     const levelSel = document.getElementById('levelSel');
@@ -189,38 +258,64 @@
       return (n || '1').padStart(2, '0');
     }
 
-    function render(level, part) {
+    async function render(level, part) {
       levelSel.value = level;
       partSel.value = part;
-      document.getElementById('pageTitle').textContent = `Audio Choukai — JLPT ${level}`;
+      document.getElementById('pageTitle').textContent = `Audio & Gambar — JLPT ${level}`;
       document.getElementById('partBadge').textContent = `JLPT ${level} · Part ${part}`;
 
-      const tracks = ((AUDIO_CATALOG[level] || {})[part]) || [];
-      const wrap = document.getElementById('tracksWrap');
-      if (!tracks.length) {
-        wrap.innerHTML = `<div class="card empty">Audio untuk <b>JLPT ${level} Part ${part}</b> sedang disiapkan dan akan muncul otomatis di sini setelah bagian Choukai di-ACC.</div>`;
-      } else {
-        wrap.innerHTML = tracks.map(t => `
-          <div class="card">
-            <div class="track-title">${t.title}</div>
-            ${t.note ? `<div class="track-sub">${t.note}</div>` : ''}
-            <audio controls preload="none" src="${t.file}"></audio>
-          </div>
-        `).join('');
-      }
-
-      const base = `pdf/${level}/Part${part}`;
+      const pdfBase = `pdf/${level}/Part${part}`;
       const pdfs = [
-        { label: 'Cover', file: `${base}/00_Cover_${level}.pdf` },
-        { label: 'Soal Moji-Goi', file: `${base}/01a_Soal_MojiGoi_${level}_Part${part}.pdf` },
-        { label: 'Soal Bunpou & Dokkai', file: `${base}/01b_Soal_Bunpou_Dokkai_${level}_Part${part}.pdf` },
-        { label: 'Soal Choukai', file: `${base}/01c_Soal_Choukai_${level}_Part${part}.pdf` },
-        { label: 'Kunci Jawaban', file: `${base}/02_Kunci_Jawaban_${level}.pdf` },
-        { label: 'Scoresheet', file: `${base}/03_Scoresheet_Cara_Hitung_${level}.pdf` }
+        { label: 'Cover', file: `${pdfBase}/00_Cover_${level}.pdf` },
+        { label: 'Soal Moji-Goi', file: `${pdfBase}/01a_Soal_MojiGoi_${level}_Part${part}.pdf` },
+        { label: 'Soal Bunpou & Dokkai', file: `${pdfBase}/01b_Soal_Bunpou_Dokkai_${level}_Part${part}.pdf` },
+        { label: 'Soal Choukai', file: `${pdfBase}/01c_Soal_Choukai_${level}_Part${part}.pdf` },
+        { label: 'Kunci Jawaban', file: `${pdfBase}/02_Kunci_Jawaban_${level}.pdf` },
+        { label: 'Scoresheet', file: `${pdfBase}/03_Scoresheet_Cara_Hitung_${level}.pdf` }
       ];
       document.getElementById('pdfLinks').innerHTML = pdfs
         .map(p => `<a class="btn" href="${p.file}" target="_blank" rel="noopener">${p.label}</a>`)
         .join('');
+
+      const tracksWrap = document.getElementById('tracksWrap');
+      const imagesWrap = document.getElementById('imagesWrap');
+      tracksWrap.innerHTML = `<div class="card empty">Memuat audio <b>JLPT ${level} Part ${part}</b>...</div>`;
+      imagesWrap.innerHTML = `<div class="card empty">Memuat gambar <b>JLPT ${level} Part ${part}</b>...</div>`;
+
+      const [audioFiles, imageFiles] = await Promise.all([
+        listGithubFiles(`audio/${level}/Part${part}`, /\.(mp3|m4a|wav|ogg)$/i).catch(() => []),
+        listGithubFiles(`img/${level}/Part${part}`, /\.(png|jpg|jpeg|webp)$/i).catch(() => [])
+      ]);
+
+      if (!audioFiles.length) {
+        tracksWrap.innerHTML = `<div class="card empty">Audio untuk <b>JLPT ${level} Part ${part}</b> belum tersedia atau sedang disiapkan.</div>`;
+      } else {
+        tracksWrap.innerHTML = audioFiles.map((item, idx) => {
+          const src = `audio/${level}/Part${part}/${encodeURIComponent(item.name)}`;
+          return `
+            <div class="card">
+              <div class="track-title">${formatLabel(item.name, idx, 'Track')}</div>
+              <div class="track-sub">${item.name}</div>
+              <audio controls preload="none" src="${src}"></audio>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (!imageFiles.length) {
+        imagesWrap.innerHTML = `<div class="card empty">Belum ada gambar ilustrasi atau poster untuk <b>JLPT ${level} Part ${part}</b>.</div>`;
+      } else {
+        imagesWrap.innerHTML = `<div class="img-grid">` + imageFiles.map((item, idx) => {
+          const src = `img/${level}/Part${part}/${encodeURIComponent(item.name)}`;
+          const cap = formatLabel(item.name, idx, 'Gambar');
+          return `
+            <div class="img-card" onclick="openLightbox('${src}')">
+              <img loading="lazy" src="${src}" alt="${cap}" />
+              <div class="img-caption">${cap}</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
     }
 
     function updateUrl() {
