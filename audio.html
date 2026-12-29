@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pemutar Audio Choukai — 一意専心 Nihongo Class</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #171b24;
+      --border: #2a3140;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .selectors {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    select, .btn {
+      background: #10141d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .track-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .track-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    audio {
+      width: 100%;
+      height: 40px;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 26px 16px;
+      font-size: 14px;
+    }
+    .pdf-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">ICHII SENSHIN NIHONGO CLASS ｜ 一意専心日本語クラス</div>
+      <h1 id="pageTitle">Pemutar Audio Choukai</h1>
+      <span class="badge" id="partBadge">JLPT N5 · Part 01</span>
+      <div class="selectors">
+        <select id="levelSel" aria-label="Pilih Level">
+          <option value="N5">JLPT N5</option>
+          <option value="N4">JLPT N4</option>
+          <option value="N3">JLPT N3</option>
+          <option value="N2">JLPT N2</option>
+          <option value="N1">JLPT N1</option>
+        </select>
+        <select id="partSel" aria-label="Pilih Part">
+          <option value="01">Part 01</option>
+          <option value="02">Part 02</option>
+          <option value="03">Part 03</option>
+          <option value="04">Part 04</option>
+          <option value="05">Part 05</option>
+        </select>
+        <a class="btn" href="index.html">Kembali ke Beranda</a>
+      </div>
+    </header>
+
+    <div id="tracksWrap"></div>
+
+    <div class="card" id="pdfBox">
+      <div class="track-title">Download Hard File PDF</div>
+      <div class="track-sub">File resmi terpisah dari tampilan soal CBT website.</div>
+      <div class="pdf-links" id="pdfLinks"></div>
+    </div>
+
+    <footer>
+      Simulasi latihan orisinal &amp; gratis — independen tanpa afiliasi dengan The Japan Foundation maupun JEES.
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Daftar audio per Level & Part.
+     * Simpan file MP3 di GitHub pada path: audio/{LEVEL}/Part{PART}/<nama_file>.mp3
+     */
+    const AUDIO_CATALOG = {
+      N5: {
+        '01': [
+          // Contoh setelah audio siap di-upload ke GitHub:
+          // { title: '問題 1 — 課題理解', note: '7 soal', file: 'audio/N5/Part01/01_KadaiRikai.mp3' },
+          // { title: '問題 2 — ポイント理解', note: '6 soal', file: 'audio/N5/Part01/02_PointoRikai.mp3' },
+          // { title: '問題 3 — 発話表現', note: '5 soal', file: 'audio/N5/Part01/03_HatsuwaHyougen.mp3' },
+          // { title: '問題 4 — 即時応答', note: '6 soal', file: 'audio/N5/Part01/04_SokujiOutou.mp3' }
+        ],
+        '02': []
+      },
+      N4: {}, N3: {}, N2: {}, N1: {}
+    };
+
+    const params = new URLSearchParams(location.search);
+    const levelSel = document.getElementById('levelSel');
+    const partSel = document.getElementById('partSel');
+
+    function normLevel(v) {
+      const s = String(v || 'N5').toUpperCase();
+      return ['N5', 'N4', 'N3', 'N2', 'N1'].includes(s) ? s : 'N5';
+    }
+    function normPart(v) {
+      const n = String(v || '01').replace(/\D/g, '');
+      return (n || '1').padStart(2, '0');
+    }
+
+    function render(level, part) {
+      levelSel.value = level;
+      partSel.value = part;
+      document.getElementById('pageTitle').textContent = `Audio Choukai — JLPT ${level}`;
+      document.getElementById('partBadge').textContent = `JLPT ${level} · Part ${part}`;
+
+      const tracks = ((AUDIO_CATALOG[level] || {})[part]) || [];
+      const wrap = document.getElementById('tracksWrap');
+      if (!tracks.length) {
+        wrap.innerHTML = `<div class="card empty">Audio untuk <b>JLPT ${level} Part ${part}</b> sedang disiapkan dan akan muncul otomatis di sini setelah bagian Choukai di-ACC.</div>`;
+      } else {
+        wrap.innerHTML = tracks.map(t => `
+          <div class="card">
+            <div class="track-title">${t.title}</div>
+            ${t.note ? `<div class="track-sub">${t.note}</div>` : ''}
+            <audio controls preload="none" src="${t.file}"></audio>
+          </div>
+        `).join('');
+      }
+
+      const base = `pdf/${level}/Part${part}`;
+      const pdfs = [
+        { label: 'Cover', file: `${base}/00_Cover_${level}.pdf` },
+        { label: 'Soal Moji-Goi', file: `${base}/01a_Soal_MojiGoi_${level}_Part${part}.pdf` },
+        { label: 'Soal Bunpou & Dokkai', file: `${base}/01b_Soal_Bunpou_Dokkai_${level}_Part${part}.pdf` },
+        { label: 'Soal Choukai', file: `${base}/01c_Soal_Choukai_${level}_Part${part}.pdf` },
+        { label: 'Kunci Jawaban', file: `${base}/02_Kunci_Jawaban_${level}.pdf` },
+        { label: 'Scoresheet', file: `${base}/03_Scoresheet_Cara_Hitung_${level}.pdf` }
+      ];
+      document.getElementById('pdfLinks').innerHTML = pdfs
+        .map(p => `<a class="btn" href="${p.file}" target="_blank" rel="noopener">${p.label}</a>`)
+        .join('');
+    }
+
+    function updateUrl() {
+      const lv = levelSel.value;
+      const pt = partSel.value;
+      const url = new URL(location.href);
+      url.searchParams.set('level', lv);
+      url.searchParams.set('part', pt);
+      history.replaceState(null, '', url.toString());
+      render(lv, pt);
+    }
+
+    levelSel.addEventListener('change', updateUrl);
+    partSel.addEventListener('change', updateUrl);
+    render(normLevel(params.get('level')), normPart(params.get('part')));
+  </script>
+</body>
+</html>
