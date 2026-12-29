@@ -3,207 +3,321 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pemutar Audio &amp; Gambar Choukai — 一意専心 Nihongo Class</title>
+  <title>一意専心 Nihongo Class — Audio &amp; Gambar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1117;
-      --card: #171b24;
-      --border: #2a3140;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #e11d48;
-      --accent-soft: rgba(225, 29, 72, 0.14);
+      --bg-page: #050507;
+      --bg-card: #0c0c12;
+      --bg-card-soft: #13131c;
+      --border-card: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --accent: #ef233c;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 35, 60, 0.22);
+      --accent-glow: rgba(239, 35, 60, 0.5);
+      --nav-bg: rgba(8, 8, 12, 0.52);
+      --hero-bg: radial-gradient(ellipse at 50% 0%, #241226 0%, #120912 42%, #050507 82%);
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      padding: 20px 14px 56px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      top: 0 !important;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+    .font-jp { font-family: "Noto Serif JP", serif; }
+    #google_translate_element, .skiptranslate, .goog-te-banner-frame { display: none !important; }
+
+    nav.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-card);
     }
-    .brand {
-      font-size: 11.5px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    h1 { margin: 4px 0 6px; font-size: 22px; line-height: 1.25; }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.35);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .selectors {
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    select, .btn {
-      background: #10141d;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .section-head {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 20px 2px 10px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-    }
-    .track-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; }
-    .track-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
-    audio { width: 100%; height: 42px; }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 16px;
-      font-size: 14px;
-    }
-    .img-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .img-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .img-card img {
-      width: 100%;
-      display: block;
-      background: #fff;
-      object-fit: contain;
-      max-height: 260px;
-    }
-    .img-caption {
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-      border-top: 1px solid var(--border);
-    }
-    .pdf-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      display: none;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link { display: flex; align-items: center; gap: 11px; color: var(--text-main); text-decoration: none; }
+    .brand-logo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff; font-family: "Noto Serif JP", serif; font-size: 16px; font-weight: 700;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); flex-shrink: 0;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hidden { display: none !important; }
+    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.15; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .lang-wrap { position: relative; }
+    .lang-btn, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border-card);
+      background: rgba(255, 255, 255, 0.04); color: var(--text-main); cursor: pointer;
+    }
+    .lang-btn:hover, .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.24); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 18px rgba(239, 35, 60, 0.38); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .lang-list {
+      position: absolute; right: 0; top: calc(100% + 6px); min-width: 158px;
+      background: #13131c; border: 1px solid var(--border-card); border-radius: 12px;
+      padding: 6px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: none; flex-direction: column; gap: 2px; z-index: 60;
+    }
+    .lang-list.open { display: flex; }
+    .lang-option-btn {
+      width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--text-main); font-size: 13px; cursor: pointer;
+    }
+    .lang-option-btn:hover { background: rgba(239, 35, 60, 0.16); }
+
+    /* Polished Dropdown Selects with visible chevron */
+    select.sel {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: var(--bg-card-soft);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f8fafc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 14px 14px;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 10px 36px 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      min-width: 132px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    select.sel:hover { border-color: rgba(239, 35, 60, 0.6); }
+    select.sel:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    select.sel option { background: #13131c; color: #f8fafc; }
+
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--border-card);
+      padding: 36px 18px 30px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid rgba(239, 35, 60, 0.45);
+      color: #fecdd3; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 18px; font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.15; }
+    .hero h1 .accent { color: var(--accent); text-shadow: 0 0 24px rgba(239, 35, 60, 0.42); }
+    .hero-controls {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      background: rgba(12, 12, 18, 0.72); border: 1px solid var(--border-card);
+      padding: 10px 14px; border-radius: 14px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .ctrl-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.05em; text-transform: uppercase; padding-left: 2px; }
+
+    main { max-width: 960px; margin: 0 auto; padding: 24px 18px 60px; }
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-card);
+    }
+    .section-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); display: inline-block; }
+
+    /* Custom locked audio player (Play/Stop only, no seek, 1x play max) */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+    }
+    .track-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .track-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); }
+    .audio-controls { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+    .play-btn {
+      padding: 8px 18px; border-radius: 10px; border: 0;
+      background: var(--accent); color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; min-width: 110px;
+      box-shadow: 0 0 14px rgba(239, 35, 60, 0.35);
+    }
+    .play-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .play-btn:disabled {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .bar-wrap {
+      flex: 1; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); overflow: hidden;
+      pointer-events: none; user-select: none;
+    }
+    .bar-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s linear; }
+    .time-txt { font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; color: var(--text-muted); min-width: 44px; text-align: right; }
+
+    .empty {
+      text-align: center; color: var(--text-muted); padding: 24px 16px; font-size: 14px;
+      background: var(--bg-card-soft); border: 1px dashed rgba(255, 255, 255, 0.16); border-radius: 14px;
+    }
+
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .img-card {
+      background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px;
+      overflow: hidden; cursor: pointer; transition: transform 0.18s, border-color 0.18s;
+    }
+    .img-card:hover { transform: translateY(-2px); border-color: rgba(239, 35, 60, 0.5); }
+    .img-card img { width: 100%; height: 220px; object-fit: contain; background: #fff; display: block; }
+    .img-caption { padding: 10px 12px; font-size: 13px; font-weight: 600; border-top: 1px solid var(--border-card); }
+
+    .pdf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .pdf-grid { grid-template-columns: 1fr; } }
+    .pdf-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      padding: 16px 18px; border-radius: 14px; background: var(--bg-card-soft);
+      border: 1px solid var(--border-card); color: var(--text-main);
+      text-decoration: none; text-align: left; font-family: inherit; cursor: pointer;
+    }
+    .pdf-btn:hover { border-color: var(--accent); background: rgba(239, 35, 60, 0.1); }
+    .pdf-btn strong { font-size: 15px; font-weight: 800; }
+    .pdf-btn span { font-size: 12px; color: var(--text-muted); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #181822; color: #f8fafc; border: 1px solid rgba(239, 35, 60, 0.55);
+      border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600;
+      display: none; z-index: 999;
+    }
+    .toast.show { display: block; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(5, 5, 7, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 88vh;
-      background: #fff;
-      border-radius: 8px;
-    }
+    .lightbox img { max-width: 96vw; max-height: 86vh; background: #fff; border-radius: 10px; }
     .lightbox-close {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      background: var(--card);
-      color: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 14px;
-      cursor: pointer;
+      position: fixed; top: 16px; right: 16px; background: var(--bg-card); color: #fff;
+      border: 1px solid var(--border-card); border-radius: 999px; padding: 8px 16px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
     }
     footer {
-      margin-top: 24px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
+      border-top: 1px solid var(--border-card); text-align: center;
+      padding: 22px 18px 34px; font-size: 12px; color: var(--text-muted);
     }
+    footer .jp { color: #e2e8f0; font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">ICHII SENSHIN NIHONGO CLASS ｜ 一意専心日本語クラス</div>
-      <h1 id="pageTitle">Audio &amp; Gambar Choukai</h1>
-      <span class="badge" id="partBadge">JLPT N5 · Part 01</span>
-      <div class="selectors">
-        <select id="levelSel" aria-label="Pilih Level">
-          <option value="N5">JLPT N5</option>
-          <option value="N4">JLPT N4</option>
-          <option value="N3">JLPT N3</option>
-          <option value="N2">JLPT N2</option>
-          <option value="N1">JLPT N1</option>
-        </select>
-        <select id="partSel" aria-label="Pilih Part">
-          <option value="01">Part 01</option>
-          <option value="02">Part 02</option>
-          <option value="03">Part 03</option>
-          <option value="04">Part 04</option>
-          <option value="05">Part 05</option>
-        </select>
-        <a class="btn" href="index.html">Beranda</a>
-      </div>
-    </header>
+  <div id="google_translate_element" aria-hidden="true"></div>
 
-    <div class="section-head">Audio Listening</div>
+  <nav class="topbar">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span id="brand-logo-wrap" class="brand-logo">
+          <span id="brand-logo-fallback">一</span>
+          <img id="brand-logo-img" src="https://drive.google.com/thumbnail?id=1lnMkq-NXuwv_u_0te6WxDyJmbGaVK9vF&sz=w256" alt="Logo Ichii Senshin" onload="document.getElementById('brand-logo-fallback').classList.add('hidden')" onerror="this.classList.add('hidden')" />
+        </span>
+        <div class="brand-title font-jp notranslate" translate="no">一意専心 日本語クラス</div>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-wrap notranslate" translate="no">
+          <button type="button" class="lang-btn" id="lang-trigger-desk" aria-expanded="false" aria-haspopup="menu">
+            <span id="lang-current-label">Indonesia</span>
+          </button>
+          <div id="lang-list-desk" class="lang-list" role="menu">
+            <button type="button" class="lang-option-btn" data-lang="id" data-label="Indonesia">Indonesia</button>
+            <button type="button" class="lang-option-btn" data-lang="en" data-label="English">English</button>
+            <button type="button" class="lang-option-btn" data-lang="ja" data-label="日本語">日本語</button>
+            <button type="button" class="lang-option-btn" data-lang="vi" data-label="Tiếng Việt">Tiếng Việt</button>
+            <button type="button" class="lang-option-btn" data-lang="hi" data-label="हिन्दी (India)">हिन्दी (India)</button>
+            <button type="button" class="lang-option-btn" data-lang="zh-CN" data-label="中文 (China)">中文 (China)</button>
+            <button type="button" class="lang-option-btn" data-lang="ko" data-label="한국어">한국어</button>
+          </div>
+        </div>
+        <a class="btn" href="index.html">Beranda</a>
+        <a class="btn btn-primary" href="cbt.html">Portal CBT Online</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pill notranslate" translate="no" id="partBadge">JLPT N5 · PART 01</div>
+      <h1 class="font-jp"><span class="notranslate" translate="no">聴解</span> <span class="accent">Audio</span> &amp; Gambar</h1>
+      <div class="hero-controls">
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="levelSel">Level</label>
+          <select class="sel" id="levelSel" aria-label="Pilih Level">
+            <option value="N5">JLPT N5</option>
+            <option value="N4">JLPT N4</option>
+            <option value="N3">JLPT N3</option>
+            <option value="N2">JLPT N2</option>
+            <option value="N1">JLPT N1</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="partSel">Part</label>
+          <select class="sel" id="partSel" aria-label="Pilih Part">
+            <option value="01">Part 01</option>
+            <option value="02">Part 02</option>
+            <option value="03">Part 03</option>
+            <option value="04">Part 04</option>
+            <option value="05">Part 05</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span> Audio Listening (<span class="notranslate" translate="no">聴解</span>)</div>
+    </div>
     <div id="tracksWrap"></div>
 
-    <div class="section-head">Gambar &amp; Poster Soal</div>
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span> Gambar &amp; Poster Soal</div>
+    </div>
     <div id="imagesWrap"></div>
 
-    <div class="section-head">Download Hard File PDF</div>
-    <div class="card">
-      <div class="track-sub" style="margin-bottom:4px;">Terpisah dari tampilan soal CBT online website.</div>
-      <div class="pdf-links" id="pdfLinks"></div>
+    <div class="section-header">
+      <div class="section-title"><span class="dot"></span> Download Hard File PDF</div>
     </div>
+    <div class="pdf-grid" id="pdfLinks"></div>
+  </main>
 
-    <footer>
-      Simulasi latihan orisinal &amp; gratis — independen tanpa afiliasi dengan The Japan Foundation maupun JEES.
-    </footer>
-  </div>
+  <footer>
+    <div class="jp font-jp notranslate" translate="no">一意専心日本語クラス ｜ ICHII SENSHIN NIHONGO CLASS</div>
+  </footer>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" type="button" onclick="closeLightbox()">Tutup</button>
-    <img id="lightboxImg" src="" alt="Preview gambar soal" onclick="event.stopPropagation()" />
+    <img id="lightboxImg" src="" alt="Gambar soal" onclick="event.stopPropagation()" />
   </div>
+  <div class="toast" id="toast"></div>
 
   <script>
     const GITHUB_REPO = 'ichiisenshinnihongoclassmain-prog/Wesbite-Ichii-Senshin-Nihongo-Class';
@@ -216,7 +330,7 @@
       [/hatsuwa/i, '発話表現'],
       [/sokuji/i, '即時応答'],
       [/tougou|togo/i, '統合理解'],
-      [/jouhou|poster/i, '情報検索（ポスター）']
+      [/jouhou|poster/i, '情報検索']
     ];
 
     function formatLabel(filename, idx, prefix) {
@@ -224,6 +338,13 @@
       const matched = LABEL_MAP.find(([re]) => re.test(filename));
       if (matched) return `${prefix} ${idx + 1} — ${matched[1]}`;
       return clean || `${prefix} ${idx + 1}`;
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     async function listGithubFiles(path, extRegex) {
@@ -237,12 +358,129 @@
         .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     }
 
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    async function downloadSoalBundle(level, part) {
+      const base = `pdf/${level}/Part${part}`;
+      const files = [
+        `00_Cover_${level}.pdf`,
+        `01a_Soal_MojiGoi_${level}_Part${part}.pdf`,
+        `01b_Soal_Bunpou_Dokkai_${level}_Part${part}.pdf`,
+        `01c_Soal_Choukai_${level}_Part${part}.pdf`
+      ];
+      showToast(`Mengunduh Soal ${level} Part ${part}...`);
+      for (const name of files) {
+        const a = document.createElement('a');
+        a.href = `${base}/${name}`;
+        a.download = name;
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        await new Promise(r => setTimeout(r, 380));
+      }
+    }
+
     function openLightbox(src) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightbox').classList.add('open');
     }
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Track single-play audio state in memory ONLY (resets to 00:00 if page is left/reloaded)
+    let activeAudio = null;
+    let activeCard = null;
+    const completedTracks = new Set();
+
+    function stopActiveAudio(resetToStart) {
+      if (!activeAudio) return;
+      activeAudio.pause();
+      if (resetToStart) {
+        try { activeAudio.currentTime = 0; } catch (_) {}
+        if (activeCard) {
+          activeCard.querySelector('.bar-fill').style.width = '0%';
+          activeCard.querySelector('.time-txt').textContent = '00:00';
+          const btn = activeCard.querySelector('.play-btn');
+          if (!btn.disabled) btn.textContent = 'Putar';
+        }
+      }
+      activeAudio = null;
+      activeCard = null;
+    }
+
+    window.addEventListener('pagehide', () => stopActiveAudio(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && activeAudio) stopActiveAudio(true);
+    });
+
+    function wireLockedPlayer(cardEl, trackKey, src) {
+      const btn = cardEl.querySelector('.play-btn');
+      const fill = cardEl.querySelector('.bar-fill');
+      const timeTxt = cardEl.querySelector('.time-txt');
+      const audio = new Audio();
+      audio.preload = 'none';
+      audio.src = src;
+      audio.playbackRate = 1.0;
+
+      let lastAllowedTime = 0;
+
+      // Prevent speed change (always 1.0x)
+      audio.addEventListener('ratechange', () => {
+        if (audio.playbackRate !== 1.0) audio.playbackRate = 1.0;
+      });
+      // Prevent seeking / scrubbing forward or backward
+      audio.addEventListener('seeking', () => {
+        if (Math.abs(audio.currentTime - lastAllowedTime) > 1.2) {
+          audio.currentTime = lastAllowedTime;
+        }
+      });
+      audio.addEventListener('timeupdate', () => {
+        lastAllowedTime = audio.currentTime;
+        const pct = audio.duration ? Math.min(100, (audio.currentTime / audio.duration) * 100) : 0;
+        fill.style.width = `${pct}%`;
+        timeTxt.textContent = fmtTime(audio.currentTime);
+      });
+      audio.addEventListener('ended', () => {
+        completedTracks.add(trackKey);
+        fill.style.width = '100%';
+        btn.disabled = true;
+        btn.textContent = 'Selesai';
+        if (activeAudio === audio) { activeAudio = null; activeCard = null; }
+      });
+
+      if (completedTracks.has(trackKey)) {
+        btn.disabled = true;
+        btn.textContent = 'Selesai';
+        fill.style.width = '100%';
+      }
+
+      btn.addEventListener('click', () => {
+        if (completedTracks.has(trackKey)) return;
+        if (activeAudio === audio && !audio.paused) {
+          // Stop -> reset back to 00:00 (cannot skip or seek)
+          stopActiveAudio(true);
+          return;
+        }
+        stopActiveAudio(true);
+        lastAllowedTime = 0;
+        audio.currentTime = 0;
+        audio.playbackRate = 1.0;
+        activeAudio = audio;
+        activeCard = cardEl;
+        btn.textContent = 'Stop';
+        audio.play().catch(() => {
+          btn.textContent = 'Putar';
+          showToast('Audio belum tersedia.');
+        });
+      });
     }
 
     const params = new URLSearchParams(location.search);
@@ -259,28 +497,31 @@
     }
 
     async function render(level, part) {
+      stopActiveAudio(true);
       levelSel.value = level;
       partSel.value = part;
-      document.getElementById('pageTitle').textContent = `Audio & Gambar — JLPT ${level}`;
-      document.getElementById('partBadge').textContent = `JLPT ${level} · Part ${part}`;
+      document.getElementById('partBadge').textContent = `JLPT ${level} · PART ${part}`;
 
       const pdfBase = `pdf/${level}/Part${part}`;
-      const pdfs = [
-        { label: 'Cover', file: `${pdfBase}/00_Cover_${level}.pdf` },
-        { label: 'Soal Moji-Goi', file: `${pdfBase}/01a_Soal_MojiGoi_${level}_Part${part}.pdf` },
-        { label: 'Soal Bunpou & Dokkai', file: `${pdfBase}/01b_Soal_Bunpou_Dokkai_${level}_Part${part}.pdf` },
-        { label: 'Soal Choukai', file: `${pdfBase}/01c_Soal_Choukai_${level}_Part${part}.pdf` },
-        { label: 'Kunci Jawaban', file: `${pdfBase}/02_Kunci_Jawaban_${level}.pdf` },
-        { label: 'Scoresheet', file: `${pdfBase}/03_Scoresheet_Cara_Hitung_${level}.pdf` }
-      ];
-      document.getElementById('pdfLinks').innerHTML = pdfs
-        .map(p => `<a class="btn" href="${p.file}" target="_blank" rel="noopener">${p.label}</a>`)
-        .join('');
+      document.getElementById('pdfLinks').innerHTML = `
+        <button type="button" class="pdf-btn" onclick="downloadSoalBundle('${level}', '${part}')">
+          <strong>Soal</strong>
+          <span class="notranslate" translate="no">Cover, Moji-Goi, Bunpou &amp; Dokkai, Choukai</span>
+        </button>
+        <a class="pdf-btn" href="${pdfBase}/02_Kunci_Jawaban_${level}.pdf" target="_blank" rel="noopener">
+          <strong>Kunci Jawaban</strong>
+          <span class="notranslate" translate="no">解答</span>
+        </a>
+        <a class="pdf-btn" href="${pdfBase}/03_Scoresheet_Cara_Hitung_${level}.pdf" target="_blank" rel="noopener">
+          <strong>Scoresheet</strong>
+          <span class="notranslate" translate="no">採点表</span>
+        </a>
+      `;
 
       const tracksWrap = document.getElementById('tracksWrap');
       const imagesWrap = document.getElementById('imagesWrap');
-      tracksWrap.innerHTML = `<div class="card empty">Memuat audio <b>JLPT ${level} Part ${part}</b>...</div>`;
-      imagesWrap.innerHTML = `<div class="card empty">Memuat gambar <b>JLPT ${level} Part ${part}</b>...</div>`;
+      tracksWrap.innerHTML = `<div class="empty">Memuat...</div>`;
+      imagesWrap.innerHTML = `<div class="empty">Memuat...</div>`;
 
       const [audioFiles, imageFiles] = await Promise.all([
         listGithubFiles(`audio/${level}/Part${part}`, /\.(mp3|m4a|wav|ogg)$/i).catch(() => []),
@@ -288,22 +529,32 @@
       ]);
 
       if (!audioFiles.length) {
-        tracksWrap.innerHTML = `<div class="card empty">Audio untuk <b>JLPT ${level} Part ${part}</b> belum tersedia atau sedang disiapkan.</div>`;
+        tracksWrap.innerHTML = `<div class="empty">Audio belum tersedia.</div>`;
       } else {
-        tracksWrap.innerHTML = audioFiles.map((item, idx) => {
+        tracksWrap.innerHTML = '';
+        audioFiles.forEach((item, idx) => {
           const src = `audio/${level}/Part${part}/${encodeURIComponent(item.name)}`;
-          return `
-            <div class="card">
-              <div class="track-title">${formatLabel(item.name, idx, 'Track')}</div>
-              <div class="track-sub">${item.name}</div>
-              <audio controls preload="none" src="${src}"></audio>
+          const trackKey = `${level}-${part}-${item.name}`;
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.oncontextmenu = (e) => e.preventDefault();
+          card.innerHTML = `
+            <div class="track-top">
+              <div class="track-title font-jp notranslate" translate="no">${formatLabel(item.name, idx, 'Audio')}</div>
+            </div>
+            <div class="audio-controls">
+              <button type="button" class="play-btn">Putar</button>
+              <div class="bar-wrap"><div class="bar-fill"></div></div>
+              <div class="time-txt">00:00</div>
             </div>
           `;
-        }).join('');
+          tracksWrap.appendChild(card);
+          wireLockedPlayer(card, trackKey, src);
+        });
       }
 
       if (!imageFiles.length) {
-        imagesWrap.innerHTML = `<div class="card empty">Belum ada gambar ilustrasi atau poster untuk <b>JLPT ${level} Part ${part}</b>.</div>`;
+        imagesWrap.innerHTML = `<div class="empty">Gambar belum tersedia.</div>`;
       } else {
         imagesWrap.innerHTML = `<div class="img-grid">` + imageFiles.map((item, idx) => {
           const src = `img/${level}/Part${part}/${encodeURIComponent(item.name)}`;
@@ -311,7 +562,7 @@
           return `
             <div class="img-card" onclick="openLightbox('${src}')">
               <img loading="lazy" src="${src}" alt="${cap}" />
-              <div class="img-caption">${cap}</div>
+              <div class="img-caption font-jp notranslate" translate="no">${cap}</div>
             </div>
           `;
         }).join('') + `</div>`;
@@ -330,7 +581,60 @@
 
     levelSel.addEventListener('change', updateUrl);
     partSel.addEventListener('change', updateUrl);
+
+    const langTrigger = document.getElementById('lang-trigger-desk');
+    const langList = document.getElementById('lang-list-desk');
+    const langLabel = document.getElementById('lang-current-label');
+
+    function setLangMenuOpen(isOpen) {
+      langList.classList.toggle('open', isOpen);
+      langTrigger.setAttribute('aria-expanded', String(isOpen));
+    }
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLangMenuOpen(!langList.classList.contains('open'));
+    });
+    document.addEventListener('click', () => setLangMenuOpen(false));
+
+    function setCookie(name, value) {
+      document.cookie = `${name}=${value}; path=/`;
+      if (location.hostname && location.hostname.includes('.')) {
+        document.cookie = `${name}=${value}; path=/; domain=.${location.hostname}`;
+      }
+    }
+    function applyLanguage(langCode, label) {
+      try { localStorage.setItem('isnc_lang', langCode); } catch (_) {}
+      langLabel.textContent = label || 'Indonesia';
+      setCookie('googtrans', langCode === 'id' ? '' : `/id/${langCode}`);
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) { combo.value = langCode; combo.dispatchEvent(new Event('change')); }
+      else { location.reload(); }
+      setLangMenuOpen(false);
+    }
+    langList.querySelectorAll('.lang-option-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyLanguage(btn.dataset.lang, btn.dataset.label);
+      });
+    });
+
+    window.googleTranslateElementInit = function() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'id',
+        includedLanguages: 'id,en,ja,vi,hi,zh-CN,ko',
+        autoDisplay: false
+      }, 'google_translate_element');
+      try {
+        const saved = localStorage.getItem('isnc_lang');
+        if (saved && saved !== 'id') {
+          const btn = langList.querySelector(`[data-lang="${saved}"]`);
+          if (btn) langLabel.textContent = btn.dataset.label;
+        }
+      } catch (_) {}
+    };
+
     render(normLevel(params.get('level')), normPart(params.get('part')));
   </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body>
 </html>

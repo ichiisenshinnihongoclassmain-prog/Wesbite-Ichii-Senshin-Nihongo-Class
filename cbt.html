@@ -735,7 +735,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--accent);">Auto-Playlist Choukai • Berurutan Otomatis</div>
-            <div class="text-sm sm:text-base font-bold jp mt-0.5" id="now-playing-label">Siap diputar — Klik Mulai Playlist</div>
+            <div class="text-sm sm:text-base font-bold jp mt-0.5" id="now-playing-label" class="notranslate" translate="no">Siap diputar — Klik Mulai Playlist</div>
             <div class="text-xs text-muted-theme mt-0.5" id="playlist-status">Mode simulasi nada aktif di pratinjau.</div>
           </div>
           <div class="flex items-center gap-2 shrink-0 flex-wrap">
@@ -767,11 +767,11 @@
           </div>
         </div>
 
-        <audio id="exam-audio" preload="none" class="w-full h-9 hidden"></audio>
+        <audio id="exam-audio" preload="none" controlsList="nodownload noplaybackrate" class="hidden"></audio>
       </section>
 
       <!-- Answer Sheet Grid -->
-      <section id="answer-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+      <section id="answer-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 notranslate" translate="no"></section>
 
       <!-- Template Downloads (Exact order: Soal, Answer Sheet, Kunci Jawaban, Scoresheet) -->
       <section id="cbt-template-cards" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
@@ -839,7 +839,7 @@
       <div id="result-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
       <div id="result-filter-bar" class="flex flex-wrap items-center gap-2"></div>
       <div id="result-tabs" class="surface-card rounded-2xl px-4 flex items-center gap-5 overflow-x-auto"></div>
-      <div id="result-list" class="space-y-3"></div>
+      <div id="result-list" class="space-y-3 notranslate" translate="no"></div>
     </main>
   </div>
 
@@ -932,8 +932,8 @@
         </div>
         <button id="qmodal-close-btn" type="button" class="px-3 py-1.5 rounded-lg surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Tutup</button>
       </div>
-      <div id="qmodal-body" class="surface-soft rounded-xl p-4 text-sm leading-relaxed jp-paper whitespace-pre-wrap"></div>
-      <div id="qmodal-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div id="qmodal-body" class="surface-soft rounded-xl p-4 text-sm leading-relaxed jp-paper whitespace-pre-wrap notranslate" translate="no"></div>
+      <div id="qmodal-choices" class="grid grid-cols-2 sm:grid-cols-4 gap-2 notranslate" translate="no"></div>
       <div class="flex items-center justify-between gap-2 pt-3 border-t" style="border-color: var(--border-card);">
         <button id="qmodal-prev-btn" type="button" class="px-4 py-2 rounded-xl surface-soft border text-xs font-bold" style="border-color: var(--border-card);">Sebelumnya</button>
         <button id="qmodal-next-btn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Berikutnya</button>
@@ -1262,9 +1262,43 @@
       clearTimeout(state.gapTimer);
       const audio = el('exam-audio');
       audio.pause();
+      try { audio.currentTime = 0; } catch (_) {}
+      cbtLastAllowedTime = 0;
       el('pl-play-btn').textContent = '▶ Mulai Playlist';
-      el('playlist-status').textContent = 'Playlist dijeda.';
+      el('playlist-status').textContent = 'Playlist dihentikan (mulai ulang dari awal jika diputar lagi).';
     }
+
+
+    // Anti-curang audio Choukai: tidak bisa digeser (seek), kecepatan tetap 1x, reset jika keluar, dan hanya 1x putar per track
+    const completedCbtTracks = new Set();
+    let cbtLastAllowedTime = 0;
+    (function setupLockedCbtAudio() {
+      const a = el('exam-audio');
+      if (!a || a.dataset.lockedInit) return;
+      a.dataset.lockedInit = '1';
+      a.removeAttribute('controls');
+      a.playbackRate = 1.0;
+      a.addEventListener('ratechange', () => { if (a.playbackRate !== 1.0) a.playbackRate = 1.0; });
+      a.addEventListener('seeking', () => {
+        if (Math.abs(a.currentTime - cbtLastAllowedTime) > 1.2) {
+          a.currentTime = cbtLastAllowedTime;
+        }
+      });
+      a.addEventListener('timeupdate', () => { cbtLastAllowedTime = a.currentTime; });
+      a.addEventListener('contextmenu', (e) => e.preventDefault());
+    })();
+    window.addEventListener('pagehide', () => {
+      const a = el('exam-audio');
+      if (a) { a.pause(); try { a.currentTime = 0; } catch (_) {} }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.isPlayingPlaylist) {
+        stopPlaylist();
+        const a = el('exam-audio');
+        if (a) { try { a.currentTime = 0; } catch (_) {} }
+        cbtLastAllowedTime = 0;
+      }
+    });
 
     function playCurrentTrack() {
       if (!state.playlist.length) return;
@@ -2089,6 +2123,43 @@
       return flat;
     }
 
+
+    let __modalLockedAudio = null;
+    const __modalCompleted = new Set();
+    window.__playLockedModalAudio = function(btn, src, key) {
+      if (__modalCompleted.has(key)) {
+        btn.disabled = true;
+        btn.textContent = 'Selesai';
+        return;
+      }
+      if (__modalLockedAudio && __modalLockedAudio.dataset.key === key && !__modalLockedAudio.paused) {
+        __modalLockedAudio.pause();
+        try { __modalLockedAudio.currentTime = 0; } catch (_) {}
+        btn.textContent = 'Putar Audio';
+        return;
+      }
+      if (__modalLockedAudio) {
+        __modalLockedAudio.pause();
+        try { __modalLockedAudio.currentTime = 0; } catch (_) {}
+      }
+      const a = new Audio(src);
+      a.dataset.key = key;
+      a.playbackRate = 1.0;
+      let lastT = 0;
+      a.addEventListener('ratechange', () => { if (a.playbackRate !== 1.0) a.playbackRate = 1.0; });
+      a.addEventListener('seeking', () => { if (Math.abs(a.currentTime - lastT) > 1.2) a.currentTime = lastT; });
+      a.addEventListener('timeupdate', () => { lastT = a.currentTime; });
+      a.addEventListener('ended', () => {
+        __modalCompleted.add(key);
+        btn.disabled = true;
+        btn.textContent = 'Selesai';
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      });
+      __modalLockedAudio = a;
+      btn.textContent = 'Stop';
+      a.play().catch(() => { btn.textContent = 'Putar Audio'; });
+    };
+
     function openQuestionModal(partId, slug, q) {
       const partObj = getPartObj(partId);
       const item = partObj.items.find(it => it.slug === slug) || partObj.items[0];
@@ -2128,7 +2199,7 @@
         let html = '';
         const mediaOrPassage = liveQ.passageOrAudio || liveQ.audioUrl || liveQ.passage || '';
         if (mediaOrPassage && /^https?:\/\//i.test(String(mediaOrPassage).trim())) {
-          html += `<audio controls class="w-full mb-3" src="${esc(mediaOrPassage)}"></audio>`;
+          html += `<div class="mb-3 p-3 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-3"><span class="text-xs font-semibold">Audio Choukai (1x putar)</span><button type="button" class="px-3.5 py-1.5 rounded-lg btn-accent text-xs font-bold" onclick="window.__playLockedModalAudio(this, '${esc(mediaOrPassage)}', '${esc(partId)}:${esc(slug)}:${q}')">Putar Audio</button></div>`;
         } else if (mediaOrPassage) {
           html += `<div class="mb-3 p-3 rounded-lg bg-white/5 border border-white/10 text-sm leading-relaxed">${fmt(mediaOrPassage)}</div>`;
         }
@@ -2295,7 +2366,7 @@
     });
 
     el('start-cbt-btn').addEventListener('click', enterCbt);
-    el('qmodal-close-btn').addEventListener('click', () => el('question-modal').classList.add('hidden'));
+    el('qmodal-close-btn').addEventListener('click', () => { if (__modalLockedAudio) { __modalLockedAudio.pause(); try { __modalLockedAudio.currentTime = 0; } catch (_) {} } el('question-modal').classList.add('hidden'); });
     el('finish-btn').addEventListener('click', () => {
       const pid = state.activeTab;
       const parts = EXAM_DATA[state.level].parts;
