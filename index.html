@@ -2615,7 +2615,8 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
           const t = line.trim();
           if (!t) return;
 
-          if (/^#{2,4}\s+/.test(t)) {
+          const isPlainSecHead = /^[1-8]\.\s+(Judul|Arti|Penjelasan|Aturan|Contoh|Perbandingan|Kesalahan|Latihan)/i.test(t);
+          if (/^#{2,4}\s+/.test(t) || isPlainSecHead) {
             expectRomajiNext = false;
             out += '<h4>' + escHtml(t.replace(/^#{2,4}\s+/, '')) + '</h4>';
             return;
@@ -2623,7 +2624,7 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
 
           const hasLatin = /[A-Za-z]/.test(t);
           const hasJp = /[一-龯々ぁ-んァ-ヶー]/.test(t);
-          const isParenOnly = /^\([^()]+\)$/.test(t) && !hasJp;
+          const isParenOnly = /^(?:\d+\.\s+)?\([^()]+\)$/.test(t) && !hasJp;
 
           // First parenthesized Latin line right after a pure Japanese example sentence = ROMAJI (lock it)
           if (isParenOnly && expectRomajiNext) {
