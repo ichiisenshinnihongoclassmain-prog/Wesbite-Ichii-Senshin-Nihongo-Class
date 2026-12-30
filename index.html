@@ -9,7 +9,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #050507;
@@ -68,20 +68,37 @@
       overflow-x: hidden;
     }
 
-    /* Hide Google Translate top banner cleanly */
+    /* Hide ALL native Google Translate bars, tooltips & duplicate widgets cleanly */
     .goog-te-banner-frame.skiptranslate,
     iframe.goog-te-banner-frame,
+    iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
     .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-l4eHX-hSRGPd,
+    .goog-te-gadget,
+    .goog-te-combo,
+    #google_translate_element,
+    body > .skiptranslate,
     #goog-gt-tt,
     .goog-te-balloon-frame {
       display: none !important;
       visibility: hidden !important;
       height: 0 !important;
+      width: 0 !important;
+      overflow: hidden !important;
     }
+    html { margin-top: 0px !important; }
     body { top: 0px !important; position: static !important; }
 
-    .font-jp, .jp-paper {
-      font-family: 'Yu Mincho', 'YuMincho', '游明朝', 'Hiragino Mincho ProN', 'Noto Serif JP', 'MS PMincho', Georgia, serif;
+    /* Konsistensi Tipografi Jepang (Noto Sans JP agar radikal Kanji akurat) */
+    body, button, input, select, textarea {
+      font-family: 'Inter', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', system-ui, -apple-system, sans-serif;
+    }
+    .font-jp, .jp-paper, :lang(ja) {
+      font-family: 'Noto Sans JP', 'Noto Serif JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    }
+    .jp-serif {
+      font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
     }
 
     /* Flush right-edge vertical tab header */
@@ -470,15 +487,25 @@
     #device-shell.sim-laptop { max-width: 1200px; margin: 18px auto 80px; border: 2px solid #3f3f46; border-radius: 16px; overflow: hidden; }
     #device-shell.sim-tv { max-width: 1680px; margin: 14px auto 80px; border: 2px solid #52525b; border-radius: 10px; overflow: hidden; }
 
-    .device-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 14px;
-      z-index: 65;
+    #site-footer {
+      width: 100%;
+      padding: 20px 16px 28px;
+      margin-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .device-bar {
+      position: static;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
       gap: 4px;
-      padding: 5px 8px;
+      padding: 5px 10px;
       border-radius: 9999px;
       background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(10px);
@@ -1005,15 +1032,7 @@
     <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="stats">Statistik PDF</button></div>
   </div>
 
-  <!-- Device Preview Switcher -->
-  <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
-    <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
-    <button type="button" class="dev-btn active" data-device="full">Penuh</button>
-    <button type="button" class="dev-btn" data-device="mobile">HP</button>
-    <button type="button" class="dev-btn" data-device="tablet">Tab</button>
-    <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
-    <button type="button" class="dev-btn" data-device="tv">TV</button>
-  </div>
+
 
   <main id="device-shell">
 
@@ -1402,6 +1421,19 @@
       </div>
     </section>
   </main>
+
+  <footer id="site-footer" class="no-print">
+  <!-- Device Preview Switcher -->
+  <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
+    <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
+    <button type="button" class="dev-btn active" data-device="full">Penuh</button>
+    <button type="button" class="dev-btn" data-device="mobile">HP</button>
+    <button type="button" class="dev-btn" data-device="tablet">Tab</button>
+    <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
+    <button type="button" class="dev-btn" data-device="tv">TV</button>
+  </div>
+    <p class="text-[11px] text-slate-400">© Ichii Senshin Nihongo Class · 一意専心日本語クラス</p>
+  </footer>
 
   <script>
     (function () {
@@ -4288,7 +4320,7 @@
       // SAKLAR MAINTENANCE:
       // Ubah false -> true untuk menutup website sementara ke publik.
       // Tambahkan ?preview=1 di akhir URL agar KAMU tetap bisa lihat & tes tampilan asli.
-      const MAINTENANCE_MODE = false;
+      const MAINTENANCE_MODE = true;
       const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
 
       if (MAINTENANCE_MODE && !isPreview) {
