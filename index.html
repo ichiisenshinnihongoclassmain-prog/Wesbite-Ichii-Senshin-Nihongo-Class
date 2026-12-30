@@ -1001,6 +1001,108 @@
       font-size: 1.05rem;
     }
 
+  
+    /* === Integrated Bunpou Library (一意専心 Nihongo Class) === */
+    .bp-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .bp-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .bp-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .bp-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700;
+    }
+    .bp-prog {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--bg-card-soft); border: 1px solid var(--border-card);
+      color: var(--text-muted); font-size: 11px; font-weight: 600;
+    }
+    .bp-prog strong { color: #10b981; }
+    .bp-ctrl-btn {
+      padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border-card); background: var(--bg-card-soft);
+      color: var(--text-main); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .bp-ctrl-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .bp-search {
+      width: 100%; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border-card); background: var(--bg-card-soft);
+      color: var(--text-main); font-size: 13px; outline: none;
+    }
+    .bp-search:focus { border-color: var(--accent); }
+    .bp-list { display: flex; flex-direction: column; gap: 10px; }
+    .bp-item {
+      border: 1px solid var(--border-card); border-radius: 16px;
+      overflow: hidden; background: var(--bg-card-soft); transition: border-color 0.2s;
+    }
+    .bp-item.open { border-color: var(--accent); }
+    .bp-item.mastered { border-color: rgba(16, 185, 129, 0.45); }
+    .bp-head {
+      width: 100%; text-align: left; padding: 13px 14px;
+      background: transparent; border: none; color: var(--text-main); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .bp-item.open .bp-head { background: var(--accent-soft); }
+    .bp-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .bp-top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; }
+    .bp-num {
+      font-size: 11px; font-weight: 700; color: var(--accent);
+      background: var(--bg-card); padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border-card);
+    }
+    .bp-pola { font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .bp-romaji { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .bp-done-pill {
+      display: none; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .bp-item.mastered .bp-done-pill { display: inline-block; }
+    .bp-arti { font-size: 12.5px; color: var(--text-main); opacity: 0.9; }
+    .bp-chev { font-size: 11.5px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+    .bp-item.open .bp-chev { transform: rotate(180deg); color: var(--accent); }
+    .bp-body {
+      display: none; padding: 15px 14px 16px;
+      background: var(--bg-card); border-top: 1px solid var(--border-card);
+    }
+    .bp-item.open .bp-body { display: block; }
+    .bp-md { font-size: 13.5px; line-height: 2.25; color: var(--text-main); }
+    .bp-md h4 {
+      margin: 14px 0 6px; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); line-height: 1.4;
+    }
+    .bp-md h4:first-child { margin-top: 0; }
+    .bp-md p { margin: 0 0 8px; }
+    .bp-md ruby { ruby-position: over; ruby-align: center; }
+    .bp-md rt { font-size: 0.54em; font-weight: 500; line-height: 1.05; color: var(--accent); opacity: 0.92; user-select: none; }
+    body.bp-hide-furi .bp-md rt { visibility: hidden; }
+    .bp-tts-btn {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-card);
+      background: var(--bg-card-soft); color: var(--text-main); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .bp-tts-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .bp-card-actions {
+      margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--border-card);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .bp-master-btn {
+      padding: 7px 13px; border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12);
+      color: #10b981; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .bp-item.mastered .bp-master-btn { background: #10b981; color: #052e16; }
+    .bp-close-btn {
+      padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--border-card); background: var(--bg-card-soft);
+      color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .bp-footer-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+    @media print {
+      .top-nav-right, #site-footer, .bp-toolbar, .bp-search, .bp-card-actions, .bp-footer-actions { display: none !important; }
+      .bp-body { display: block !important; }
+      .bp-item { break-inside: avoid; }
+    }
+
   </style>
 </head>
 <body>
@@ -2327,567 +2429,239 @@
         drawMg();
       }
 
-      // C. BUNPOU (Kotak ber-header + link YouTube + file PDF dari Google Drive)
-      function renderBunpouSection(container, lvl, item) {
-        const sheetCards = bunpouSheetItems.filter(b => b.level === lvl);
-        const drivePdfs = collectDrivePdfs(driveTree).filter(p => p.title.toUpperCase().includes(lvl) || p.title.toUpperCase().includes('BUNPOU'));
-        const allPdfs = drivePdfs.length > 0 ? drivePdfs : collectDrivePdfs(driveTree);
+      // C. BUNPOU (Terintegrasi <ruby> furigana, Audio TTS, Progres, notranslate & GitHub JSON data/bunpou_<LVL>.json)
+      const BP_MASTER_KEY = 'isnc_bunpou_mastered_v1';
+      const BP_SAMPLE_FALLBACK = {
+        N2: [{
+          no: 1,
+          pola: '～際（に）',
+          romaji: '~sai (ni)',
+          arti_singkat: 'Ketika / Pada saat (formal)',
+          konten_web: `#### 1. Judul & Level
+～際（に） (~sai (ni)) — JLPT N2
 
-        const defaultCards = [
-          { header: 'Materi Inti ' + item.title, desc: item.desc, youtube: 'https://youtube.com/@ichiisenshinnihongoclass-surya', pdf: allPdfs[0] ? allPdfs[0].downloadUrl : '' }
-        ];
-        const cards = sheetCards.length > 0 ? sheetCards : defaultCards;
+#### 2. Arti & Nuansa
+Artinya 'ketika / pada saat / dalam kesempatan'. Bernuansa formal dan sopan (pengumuman umum, email kerja, aturan tertulis).
 
-        container.innerHTML = `
-          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Materi Tata Bahasa • ${lvl}</span>
-              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
-            <div class="space-y-3">
-              ${cards.map(c => `
-                <div class="rounded-xl overflow-hidden border" style="border-color: var(--border-card);">
-                  <div class="px-4 py-2.5 font-bold text-sm notranslate" translate="no" style="background: var(--accent-soft); color: var(--accent);">${escHtml(c.header)}</div>
-                  <div class="p-4 surface-soft space-y-3">
-                    <p class="text-xs sm:text-sm text-muted-theme">${escHtml(c.desc || '')}</p>
-                    <div class="flex flex-wrap gap-2">
-                      ${c.youtube ? `<a href="${escHtml(c.youtube)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg btn-accent text-xs font-semibold">▶ Video YouTube ↗</a>` : ''}
-                      ${c.pdf ? `<a href="${escHtml(c.pdf)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold">⬇ Download Materi ↗</a>` : `<span class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold text-muted-theme opacity-75">⬇ Materi PDF: Segera Hadir</span>`}
-                      ${c.soalUrl ? `<a href="${escHtml(c.soalUrl)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-card border text-xs font-semibold" style="border-color: var(--accent); color: var(--accent);">📝 Soal Khusus Bunpou ${lvl} ↗</a>` : `<span class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold text-muted-theme opacity-75">📝 Soal Khusus Bunpou ${lvl}: Segera Hadir</span>`}
-                    </div>
-                  </div>
-                </div>`).join('')}
-            </div>
-            <details class="bc-guide rounded-2xl surface-soft border p-4" style="border-color: var(--border-card);">
-              <summary class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold" style="color: var(--accent);">
-                <span>📌 Panduan Belajar &amp; Strategi Soal Bunpou (${lvl})</span>
-                <span class="bc-chev text-xs">▼</span>
-              </summary>
-              <div class="mt-3 pt-3 border-t space-y-3 text-xs leading-relaxed" style="border-color: var(--border-card);">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold">4 Pilar Belajar Bunpou</div>
-                    <ul class="list-disc pl-4 space-y-0.5 text-muted-theme">
-                      <li>Pahami konsep &amp; nuansa, bukan sekadar terjemahan</li>
-                      <li>Pelajari pola sambungan (<span class="notranslate" translate="no">Setsuzoku</span>)</li>
-                      <li>Kelompokkan tata bahasa yang mirip</li>
-                      <li>Buat kalimat sendiri dari 20 kosakata sesuai level</li>
-                    </ul>
-                  </div>
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold">Strategi 3 Jenis Soal Khusus</div>
-                    <ul class="list-disc pl-4 space-y-0.5 text-muted-theme">
-                      <li><strong class="notranslate" translate="no">Bunpou Handan</strong>: perhatikan pasangan kata (<span class="notranslate" translate="no">呼応</span>) &amp; eliminasi opsi salah</li>
-                      <li><strong class="notranslate" translate="no">Bun no Kumitate (★)</strong>: cari pasangan wajib, kunci awal/akhir, lalu baca cepat</li>
-                      <li><strong class="notranslate" translate="no">Bunshou no Bunpou</strong>: fokus <span class="notranslate" translate="no">Setsuzokushi</span>, <span class="notranslate" translate="no">Shijishi</span> &amp; <span class="notranslate" translate="no">Bunmatsu Hyougen</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </details>
-            ${allPdfs.length > 0 ? `
-              <div class="pt-2 space-y-2">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted-theme">File PDF Google Drive Tersedia</div>
-                ${allPdfs.map(pdf => `
-                  <a href="${escHtml(pdf.downloadUrl || pdf.viewUrl)}" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-soft text-xs font-semibold">
-                    <span>📕 ${escHtml(pdf.title)}</span>
-                    <span style="color:var(--accent);">Download PDF ↗</span>
-                  </a>`).join('')}
-              </div>` : ''}
-          </div>`;
-        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+#### 3. Penjelasan Yasashii Nihongo (やさしい日本語)
+「～際（さい）に」は「～時（とき）に」と同（おな）じ意味（いみ）です。でも、「～際（さい）に」の方（ほう）が、もっとていねいです。仕事（しごと）のメールや、お知（し）らせ、ルールを書（か）くときに、よく使（つか）います。
+Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal dan sering dipakai di email kerja, pengumuman, atau peraturan.
+
+#### 4. Aturan Sambungan
+- Kata Benda + の + 際（に）
+- Kata Kerja bentuk る + 際（に）
+- Kata Kerja bentuk た + 際（に）
+
+#### 5. Contoh Kalimat
+1. お帰（かえ）りの際（さい）は、お忘（わす）れ物（もの）のないようご注意（ちゅうい）ください。
+(O-kaeri no sai wa, o-wasuremono no nai yō go-chūi kudasai.)
+(Saat hendak pulang, harap berhati-hati agar tidak ada barang tertinggal.)
+2. 日本（にほん）へ留学（りゅうがく）する際（さい）、多（おお）くの書類（しょるい）を準備（じゅんび）しなければなりません。
+(Nihon e ryūgaku suru sai, ōku no shorui o junbi shinakereba narimasen.)
+(Ketika hendak kuliah ke Jepang, harus menyiapkan banyak dokumen.)
+
+#### 6. Perbandingan Pola Mirip
+✓ 寝（ね）ている時（とき）、よく夢（ゆめ）を見（み）ます。
+✗ 寝（ね）ている際（さい）、よく夢（ゆめ）を見（み）ます。`,
+          link_youtube: '',
+          link_pdf: ''
+        }]
+      };
+
+      function bpGetMastered() {
+        try { return JSON.parse(localStorage.getItem(BP_MASTER_KEY) || '[]'); } catch (e) { return []; }
       }
-
-      // D & E. DOKKAI & CHOUKAI (List Part per Kotak -> Klik Kotak -> Dropdown Jenis Soal)
-      function isDokkaiQuestion(q) {
-        const bag = String(q.Bagian || '').toUpperCase();
-        const jns = String(q.Jenis_Mondai || '').toUpperCase();
-        if (bag.includes('CHOUKAI') || bag.includes('聴解')) return false;
-        return bag.includes('DOKKAI') || bag.includes('読解') || jns.includes('内容理解') || jns.includes('統合理解') || jns.includes('主張理解') || jns.includes('情報検索');
+      function bpSaveMastered(arr) {
+        try { localStorage.setItem(BP_MASTER_KEY, JSON.stringify(arr)); } catch (e) {}
       }
+      function bpFormatMarkdownWithRuby(raw) {
+        const lines = String(raw || '').split(/\r?\n/);
+        let out = '';
+        let expectRomajiNext = false;
 
-      function isChoukaiQuestion(q) {
-        const bag = String(q.Bagian || '').toUpperCase();
-        const jns = String(q.Jenis_Mondai || '').toUpperCase();
-        if (bag.includes('DOKKAI') || bag.includes('読解') || bag.includes('BUNPOU') || bag.includes('文法') || bag.includes('MOJI')) return false;
-        return bag.includes('CHOUKAI') || bag.includes('聴解') || jns.includes('課題理解') || jns.includes('ポイント理解') || jns.includes('概要理解') || jns.includes('発話表現') || jns.includes('即時応答');
-      }
-
-      function renderPartDrillSection(container, lvl, item, mode) {
-        const isChoukai = mode === 'CHOUKAI';
-        const badgeText = (isChoukai ? 'Latihan Mendengarkan' : 'Latihan Membaca') + ' • ' + lvl;
-        const allPkts = (examData && examData.questionsByPacket) ? examData.questionsByPacket : {};
-        const comingPackets = (examData && Array.isArray(examData.packets))
-          ? examData.packets.filter(p => p.isComingSoon && (!p.level || String(p.level).toUpperCase() === lvl))
-          : [];
-
-        const parts = [];
-        Object.keys(allPkts).forEach(code => {
-          const qs = (allPkts[code] || []).filter(q => {
-            const qLvl = String(q.Level || '').toUpperCase();
-            if (qLvl && qLvl !== lvl) return false;
-            return isChoukai ? isChoukaiQuestion(q) : isDokkaiQuestion(q);
-          });
-          if (qs.length > 0) {
-            const types = Array.from(new Set(qs.map(q => String(q.Jenis_Mondai || '').trim()).filter(Boolean)));
-            parts.push({ code, qs, types });
-          }
-        });
-
-        function renderPartList() {
-          container.innerHTML = `
-            <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">${badgeText}</span>
-                <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
-              </div>
-              <div>
-                <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
-                <p class="text-sm text-muted-theme mt-1">Pilih part ${isChoukai ? 'Choukai' : 'Dokkai'} per kotak di bawah ini untuk memilih jenis soal dan mulai berlatih.</p>
-              </div>
-              ${!isChoukai ? `
-              <details class="bc-guide rounded-2xl surface-soft border p-4" style="border-color: var(--border-card);">
-                <summary class="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold" style="color: var(--accent);">
-                  <span>📖 Panduan Strategi 7 Jenis Soal Dokkai (N5–N1)</span>
-                  <span class="bc-chev text-xs">▼</span>
-                </summary>
-                <div class="mt-3 pt-3 border-t grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs leading-relaxed" style="border-color: var(--border-card);">
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold notranslate" translate="no">Bunmatsu Hyougen (Akhiran Kalimat)</div>
-                    <p class="text-muted-theme">Tangkap kesimpulan utama &amp; bedakan fakta vs opini. Waspadai: penegasan kuat, saran/keharusan, pertanyaan retoris, dugaan, dan penyangkalan.</p>
-                  </div>
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold notranslate" translate="no">Tanbun (短文) • Timer 1–1,5 mnt</div>
-                    <p class="text-muted-theme">Baca pertanyaan dulu, hindari jebakan kata sama persis, kunci akhiran kalimat, dan cari kata pertentangan (<span class="notranslate" translate="no">Gyakusetsu</span>).</p>
-                  </div>
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold notranslate" translate="no">Chuubun (中文) • Timer 3–4 mnt</div>
-                    <p class="text-muted-theme">Urutan soal = urutan paragraf. Tandai kata sambung, baca 1–2 kalimat sekitar kata kunci, hindari generalisasi, latih coret opsi (<span class="notranslate" translate="no">Shoukyo-hou</span>).</p>
-                  </div>
-                  <div class="p-3 rounded-xl surface-card space-y-1">
-                    <div class="font-bold notranslate" translate="no">Tougou (統合) &amp; Shuchou (主張)</div>
-                    <p class="text-muted-theme"><strong>Tougou (3–4 mnt):</strong> kuasai Teks A dulu lalu bandingkan Teks B (Pro/Kontra, tujuan sama/cara beda) dengan Venn diagram. <strong>Shuchou (5–6 mnt):</strong> pisahkan gagasan inti dari contoh &amp; rangkum 1 kalimat.</p>
-                  </div>
-                </div>
-              </details>` : ''}
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                ${parts.length === 0 && comingPackets.length === 0
-                  ? `<div class="sm:col-span-2 w-full p-6 rounded-2xl surface-soft border border-dashed text-center space-y-2" style="border-color: var(--border-card);"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase coming-soon-badge">COMING SOON</span><p class="text-xs sm:text-sm text-muted-theme">Soal ${isChoukai ? 'Choukai' : 'Dokkai'} ${lvl} sedang dalam tahap penyusunan.</p></div>`
-                  : parts.map((part, idx) => `
-                    <button type="button" data-part-idx="${idx}" class="text-left p-4 rounded-xl surface-soft border flex items-center justify-between gap-3 hover:opacity-90 transition" style="border-color: var(--border-card);">
-                      <div>
-                        <div class="font-bold text-sm notranslate" translate="no">Part ${idx + 1}: ${escHtml(part.code)}</div>
-                        <div class="text-xs text-muted-theme mt-0.5">${part.types.length || 1} Jenis Soal • ${part.qs.length} Soal</div>
-                      </div>
-                      <span class="px-3 py-1 rounded-full text-xs font-bold btn-accent shrink-0">Buka →</span>
-                    </button>`).join('')}
-                ${parts.length === 0 && comingPackets.length > 0 ? comingPackets.map(p => `
-                  <div class="p-4 rounded-xl surface-soft border border-dashed flex items-center justify-between gap-3" style="border-color: var(--border-card);">
-                    <div>
-                      <div class="font-bold text-sm notranslate" translate="no">${escHtml(p.code)}</div>
-                      <div class="text-xs text-muted-theme mt-0.5">${isChoukai ? 'Choukai' : 'Dokkai'} ${lvl}</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase coming-soon-badge shrink-0">COMING SOON</span>
-                  </div>`).join('') : ''}
-              </div>
-            </div>`;
-          document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
-          container.querySelectorAll('[data-part-idx]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              renderPartDetail(parts[Number(btn.dataset.partIdx)]);
-            });
-          });
-        }
-
-        function renderPartDetail(part) {
-          container.innerHTML = `
-            <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <button type="button" id="btn-back-parts" class="px-3 py-1.5 rounded-lg surface-soft text-xs font-semibold">← Kembali ke Daftar Part</button>
-                <span class="px-3 py-1 rounded-full text-xs font-bold notranslate" translate="no" style="background: var(--accent-soft); color: var(--accent);">${escHtml(part.code)}</span>
-              </div>
-              <div>
-                <h3 class="text-xl sm:text-2xl font-bold"><span class="notranslate" translate="no">${item.title}</span> — <span class="notranslate" translate="no">${escHtml(part.code)}</span></h3>
-                <p class="text-sm text-muted-theme mt-1">Pilih jenis soal dari dropdown di bawah ini.</p>
-              </div>
-              <div>
-                <label for="part-mondai-select" class="block text-xs font-semibold text-muted-theme mb-1.5">Pilih Jenis Soal (${lvl})</label>
-                <select id="part-mondai-select" class="w-full px-3.5 py-2.5 rounded-xl surface-soft text-sm font-semibold focus:outline-none">
-                  <option value="ALL">Semua Jenis Soal (${part.qs.length} soal)</option>
-                  ${part.types.map(t => {
-                    const cnt = part.qs.filter(q => String(q.Jenis_Mondai || '').trim() === t).length;
-                    return `<option value="${escHtml(t)}">${escHtml(t)} (${cnt} soal)</option>`;
-                  }).join('')}
-                </select>
-              </div>
-              <div id="part-practice-box"></div>
-            </div>`;
-          document.getElementById('btn-back-parts').addEventListener('click', renderPartList);
-          const sel = document.getElementById('part-mondai-select');
-          const box = document.getElementById('part-practice-box');
-          function loadFiltered() {
-            const val = sel.value;
-            const filtered = val === 'ALL' ? part.qs : part.qs.filter(q => String(q.Jenis_Mondai || '').trim() === val);
-            renderMiniPractice(box, (isChoukai ? 'Choukai ' : 'Dokkai ') + lvl + ' (' + part.code + ')', filtered);
-          }
-          sel.addEventListener('change', loadFiltered);
-          loadFiltered();
-        }
-
-        renderPartList();
-      }
-
-      function renderDokkaiSection(container, lvl, item) {
-        renderPartDrillSection(container, lvl, item, 'DOKKAI');
-      }
-
-      function renderChoukaiSection(container, lvl, item) {
-        renderPartDrillSection(container, lvl, item, 'CHOUKAI');
-      }
-
-      function renderMiniPractice(box, title, matched) {
-        if (!box) return;
-        if (!matched || matched.length === 0) {
-          box.innerHTML = `<div class="w-full p-6 rounded-2xl surface-soft border border-dashed text-center space-y-2" style="border-color: var(--border-card);"><span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase coming-soon-badge">COMING SOON</span><p class="text-xs sm:text-sm text-muted-theme">Soal latihan untuk bagian ${escHtml(title)} segera hadir.</p></div>`;
-          return;
-        }
-        let idx = 0;
-        const answers = {};
-        function drawQ() {
-          const q = matched[idx];
-          const opts = [q.Opsi_1, q.Opsi_2, q.Opsi_3, q.Opsi_4].filter(Boolean);
-          const picked = answers[idx];
-          const kunci = String(q.Kunci || '').trim();
-          const bacaanHtml = q.Bacaan ? `<div class="wacana-box jp-paper mb-3" style="white-space:normal;">${formatBacaanHtml(q.Bacaan)}</div>` : '';
-          box.innerHTML = `
-            <div class="p-4 sm:p-5 rounded-xl surface-soft space-y-3">
-              <div class="flex items-center justify-between text-xs text-muted-theme">
-                <span class="font-bold" style="color: var(--accent);">${escHtml(title)}</span>
-                <span>Soal ${idx + 1} / ${matched.length}</span>
-              </div>
-              ${bacaanHtml}
-              <div class="jp-paper text-sm sm:text-base leading-relaxed">
-                <span class="jlpt-qno">問${idx + 1}</span>
-                <span>${formatJlptText(q.Pertanyaan || '', q.Jenis_Mondai, false)}</span>
-              </div>
-              <div class="space-y-2">
-                ${opts.map((opt, i) => {
-                  const val = String(i + 1);
-                  const isPicked = picked === val;
-                  return `<button type="button" data-mp-pick="${val}" class="w-full text-left p-3 rounded-xl border text-sm jp-paper ${isPicked ? 'btn-accent border-transparent' : 'surface-card'}">${val}. ${formatJpText(opt)}</button>`;
-                }).join('')}
-              </div>
-              ${picked ? `<div class="exp-box text-xs">${picked === kunci ? '✅ Benar!' : '❌ Kurang tepat (Kunci: ' + escHtml(kunci) + ')'}<br>${formatPenjelasanHtml(q.Penjelasan || q.Pembahasan || '')}</div>` : ''}
-              <div class="flex justify-between gap-2 pt-1">
-                <button type="button" id="mp-prev" class="px-4 py-2 rounded-lg surface-card text-xs font-semibold">← Sebelumnya</button>
-                <button type="button" id="mp-next" class="px-4 py-2 rounded-lg btn-accent text-xs font-semibold">Berikutnya →</button>
-              </div>
-            </div>`;
-          box.querySelectorAll('[data-mp-pick]').forEach(b => b.addEventListener('click', () => {
-            answers[idx] = b.dataset.mpPick;
-            drawQ();
-          }));
-          const pr = document.getElementById('mp-prev');
-          const nx = document.getElementById('mp-next');
-          if (pr) pr.addEventListener('click', () => { if (idx > 0) { idx--; drawQ(); } });
-          if (nx) nx.addEventListener('click', () => { if (idx < matched.length - 1) { idx++; drawQ(); } });
-        }
-        drawQ();
-      }
-
-      // A. KANJI (10 per baris, border glow acak multi-arah, detail besar rata tengah di atas)
-      async function renderKanjiSection(container, lvl, item) {
-        container.innerHTML = `
-          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Daftar Kanji • ${lvl}</span>
-              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl}</button>
-            </div>
-            <div>
-              <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
-              <p class="text-sm text-muted-theme mt-1">${item.desc} Klik kanji untuk melihat detail lengkapnya di atas.</p>
-            </div>
-            <div id="kanshudo-detail-panel" class="hidden p-6 rounded-2xl surface-soft text-center space-y-4 border" style="border-color: var(--border-card);"></div>
-            <div id="kanshudo-grid-wrap" class="p-4 rounded-xl surface-soft kanji-kanshudo-wrap">
-              <span class="text-xs text-muted-theme col-span-full text-center">Memuat daftar Kanji ${lvl}...</span>
-            </div>
-          </div>`;
-        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
-
-        let list = jlptKanjiCache[lvl];
-        if (!list) {
-          try {
-            const num = lvl.replace(/[^1-5]/g, '');
-            const r = await fetch('https://kanjiapi.dev/v1/kanji/jlpt-' + num);
-            if (r.ok) { list = await r.json(); jlptKanjiCache[lvl] = list; }
-          } catch (e) {}
-          if (!list) {
-            try {
-              const r2 = await fetch(API_URL + '?action=getJlptKanji&level=' + lvl);
-              const j2 = await r2.json();
-              if (j2 && j2.ok && j2.kanji) { list = j2.kanji; jlptKanjiCache[lvl] = list; }
-            } catch (e) {}
-          }
-        }
-        const wrap = document.getElementById('kanshudo-grid-wrap');
-        const detailEl = document.getElementById('kanshudo-detail-panel');
-        if (!wrap) return;
-        if (!list || list.length === 0) {
-          wrap.innerHTML = '<span class="text-xs text-muted-theme col-span-full text-center">Daftar Kanji belum tersedia.</span>';
-          return;
-        }
-        const dirs = ['glow-lr', 'glow-rl', 'glow-tb', 'glow-bt', 'glow-d1', 'glow-d2'];
-        wrap.innerHTML = list.map((k, i) => {
-          const dir = dirs[Math.floor(Math.random() * dirs.length)];
-          const dur = (3.8 + Math.random() * 4.4).toFixed(2) + 's';
-          const del = (-Math.random() * 5).toFixed(2) + 's';
-          return `<button type="button" class="kanji-tile-blue ${dir} notranslate" translate="no" style="--g-dur:${dur};--g-del:${del};" data-k="${escHtml(k)}">${escHtml(k)}</button>`;
-        }).join('');
-
-        wrap.querySelectorAll('.kanji-tile-blue').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            wrap.querySelectorAll('.kanji-tile-blue').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const ch = btn.dataset.k;
-            detailEl.classList.remove('hidden');
-            detailEl.innerHTML = `<div class="text-sm text-muted-theme">Mengambil detail Kanji <strong class="notranslate" translate="no">${escHtml(ch)}</strong>...</div>`;
-            detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            try {
-              const res = await fetch(API_URL + '?action=lookupKanji&q=' + encodeURIComponent(ch));
-              const j = await res.json();
-              const info = (j && j.chars && j.chars[0]) ? j.chars[0] : null;
-              if (info) {
-                detailEl.innerHTML = `
-                  <div class="flex flex-col items-center justify-center gap-3">
-                    <div class="kanji-tile-blue glow-d1 notranslate" translate="no" style="width:96px;height:96px;font-size:3.25rem;--g-dur:4.5s;">${escHtml(info.kanji)}</div>
-                    <div class="font-bold text-xl sm:text-2xl">${escHtml(info.meanings_id || info.meanings_en || '-')}</div>
-                    <div class="text-xs sm:text-sm text-muted-theme">${info.stroke_count || '-'} Goresan • ${escHtml(info.jlpt || lvl)}</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-xl text-sm mt-1">
-                      <div class="p-3 rounded-xl surface-card"><strong class="notranslate" translate="no">On'yomi</strong><div class="mt-1 font-jp text-base notranslate" translate="no">${escHtml((info.on_readings || []).join('、') || '-')}</div></div>
-                      <div class="p-3 rounded-xl surface-card"><strong class="notranslate" translate="no">Kun'yomi</strong><div class="mt-1 font-jp text-base notranslate" translate="no">${escHtml((info.kun_readings || []).join('、') || '-')}</div></div>
-                    </div>
-                    <div class="w-full max-w-2xl mt-2">
-                      <div class="text-xs font-bold uppercase tracking-wider mb-2 text-center" style="color: var(--accent);">Contoh Kosakata (N5 ~ N1)</div>
-                      <div id="kvocab-secondary" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
-                    </div>
-                    <div class="flex flex-wrap justify-center gap-2 pt-1">
-                      <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg surface-card text-xs font-semibold notranslate" translate="no">Kanshudo</a>
-                      <a href="https://jisho.org/search/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg surface-card text-xs font-semibold notranslate" translate="no">Jisho</a>
-                      <a href="https://kanji.jitenon.jp/cat/kyu" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-lg surface-card text-xs font-semibold border notranslate" translate="no" style="border-color: var(--accent); color: var(--accent);">Kanji Kantei (Test)</a>
-                    </div>
-                  </div>`;
-                loadKanjiVocabByLevel(ch, 'kvocab-secondary');
-              } else {
-                detailEl.innerHTML = `<div class="text-sm">Kanji <strong class="text-2xl">${escHtml(ch)}</strong> — <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="underline" style="color:var(--accent);">Buka di Kanshudo</a></div>`;
-              }
-            } catch (e) {
-              detailEl.innerHTML = `<div class="text-sm">Kanji <strong class="text-2xl">${escHtml(ch)}</strong> — <a href="https://www.kanshudo.com/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener" class="underline" style="color:var(--accent);">Buka di Kanshudo</a></div>`;
+        function lockJapaneseInline(str) {
+          // 1) Convert real Kanji（furigana） into <ruby>, skipping grammar particles like 際（に）
+          const tokens = [];
+          let s = escHtml(str).replace(/([一-龯々]+)[（(]([ぁ-んァ-ヶー]+)[）)]/g, (m, kanji, furi) => {
+            const idx = tokens.length;
+            if (kanji === '際' && ['に','は','を','が','の','で'].includes(furi)) {
+              tokens.push(`<span class="font-jp notranslate" translate="no" lang="ja">${m}</span>`);
+            } else {
+              tokens.push(`<ruby class="font-jp notranslate" translate="no" lang="ja">${kanji}<rt>${furi}</rt></ruby>`);
             }
+            return `\x00T${idx}\x00`;
           });
-        });
-      }
-
-      // B. MOJI GOI (Kosakata dari Google Sheets + Flashcard langsung di tempat)
-      function renderMojiGoiSection(container, lvl, item) {
-        const list = flashcardBank[lvl] || [];
-        let mgIdx = 0;
-        container.innerHTML = `
-          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Kosakata &amp; Flashcard • ${lvl}</span>
-              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
-            </div>
-            <div>
-              <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
-              <p class="text-sm text-muted-theme mt-1">Daftar kosakata (${list.length} entri) lengkap dengan Flashcard interaktif.</p>
-            </div>
-            <div class="flip-perspective">
-              <div id="mg-flashcard-box" class="flip-card-inner mg-flip" tabindex="0" role="button" aria-label="Balik kartu flashcard Moji Goi" title="Klik untuk membalik kartu">
-                <div class="flip-face surface-soft border text-center" style="border-color: var(--border-card);">
-                  <button id="mg-audio-btn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full surface-card border flex items-center justify-center hover:scale-105 transition" style="border-color: var(--border-card); color: var(--accent);" title="Putar audio kosakata" aria-label="Putar audio kosakata"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
-                  <div class="text-xs font-semibold text-muted-theme notranslate mb-3" translate="no" id="mg-fc-meta">Memuat...</div>
-                  <div class="flex flex-col items-center gap-3">
-                    <div class="font-jp text-4xl sm:text-5xl font-bold notranslate" translate="no" lang="ja" id="mg-fc-front">—</div>
-                    <div class="flex items-center justify-center gap-2">
-                      <button type="button" id="mg-audio-front-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 1.0)" title="Dengarkan pelafalan (Normal)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🔊 Normal</button>
-                      <button type="button" id="mg-audio-front-slow-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 0.7)" title="Dengarkan pelafalan (Lambat)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🐢 Lambat</button>
-                    </div>
-                  </div>
-                  <div class="text-[11px] text-muted-theme mt-6">Ketuk kotak untuk membalik Flashcard ↻</div>
-                </div>
-                <div class="flip-face flip-back mg-flip-back surface-soft border" style="border-color: var(--border-card);">
-                  <div class="w-full flex items-center justify-between pb-1.5 border-b" style="border-color: var(--border-card);">
-                    <span class="text-[11px] font-bold text-muted-theme notranslate" translate="no">ARTI &amp; CONTOH</span>
-                    <button id="mg-audio-back-btn" type="button" class="w-8 h-8 rounded-full surface-card border flex items-center justify-center hover:scale-105 transition" style="border-color: var(--border-card); color: var(--accent);" title="Putar audio contoh kalimat" aria-label="Putar audio contoh kalimat"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
-                  </div>
-                  <div class="w-full my-auto py-2 space-y-1.5 text-sm" id="mg-fc-back">
-                    <div class="font-bold text-lg notranslate" translate="no" style="color: var(--accent);" id="mg-fc-yomi"></div>
-                    <div class="font-semibold" id="mg-fc-arti"></div>
-                    <div class="text-xs text-muted-theme" id="mg-fc-romaji"></div>
-                    <div class="mt-2 p-2.5 rounded-xl surface-card text-xs space-y-0.5 text-center border" style="border-color: var(--border-card);">
-                      <div id="mg-fc-ex-jp" class="font-jp font-bold notranslate" translate="no"></div>
-                      <div id="mg-fc-ex-id" class="text-muted-theme"></div>
-                    </div>
-                  </div>
-                  <div class="w-full flex flex-wrap items-center justify-center gap-2 pt-1">
-                    <button id="mg-memorize-btn" type="button" class="px-3 py-1 rounded-full surface-card border text-[11px] font-bold" style="border-color: var(--border-card);">Tandai Sudah Hafal</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <button type="button" id="mg-prev" class="px-4 py-2 rounded-xl surface-soft text-xs font-semibold">← Sebelumnya</button>
-              <span id="mg-counter" class="text-xs text-muted-theme">0 / 0</span>
-              <button type="button" id="mg-next" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Berikutnya →</button>
-            </div>
-            <input id="mg-search" type="text" placeholder="Cari kosakata / yomikata / arti di ${lvl}..." class="w-full px-3.5 py-2 rounded-xl surface-soft text-sm focus:outline-none" />
-            <div id="mg-vocab-list" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
-          </div>`;
-
-        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
-        const fcBox = document.getElementById('mg-flashcard-box');
-        const fcBack = document.getElementById('mg-fc-back');
-        fcBox.addEventListener('click', (e) => {
-          if (e.target.closest('button, a')) return;
-          stopAllActiveAudio();
-          fcBox.classList.toggle('flipped');
-        });
-        const mgAudioBtn = document.getElementById('mg-audio-btn');
-        if (mgAudioBtn) mgAudioBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const c = window._activeMgCard;
-          if (!c) return;
-          speakJapaneseText(c.kanji || c.yomikata, c.audioUrl || c.audio_front || '', mgAudioBtn);
-        });
-        const mgAudioBackBtn = document.getElementById('mg-audio-back-btn');
-        if (mgAudioBackBtn) mgAudioBackBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const c = window._activeMgCard;
-          if (!c) return;
-          speakJapaneseText(getCardExample(c).jp, c.audio_sentence || '', mgAudioBackBtn);
-        });
-        const mgMemBtnInit = document.getElementById('mg-memorize-btn');
-        if (mgMemBtnInit) mgMemBtnInit.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const c = window._activeMgCard;
-          if (!c) return;
-          const done = toggleCardMemorized(lvl, c);
-          mgMemBtnInit.textContent = done ? '✓ Sudah Hafal' : 'Tandai Sudah Hafal';
-          mgMemBtnInit.style.background = done ? '#16a34a' : '';
-          mgMemBtnInit.style.color = done ? '#fff' : '';
-          mgMemBtnInit.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
-        });
-
-        function getFiltered() {
-          const q = (document.getElementById('mg-search').value || '').trim().toLowerCase();
-          return q ? list.filter(c => (c.kanji + c.yomikata + c.arti + c.romaji).toLowerCase().includes(q)) : list;
+          // 2) Lock remaining standalone Japanese characters (kanji, hiragana, katakana, jp punct) ONLY — leave Indonesian words translatable!
+          s = s.replace(/[～〜「」『』一-龯々ぁ-んァ-ヶー、。！？・]+/g,
+            m => `<span class="font-jp notranslate" translate="no" lang="ja">${m}</span>`);
+          // 3) Restore tokens
+          s = s.replace(/\x00T(\d+)\x00/g, (_, idx) => tokens[Number(idx)]);
+          return s;
         }
-        function drawMg() {
-          const items = getFiltered();
-          fcBox.classList.remove('flipped');
-          if (items.length === 0) {
-            document.getElementById('mg-fc-front').textContent = '—';
-            document.getElementById('mg-fc-meta').textContent = 'Kosakata kosong';
-            document.getElementById('mg-counter').textContent = '0 / 0';
-            document.getElementById('mg-vocab-list').innerHTML = '';
+
+        lines.forEach(line => {
+          const t = line.trim();
+          if (!t) return;
+
+          if (/^#{2,4}\s+/.test(t)) {
+            expectRomajiNext = false;
+            out += '<h4>' + escHtml(t.replace(/^#{2,4}\s+/, '')) + '</h4>';
             return;
           }
-          const idx = ((mgIdx % items.length) + items.length) % items.length;
-          const cur = items[idx];
-          document.getElementById('mg-fc-meta').textContent = lvl + (cur.kategori ? ' • ' + cur.kategori : '');
-          document.getElementById('mg-fc-front').textContent = cur.kanji || cur.yomikata;
-          document.getElementById('mg-fc-yomi').textContent = cur.yomikata || '-';
-          document.getElementById('mg-fc-arti').textContent = cur.arti ? cur.arti.toLowerCase().replace(/^\w/, c => c.toUpperCase()) : '-';
-          document.getElementById('mg-fc-romaji').textContent = 'Romaji: ' + (cur.romaji || '-');
-          const mgEx = getCardExample(cur);
-          const mgExJp = document.getElementById('mg-fc-ex-jp');
-          const mgExId = document.getElementById('mg-fc-ex-id');
-          if (mgExJp) mgExJp.textContent = mgEx.jp;
-          if (mgExId) mgExId.textContent = mgEx.id;
-          const mgMemBtn = document.getElementById('mg-memorize-btn');
-          if (mgMemBtn) {
-            const done = isCardMemorized(lvl, cur);
-            mgMemBtn.textContent = done ? '✓ Sudah Hafal' : 'Tandai Sudah Hafal';
-            mgMemBtn.style.background = done ? '#16a34a' : '';
-            mgMemBtn.style.color = done ? '#fff' : '';
-            mgMemBtn.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
+
+          const hasLatin = /[A-Za-z]/.test(t);
+          const hasJp = /[一-龯々ぁ-んァ-ヶー]/.test(t);
+          const isParenOnly = /^\([^()]+\)$/.test(t) && !hasJp;
+
+          // First parenthesized Latin line right after a pure Japanese example sentence = ROMAJI (lock it)
+          if (isParenOnly && expectRomajiNext) {
+            expectRomajiNext = false;
+            out += '<p class="notranslate" translate="no" style="color:var(--text-muted); font-style:italic; font-size:12px;">' + escHtml(t) + '</p>';
+            return;
           }
-          window._activeMgCard = cur;
-          setAudioBtnState(document.getElementById('mg-audio-btn'), !!(cur.audioUrl || cur.audio_front), false);
-          setAudioBtnState(document.getElementById('mg-audio-back-btn'), !!cur.audio_sentence, false);
-          window._activeMgLvl = lvl;
-          document.getElementById('mg-counter').textContent = (idx + 1) + ' / ' + items.length;
-          document.getElementById('mg-vocab-list').innerHTML = items.slice(0, 60).map((c, i) => `
-            <button type="button" data-mg-jump="${i}" class="w-full text-left px-3 py-2 rounded-lg surface-soft text-xs flex items-center justify-between gap-2">
-              <span class="notranslate" translate="no"><strong class="font-jp text-sm">${escHtml(c.kanji || c.yomikata)}</strong> <span class="text-muted-theme">(${escHtml(c.yomikata)})</span></span>
-              <span class="truncate max-w-[50%]">${escHtml(c.arti)}</span>
-            </button>`).join('');
-          document.querySelectorAll('[data-mg-jump]').forEach(b => b.addEventListener('click', () => {
-            mgIdx = Number(b.dataset.mgJump);
-            drawMg();
-          }));
+          // Second parenthesized Latin line (Indonesian translation) = TRANSLATABLE!
+          if (isParenOnly && !expectRomajiNext) {
+            out += '<p style="color:var(--text-muted); font-size:12.5px;">' + escHtml(t) + '</p>';
+            return;
+          }
+
+          // Pure Japanese sentence line (e.g. "1. お帰りの際は...") -> lock whole line & expect romaji next
+          if (hasJp && !hasLatin) {
+            expectRomajiNext = true;
+            out += '<p class="font-jp notranslate" translate="no" lang="ja">' + lockJapaneseInline(t) + '</p>';
+            return;
+          }
+
+          // Mixed line (e.g. "Artinya: ～際（に） sama seperti...") -> lock ONLY Japanese tokens, Indonesian stays translatable!
+          expectRomajiNext = false;
+          out += '<p>' + lockJapaneseInline(t) + '</p>';
+        });
+        return out;
+      }
+      function bpExtractFirstJpSentence(raw) {
+        const lines = String(raw || '').split(/\r?\n/);
+        for (const l of lines) {
+          const t = l.trim();
+          if (/^\d+\.\s+.*[一-龯々ぁ-んァ-ヶ]/.test(t)) {
+            return t.replace(/^\d+\.\s+/, '').replace(/[（(][ぁ-んァ-ヶー]+[）)]/g, '');
+          }
         }
-        document.getElementById('mg-prev').addEventListener('click', () => { mgIdx--; drawMg(); });
-        document.getElementById('mg-next').addEventListener('click', () => { mgIdx++; drawMg(); });
-        document.getElementById('mg-search').addEventListener('input', () => { mgIdx = 0; drawMg(); });
-        if (window._pendingMgJump || window._pendingMgJumpKanji) {
-          const mgInput = document.getElementById('mg-search');
-          const searchKey = window._pendingMgJumpKanji || window._pendingMgJump;
-          const targetWord = window._pendingMgJump || '';
-          if (mgInput) mgInput.value = searchKey;
-          const filtered = getFiltered();
-          const matchIdx = targetWord ? filtered.findIndex(c => String(c.kanji || '') === targetWord) : 0;
-          mgIdx = matchIdx >= 0 ? matchIdx : 0;
-          window._pendingMgJump = '';
-          window._pendingMgJumpKanji = '';
-        }
-        drawMg();
+        return '';
       }
 
-      // C. BUNPOU (Kotak ber-header + link YouTube + file PDF dari Google Drive)
       function renderBunpouSection(container, lvl, item) {
-        const sheetCards = bunpouSheetItems.filter(b => b.level === lvl);
         const drivePdfs = collectDrivePdfs(driveTree).filter(p => p.title.toUpperCase().includes(lvl) || p.title.toUpperCase().includes('BUNPOU'));
-        const allPdfs = drivePdfs.length > 0 ? drivePdfs : collectDrivePdfs(driveTree);
-
-        const defaultCards = [
-          { header: 'Materi Inti ' + item.title, desc: item.desc, youtube: 'https://youtube.com/@ichiisenshinnihongoclass-surya', pdf: allPdfs[0] ? allPdfs[0].downloadUrl : '' }
-        ];
-        const cards = sheetCards.length > 0 ? sheetCards : defaultCards;
-
-        container.innerHTML = `
-          <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Materi Tata Bahasa • ${lvl}</span>
-              <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Lihat Semua Bagian ${lvl} →</button>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
-            <div class="space-y-3">
-              ${cards.map(c => `
-                <div class="rounded-xl overflow-hidden border" style="border-color: var(--border-card);">
-                  <div class="px-4 py-2.5 font-bold text-sm notranslate" translate="no" style="background: var(--accent-soft); color: var(--accent);">${escHtml(c.header)}</div>
-                  <div class="p-4 surface-soft space-y-3">
-                    <p class="text-xs sm:text-sm text-muted-theme">${escHtml(c.desc || '')}</p>
-                    <div class="flex flex-wrap gap-2">
-                      ${c.youtube ? `<a href="${escHtml(c.youtube)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg btn-accent text-xs font-semibold">▶ Video YouTube ↗</a>` : ''}
-                      ${c.pdf ? `<a href="${escHtml(c.pdf)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold">⬇ Download Materi ↗</a>` : `<span class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold text-muted-theme opacity-75">⬇ Materi PDF: Segera Hadir</span>`}
-                      ${c.soalUrl ? `<a href="${escHtml(c.soalUrl)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-card border text-xs font-semibold" style="border-color: var(--accent); color: var(--accent);">📝 Soal Khusus Bunpou ${lvl} ↗</a>` : `<span class="px-3.5 py-2 rounded-lg surface-card text-xs font-semibold text-muted-theme opacity-75">📝 Soal Khusus Bunpou ${lvl}: Segera Hadir</span>`}
+        const drawList = (rows) => {
+          const mastered = bpGetMastered();
+          const listHtml = rows.length ? rows.map((b, idx) => {
+            const bid = lvl + '-' + (b.no || idx + 1) + '-' + String(b.pola || '').slice(0, 8);
+            const isDone = mastered.includes(bid);
+            const sayText = bpExtractFirstJpSentence(b.konten_web || '') || String(b.pola || '').replace(/[（(][ぁ-んァ-ヶー]+[）)]/g, '');
+            const searchKey = [b.pola, b.romaji, b.arti_singkat].join(' ').toLowerCase();
+            return `
+              <div class="bp-item ${idx === 0 ? 'open' : ''} ${isDone ? 'mastered' : ''}" data-bp-id="${escHtml(bid)}" data-bp-search="${escHtml(searchKey)}">
+                <button type="button" class="bp-head">
+                  <div class="bp-left">
+                    <div class="bp-top-row">
+                      <span class="bp-num">#${escHtml(String(b.no || idx + 1))}</span>
+                      <span class="bp-pola font-jp notranslate" translate="no" lang="ja">${escHtml(b.pola || '')}</span>
+                      ${b.romaji ? `<span class="bp-romaji notranslate" translate="no">${escHtml(b.romaji)}</span>` : ''}
+                      <span class="bp-done-pill">✓ Dikuasai</span>
                     </div>
+                    ${b.arti_singkat ? `<div class="bp-arti">${escHtml(b.arti_singkat)}</div>` : ''}
                   </div>
-                </div>`).join('')}
-            </div>
-            ${allPdfs.length > 0 ? `
-              <div class="pt-2 space-y-2">
-                <div class="text-xs font-bold uppercase tracking-wider text-muted-theme">File PDF Google Drive Tersedia</div>
-                ${allPdfs.map(pdf => `
-                  <a href="${escHtml(pdf.downloadUrl || pdf.viewUrl)}" target="_blank" rel="noopener" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl surface-soft text-xs font-semibold">
-                    <span>📕 ${escHtml(pdf.title)}</span>
-                    <span style="color:var(--accent);">Download PDF ↗</span>
-                  </a>`).join('')}
-              </div>` : ''}
-          </div>`;
-        document.getElementById('btn-show-all-sec').addEventListener('click', () => switchView('program', lvl, 'ALL'));
+                  <span class="bp-chev">▼</span>
+                </button>
+                <div class="bp-body">
+                  <div class="bp-md">${bpFormatMarkdownWithRuby(b.konten_web || b.konten_sosmed || b.arti_singkat || '')}</div>
+                  <div class="bp-card-actions">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      <button type="button" class="bp-master-btn" data-bp-master="${escHtml(bid)}">${isDone ? '✓ Sudah Dikuasai' : '✓ Tandai Sudah Paham'}</button>
+                      ${b.link_youtube ? `<a href="${escHtml(b.link_youtube)}" target="_blank" rel="noopener" class="bp-tts-btn" style="text-decoration:none;">▶ Video ↗</a>` : ''}
+                      ${b.link_pdf ? `<a href="${escHtml(b.link_pdf)}" target="_blank" rel="noopener" class="bp-tts-btn" style="text-decoration:none;">⬇ PDF ↗</a>` : ''}
+                    </div>
+                    <button type="button" class="bp-close-btn">Tutup ▴</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('') : `
+            <div class="p-5 rounded-xl surface-soft border text-center space-y-1.5" style="border-color: var(--border-card);">
+              <div class="text-sm font-bold" style="color: var(--accent);">Coming Soon</div>
+              <p class="text-xs text-muted-theme" style="margin:0;">Materi Bunpou JLPT <strong>${lvl}</strong> sedang kami siapkan. Nantikan daftar pola tata bahasa lengkap dengan furigana dan contoh kalimat di sini.</p>
+            </div>`;
+
+          const doneCount = rows.filter((b, idx) => mastered.includes(lvl + '-' + (b.no || idx + 1) + '-' + String(b.pola || '').slice(0, 8))).length;
+          container.innerHTML = `
+            <div class="level-slide p-5 sm:p-7 rounded-2xl surface-card bp-wrap">
+              <div class="bp-toolbar">
+                <div class="bp-badges">
+                  <span class="bp-badge">Materi Tata Bahasa • ${lvl}</span>
+                  ${rows.length ? `<span class="bp-prog">Progres: <strong id="bpProgCount">${doneCount}</strong> / ${rows.length} Dikuasai</span>` : ''}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                  <button type="button" id="bpFuriToggle" class="bp-ctrl-btn ${document.body.classList.contains('bp-hide-furi') ? '' : 'active'}">${document.body.classList.contains('bp-hide-furi') ? 'あ Furigana: OFF' : 'あ Furigana: ON'}</button>
+                  <button type="button" id="btn-show-all-sec" class="text-xs font-semibold underline text-muted-theme">Semua Bagian ${lvl} →</button>
+                </div>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold notranslate" translate="no">${item.title}</h3>
+              ${rows.length ? `<input id="bpSearchInput" class="bp-search" type="text" placeholder="Cari pola Bunpou ${lvl}, romaji, atau arti..." />` : ''}
+              <div class="bp-list">${listHtml}</div>
+              <div class="bp-footer-actions">
+                ${rows.length ? `
+                  <a href="https://youtube.com/@ichiisenshinnihongoclass-surya" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg btn-accent text-xs font-semibold">▶ Channel YouTube ISNC</a>
+                  <button type="button" id="bpPrintBtn" class="px-3.5 py-2 rounded-lg surface-soft border text-xs font-semibold" style="border-color: var(--border-card); color: var(--text-main);">🖨 Cetak / Simpan PDF</button>
+                  ${drivePdfs[0] ? `<a href="${escHtml(drivePdfs[0].downloadUrl || drivePdfs[0].viewUrl)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg surface-soft border text-xs font-semibold" style="border-color: var(--border-card); color: var(--text-main);">⬇ Materi Drive PDF</a>` : ''}
+                ` : `
+                  <span class="px-3.5 py-2 rounded-lg surface-soft border text-xs font-semibold text-muted-theme" style="border-color: var(--border-card);">⏳ Coming Soon — Video &amp; PDF ${lvl}</span>
+                `}
+              </div>
+            </div>`;
+
+          document.getElementById('btn-show-all-sec')?.addEventListener('click', () => switchView('program', lvl, 'ALL'));
+          document.getElementById('bpPrintBtn')?.addEventListener('click', () => window.print());
+          document.getElementById('bpFuriToggle')?.addEventListener('click', (e) => {
+            const hidden = document.body.classList.toggle('bp-hide-furi');
+            e.currentTarget.classList.toggle('active', !hidden);
+            e.currentTarget.textContent = hidden ? 'あ Furigana: OFF' : 'あ Furigana: ON';
+          });
+          document.getElementById('bpSearchInput')?.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            container.querySelectorAll('.bp-item').forEach(el => {
+              el.style.display = (!q || (el.dataset.bpSearch || '').includes(q)) ? '' : 'none';
+            });
+          });
+          container.querySelectorAll('.bp-head').forEach(btn => {
+            btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+          });
+          container.querySelectorAll('.bp-close-btn').forEach(btn => {
+            btn.addEventListener('click', () => btn.closest('.bp-item')?.classList.remove('open'));
+          });
+          container.querySelectorAll('.bp-master-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.bpMaster;
+              let cur = bpGetMastered();
+              const exists = cur.includes(id);
+              cur = exists ? cur.filter(x => x !== id) : [...cur, id];
+              bpSaveMastered(cur);
+              const card = btn.closest('.bp-item');
+              card.classList.toggle('mastered', !exists);
+              btn.textContent = !exists ? '✓ Sudah Dikuasai' : '✓ Tandai Sudah Paham';
+              const cnt = rows.filter((b, i) => cur.includes(lvl + '-' + (b.no || i + 1) + '-' + String(b.pola || '').slice(0, 8))).length;
+              const pEl = document.getElementById('bpProgCount');
+              if (pEl) pEl.textContent = String(cnt);
+            });
+          });
+        };
+
+        // Load live data/bunpou_<LVL>.json from GitHub Pages; fallback to sample on N2 if not yet pushed
+        const initialRows = (BP_SAMPLE_FALLBACK[lvl] || []);
+        drawList(initialRows);
+        fetch(`data/bunpou/${lvl}/bunpou.json?t=${Date.now()}`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (Array.isArray(data) && data.length > 0) drawList(data);
+          })
+          .catch(() => {});
       }
 
       // D. DOKKAI (Daftar Part/Paket Dokkai dari CBT; klik langsung kerjakan Dokkai saja)
@@ -3072,8 +2846,8 @@
                 </div>
                 <div class="mt-4">
                   ${item.isCbt
-                    ? `<button type="button" data-open-cbt="${escHtml(lvl)}" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Mulai CBT ${escHtml(lvl)} →</button>`
-                    : `<button type="button" data-open-sec="${escHtml(secName)}" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Buka ${escHtml(secName)} →</button>`}
+                    ? `<button type="button" data-open-cbt="${escHtml(lvl)}" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Mulai CBT ${escHtml(lvl)}</button>`
+                    : `<button type="button" data-open-sec="${escHtml(secName)}" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Buka ${escHtml(secName)}</button>`}
                 </div>
               </div>`;
           }).join('');
