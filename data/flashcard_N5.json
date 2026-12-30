@@ -1,0 +1,35 @@
+[
+  {
+    "kanji": "時間",
+    "yomikata": "じかん",
+    "arti": "Waktu; jam",
+    "romaji": "JIKAN",
+    "kategori": "KB",
+    "contoh_jp": "今日は時間がありません。",
+    "contoh_id": "Hari ini saya tidak punya waktu.",
+    "audio_url": "",
+    "audio_kalimat": ""
+  },
+  {
+    "kanji": "食べる",
+    "yomikata": "たべる",
+    "arti": "Makan",
+    "romaji": "TABERU",
+    "kategori": "KK",
+    "contoh_jp": "朝ごはんを食べます。",
+    "contoh_id": "Saya makan sarapan.",
+    "audio_url": "",
+    "audio_kalimat": ""
+  },
+  {
+    "kanji": "行く",
+    "yomikata": "いく",
+    "arti": "Pergi",
+    "romaji": "IKU",
+    "kategori": "KK",
+    "contoh_jp": "明日東京へ行きます。",
+    "contoh_id": "Besok saya pergi ke Tokyo.",
+    "audio_url": "",
+    "audio_kalimat": ""
+  }
+]
