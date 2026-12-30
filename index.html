@@ -1103,6 +1103,28 @@
       .bp-item { break-inside: avoid; }
     }
 
+  
+    /* Green corner/border glow on BOTH front & back when marked Sudah Hafal */
+    .is-memorized,
+    .is-memorized > *,
+    .is-memorized .flip-face,
+    .is-memorized .flip-front,
+    .is-memorized .flip-back,
+    .is-memorized .flashcard-face,
+    .is-memorized .flashcard-front,
+    .is-memorized .flashcard-back {
+      border-color: #16a34a !important;
+    }
+    .is-memorized .flip-face,
+    .is-memorized .flip-front,
+    .is-memorized .flip-back,
+    .is-memorized .flashcard-face,
+    .is-memorized .flashcard-front,
+    .is-memorized .flashcard-back {
+      border-width: 2px !important;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.38), 0 0 22px rgba(22, 163, 74, 0.22) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1199,6 +1221,7 @@
       </div>
       <div class="nav-item-wrap">
         <button type="button" class="nav-pill" data-view="stats">Statistik PDF</button>
+      <button type="button" class="nav-pill" id="nav-faq-btn" onclick="window.openFaqView()">FAQ &amp; Saran</button>
       </div>
     </nav>
   </header>
@@ -1555,6 +1578,39 @@
           <div id="stats-mem-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
         </div>
 
+        <div id="stats-bunpou-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Penguasaan Bunpou (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari tombol Tandai Sudah Paham di menu Bunpou</div>
+            </div>
+            <span id="stats-bp-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Pola</span>
+          </div>
+          <div id="stats-bp-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
+        <div id="stats-kanji-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Penguasaan Kanji (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari latihan &amp; tanda hafal di menu Kanji</div>
+            </div>
+            <span id="stats-kj-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Kanji</span>
+          </div>
+          <div id="stats-kj-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
+        <div id="stats-dokkai-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Latihan Dokkai (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari bacaan yang selesai dikerjakan di menu Dokkai</div>
+            </div>
+            <span id="stats-dk-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Bacaan</span>
+          </div>
+          <div id="stats-dk-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
         <div id="stats-history" class="mt-5 space-y-2"></div>
 
         <div class="mt-5 p-4 rounded-xl surface-soft flex items-center justify-between gap-3 no-print">
@@ -1563,6 +1619,59 @@
             <div class="text-xs text-muted-theme">Cetak / simpan PDF langsung di perangkat Anda</div>
           </div>
           <button id="btn-print-pdf" type="button" class="px-4 py-2 rounded-lg btn-accent font-bold text-xs">Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b. FAQ & SARAN PENGGUNA -->
+    <section id="view-faq" class="view-panel max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-20">
+      <div class="p-6 sm:p-8 rounded-3xl surface-card space-y-6">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); color: var(--accent);">Pusat Bantuan &amp; Masukan</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-3">FAQ &amp; Saran Pengguna</h2>
+          <p class="text-xs sm:text-sm text-muted-theme mt-1">Pertanyaan umum seputar website serta daftar saran dari pengunjung beserta balasan admin.</p>
+        </div>
+
+        <!-- 1. FAQ Accordion (tertutup default) -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider" style="color: var(--accent);">Pertanyaan Umum (FAQ)</h3>
+          <div id="faq-acc-list" class="space-y-2"></div>
+        </div>
+
+        <!-- 2. Form Kirim Saran (Pengunjung hanya bisa input) -->
+        <div class="p-5 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div>
+            <h3 class="text-sm font-extrabold">Kirim Saran atau Request Materi</h3>
+            <p class="text-xs text-muted-theme mt-0.5">Masukan kamu akan ditinjau admin. Hanya admin yang dapat membalas dan menampilkan statusnya di halaman ini.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="saran-nama" type="text" placeholder="NAMA (OPSIONAL)" class="px-3.5 py-2.5 rounded-xl surface-card border text-xs uppercase" style="border-color: var(--border-card); color: var(--text-main); text-transform:uppercase;" />
+            <select id="saran-kategori" class="px-3.5 py-2.5 rounded-xl surface-card border text-xs" style="border-color: var(--border-card); color: var(--text-main);">
+              <option value="Request Materi">Request Materi</option>
+              <option value="Saran Fitur">Saran Fitur</option>
+              <option value="Lapor Bug">Lapor Bug</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <select id="saran-level" class="px-3.5 py-2.5 rounded-xl surface-card border text-xs" style="border-color: var(--border-card); color: var(--text-main);">
+              <option value="Umum">Umum</option>
+              <option value="N5">JLPT N5</option>
+              <option value="N4">JLPT N4</option>
+              <option value="N3">JLPT N3</option>
+              <option value="N2">JLPT N2</option>
+              <option value="N1">JLPT N1</option>
+            </select>
+          </div>
+          <textarea id="saran-pesan" rows="3" placeholder="TULIS SARAN, REQUEST POLA BUNPOU/KANJI, ATAU LAPORAN KENDALA..." class="w-full px-3.5 py-2.5 rounded-xl surface-card border text-xs uppercase" style="border-color: var(--border-card); color: var(--text-main); text-transform:uppercase;"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="saran-submit-btn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-bold">Kirim Saran</button>
+            <span id="saran-status-msg" class="text-xs text-muted-theme"></span>
+          </div>
+        </div>
+
+        <!-- 3. Daftar Saran & Balasan Admin (Publik) -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider" style="color: var(--accent);">Saran Publik &amp; Balasan Admin</h3>
+          <div id="saran-public-list" class="space-y-3"></div>
         </div>
       </div>
     </section>
@@ -2361,6 +2470,7 @@
           mgMemBtnInit.style.background = done ? '#16a34a' : '';
           mgMemBtnInit.style.color = done ? '#fff' : '';
           mgMemBtnInit.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
+          fcBox.classList.toggle('is-memorized', done);
         });
 
         function getFiltered() {
@@ -2396,6 +2506,7 @@
             mgMemBtn.style.background = done ? '#16a34a' : '';
             mgMemBtn.style.color = done ? '#fff' : '';
             mgMemBtn.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
+            fcBox.classList.toggle('is-memorized', done);
           }
           window._activeMgCard = cur;
           setAudioBtnState(document.getElementById('mg-audio-btn'), !!(cur.audioUrl || cur.audio_front), false);
@@ -2473,6 +2584,7 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
       }
       function bpSaveMastered(arr) {
         try { localStorage.setItem(BP_MASTER_KEY, JSON.stringify(arr)); } catch (e) {}
+        if (typeof window.renderBunpouStatsWidget === 'function') window.renderBunpouStatsWidget();
       }
       function bpFormatMarkdownWithRuby(raw) {
         const lines = String(raw || '').split(/\r?\n/);
@@ -2559,7 +2671,7 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
             const sayText = bpExtractFirstJpSentence(b.konten_web || '') || String(b.pola || '').replace(/[（(][ぁ-んァ-ヶー]+[）)]/g, '');
             const searchKey = [b.pola, b.romaji, b.arti_singkat].join(' ').toLowerCase();
             return `
-              <div class="bp-item ${idx === 0 ? 'open' : ''} ${isDone ? 'mastered' : ''}" data-bp-id="${escHtml(bid)}" data-bp-search="${escHtml(searchKey)}">
+              <div class="bp-item ${isDone ? 'mastered' : ''}" data-bp-id="${escHtml(bid)}" data-bp-search="${escHtml(searchKey)}">
                 <button type="button" class="bp-head">
                   <div class="bp-left">
                     <div class="bp-top-row">
@@ -3162,6 +3274,7 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
           memBtn.style.background = done ? '#16a34a' : '';
           memBtn.style.color = done ? '#fff' : '';
           memBtn.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
+          fcCard.classList.toggle('is-memorized', done);
         }
         window._activeFcCard = card;
         setAudioBtnState(document.getElementById('fc-audio-front'), !!(card.audioUrl || card.audio_front), false);
@@ -3200,6 +3313,7 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
         fcMemBtn.style.background = done ? '#16a34a' : '';
         fcMemBtn.style.color = done ? '#fff' : '';
         fcMemBtn.style.borderColor = done ? '#16a34a' : 'var(--border-card)';
+        fcCard.classList.toggle('is-memorized', done);
       });
       document.querySelectorAll('.fc-lvl').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4402,5 +4516,315 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
     reader.readAsText(file);
   };
 </script>
+
+<script>
+  (function() {
+    const BP_KEY = 'isnc_bunpou_mastered_v1';
+    const BP_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+    const BP_TOTALS = { N5: 0, N4: 0, N3: 0, N2: 1, N1: 0 };
+
+    window.renderBunpouStatsWidget = function() {
+      const totalBadge = document.getElementById('stats-bp-total');
+      const barsEl = document.getElementById('stats-bp-bars');
+      if (!totalBadge || !barsEl) return;
+
+      let mastered = [];
+      try { mastered = JSON.parse(localStorage.getItem(BP_KEY) || '[]'); } catch (e) {}
+
+      let grandDone = 0;
+      const cardsHtml = BP_LEVELS.map(lv => {
+        const done = mastered.filter(id => String(id).startsWith(lv + '-')).length;
+        grandDone += done;
+        const tot = BP_TOTALS[lv] || 0;
+        const pct = tot > 0 ? Math.min(100, Math.round((done / tot) * 100)) : 0;
+        const label = tot > 0 ? (done + ' / ' + tot) : '<span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">Coming Soon</span>';
+        return `
+          <div class="p-2.5 rounded-xl surface-card border text-center" style="border-color: var(--border-card);">
+            <div class="font-extrabold text-xs" style="color: var(--accent);">${lv}</div>
+            <div class="font-bold text-sm mt-0.5">${label}</div>
+            <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden" style="background: rgba(255,255,255,0.08);">
+              <div class="h-full rounded-full" style="width:${pct}%; background: var(--accent); transition: width 0.25s ease;"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      totalBadge.textContent = grandDone + ' Pola';
+      barsEl.innerHTML = cardsHtml;
+    };
+
+    // Load live totals from data/bunpou/<LVL>/bunpou.json
+    BP_LEVELS.forEach(lv => {
+      fetch(`data/bunpou/${lv}/bunpou.json?t=${Date.now()}`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (Array.isArray(data)) {
+            BP_TOTALS[lv] = data.length;
+            window.renderBunpouStatsWidget();
+          }
+        })
+        .catch(() => {});
+    });
+
+    window.renderBunpouStatsWidget();
+    window.addEventListener('storage', (e) => {
+      if (e.key === BP_KEY) window.renderBunpouStatsWidget();
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    // === Statistik Progres Kanji & Dokkai (N5 ~ N1) ===
+    const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+    function renderLevelProgress(key, badgeId, barsId, unitLabel) {
+      const badge = document.getElementById(badgeId);
+      const bars = document.getElementById(barsId);
+      if (!badge || !bars) return;
+      let doneArr = [];
+      try { doneArr = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+      let grand = 0;
+      bars.innerHTML = LEVELS.map(lv => {
+        const cnt = doneArr.filter(id => String(id).startsWith(lv + '-')).length;
+        grand += cnt;
+        return `
+          <div class="p-2.5 rounded-xl surface-card border text-center" style="border-color: var(--border-card);">
+            <div class="font-extrabold text-xs" style="color: var(--accent);">${lv}</div>
+            <div class="font-bold text-sm mt-0.5">${cnt > 0 ? cnt : '<span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">Coming Soon</span>'}</div>
+            <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden" style="background: rgba(255,255,255,0.08);">
+              <div class="h-full rounded-full" style="width:${cnt > 0 ? 100 : 0}%; background: var(--accent);"></div>
+            </div>
+          </div>`;
+      }).join('');
+      badge.textContent = grand + ' ' + unitLabel;
+    }
+
+    window.renderAllStudyStats = function() {
+      renderLevelProgress('isnc_kanji_mastered_v1', 'stats-kj-total', 'stats-kj-bars', 'Kanji');
+      renderLevelProgress('isnc_dokkai_mastered_v1', 'stats-dk-total', 'stats-dk-bars', 'Bacaan');
+      if (typeof window.renderBunpouStatsWidget === 'function') window.renderBunpouStatsWidget();
+    };
+    window.renderAllStudyStats();
+
+    // === Preset SRS / FSRS Flashcard (sesuai AnkiDroid Surya Haryanto) ===
+    window.ISNC_FSRS_PRESET = {
+      enabled: true,
+      newCardsPerDay: 35,
+      maxReviewsPerDay: 9999,
+      learningStepsMinutes: [10, 35, 240],    // 10m 35m 4h
+      relearningStepsMinutes: [35, 240],      // 35m 4h
+      leechThreshold: 8,
+      leechAction: 'tag_only',
+      desiredRetention: 0.95,                 // 95%
+      maxIntervalDays: 365,
+      answerTimerSeconds: 15,
+      showTimer: true,
+      stopTimerOnReveal: true,
+      autoPlayAudio: false,                   // putar manual
+      easyDays: { mon: 'min', tue: 'min', wed: 'min', thu: 'min', fri: 'min', sat: 'normal', sun: 'normal' },
+      weights: [0.2120, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.0010, 1.8722, 0.1666, 0.7960, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542]
+    };
+
+    // Simple FSRS-aligned review scheduler (rating: 1=Again, 2=Hard, 3=Good, 4=Easy)
+    window.isncFsrsReview = function(prev, rating) {
+      const p = window.ISNC_FSRS_PRESET;
+      const now = Date.now();
+      const st = Object.assign({ state: 'new', step: 0, intervalDays: 0, lapses: 0, tags: [] }, prev || {});
+      const isWeekend = [0, 6].includes(new Date().getDay());
+      const loadFactor = isWeekend ? 1.0 : 0.85; // Easy Days: Mon-Fri lebih ringan
+
+      if (rating === 1) {
+        st.lapses = (st.lapses || 0) + 1;
+        st.state = st.intervalDays > 0 ? 'relearning' : 'learning';
+        st.step = 0;
+        if (st.lapses >= p.leechThreshold && !st.tags.includes('leech')) {
+          st.tags.push('leech'); // tag only sesuai preset
+        }
+        const mins = st.state === 'relearning' ? p.relearningStepsMinutes[0] : p.learningStepsMinutes[0];
+        st.dueAt = now + mins * 60 * 1000;
+        return st;
+      }
+
+      if (st.state === 'new' || st.state === 'learning' || st.state === 'relearning') {
+        const steps = st.state === 'relearning' ? p.relearningStepsMinutes : p.learningStepsMinutes;
+        if (rating === 2) {
+          st.dueAt = now + steps[Math.min(st.step, steps.length - 1)] * 60 * 1000;
+          return st;
+        }
+        if (rating === 3 && st.step + 1 < steps.length) {
+          st.step += 1;
+          st.state = st.state === 'relearning' ? 'relearning' : 'learning';
+          st.dueAt = now + steps[st.step] * 60 * 1000;
+          return st;
+        }
+        // Graduate to review (retention 95% factor)
+        st.state = 'review';
+        st.step = 0;
+        st.intervalDays = rating === 4 ? 3 : 1;
+        st.dueAt = now + st.intervalDays * 86400000;
+        return st;
+      }
+
+      // Review state scaled by desired retention (0.95) & capped at 365 days
+      const mult = rating === 2 ? 1.2 : (rating === 3 ? 2.1 : 2.9);
+      const nextDays = Math.min(p.maxIntervalDays, Math.max(1, Math.round(st.intervalDays * mult * loadFactor)));
+      st.intervalDays = nextDays;
+      st.dueAt = now + nextDays * 86400000;
+      return st;
+    };
+
+    // Show compact FSRS preset badge inside Flashcard view if present
+    const fcPanel = document.getElementById('view-flashcard');
+    if (fcPanel && !document.getElementById('isnc-fsrs-badge')) {
+      const box = document.createElement('div');
+      box.id = 'isnc-fsrs-badge';
+      box.className = 'mt-3 px-3.5 py-2 rounded-xl surface-soft border text-[11px] text-muted-theme flex flex-wrap items-center justify-between gap-2';
+      box.style.borderColor = 'var(--border-card)';
+      box.innerHTML = '<span><strong style="color:var(--accent);">FSRS Aktif</strong> • 35 baru/hari • Retensi 95% • Steps 10m/35m/4h • Lupa 35m/4h</span><span>Timer 15d • Maks 365h • Audio Manual</span>';
+      const inner = fcPanel.querySelector('.surface-card');
+      if (inner) inner.appendChild(box);
+    }
+  })();
+</script>
+
+
+<script>
+  (function() {
+    // Ganti URL di bawah dengan URL Web App deploy Apps Script terbaru untuk menerima saran publik
+    const ISNC_SARAN_ENDPOINT = '';
+
+    const DEFAULT_FAQ = [
+      { no: 1, kategori: 'Progres & Data', pertanyaan: 'Kenapa progres hafalan & nilai saya hilang saat ganti HP/browser?', jawaban: 'Semua progres tersimpan lokal di browser perangkat kamu. Sebelum ganti perangkat, klik tombol Ekspor Progres (.json) di bagian footer lalu klik Impor Progres (.json) di perangkat baru.' },
+      { no: 2, kategori: 'Materi', pertanyaan: 'Kenapa beberapa level atau materi masih bertuliskan Coming Soon?', jawaban: 'Materi JLPT N5–N1 diisi bertahap agar kualitas penjelasan Yasashii Nihongo, furigana, dan latihan tetap rapi. Cek berkala atau kirim request level/materi di kotak Saran.' },
+      { no: 3, kategori: 'Bunpou', pertanyaan: 'Bagaimana cara mematikan furigana di halaman Bunpou?', jawaban: 'Di bagian atas daftar Bunpou, klik tombol 아 Furigana: ON untuk menyembunyikan furigana sementara saat kamu ingin latihan membaca kanji langsung.' },
+      { no: 4, kategori: 'Flashcard', pertanyaan: 'Bagaimana cara kerja sistem FSRS pada Flashcard?', jawaban: 'Flashcard memakai preset FSRS (35 kartu baru/hari, target retensi 95%, steps 10m/35m/4h, timer 15 detik, dan audio manual). Tekan Tandai Sudah Hafal agar sudut kartu berubah hijau dan progres tercatat di Statistik.' },
+      { no: 5, kategori: 'CBT', pertanyaan: 'Kenapa audio Choukai di CBT tidak bisa di-skip atau diulang?', jawaban: 'Audio Choukai sengaja dikunci satu kali putar tanpa seekbar agar pengalaman try out sesuai dengan aturan ujian JLPT resmi.' }
+    ];
+    const DEFAULT_SARAN = [
+      { no: 1, tanggal: '2026-12-31', nama: 'Contoh Siswa', kategori: 'Request Materi', level: 'N2', pesan: 'Boleh tambahkan pola Bunpou ～にあたって di N2 ya!', balasan_admin: 'Terima kasih masukannya! Akan kami masukkan di batch Bunpou N2 berikutnya.', status: 'Proses' }
+    ];
+
+    const ISNC_BLOCKED_WORDS = [
+      'anjing','babi','bangsat','kontol','memek','ngentot','jancok','cok','asu','kampret',
+      'goblok','tolol','bego','idiot','bodoh','setan','bajingan','perek','pelacur','lonte',
+      'fuck','shit','bitch','asshole','dick','pussy','bastard','motherfucker','porn','bokep',
+      'judi','slot','gacor','maxwin','togel','scam','tipu'
+    ];
+    function censorText(text) {
+      let out = String(text || '');
+      if (!out) return out;
+      ISNC_BLOCKED_WORDS.forEach(w => {
+        const pat = w.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s._-]*');
+        out = out.replace(new RegExp(pat, 'gi'), m => '*'.repeat(m.length));
+      });
+      return out;
+    }
+    function esc(s) {
+      return censorText(String(s || '')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Force UPPERCASE (CAPSLOCK) saat mengetik di form saran
+    ['saran-nama', 'saran-pesan'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => {
+        const pos = el.selectionStart;
+        el.value = el.value.toUpperCase();
+        try { el.setSelectionRange(pos, pos); } catch (e) {}
+      });
+    });
+
+    function renderFaqAndSaran(faqItems, saranItems) {
+      const faqEl = document.getElementById('faq-acc-list');
+      if (faqEl) {
+        faqEl.innerHTML = (faqItems || []).map(f => `
+          <details class="rounded-xl surface-soft border p-3.5" style="border-color: var(--border-card);">
+            <summary class="cursor-pointer font-bold text-xs sm:text-sm flex items-center justify-between gap-2">
+              <span>${esc(f.pertanyaan)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold surface-card text-muted-theme shrink-0">${esc(f.kategori || 'Umum')}</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t text-xs text-muted-theme leading-relaxed" style="border-color: var(--border-card);">${esc(f.jawaban)}</p>
+          </details>`).join('');
+      }
+      const saranEl = document.getElementById('saran-public-list');
+      if (saranEl) {
+        if (!saranItems || !saranItems.length) {
+          saranEl.innerHTML = '<div class="p-4 rounded-xl surface-soft border text-xs text-muted-theme" style="border-color: var(--border-card);">Belum ada saran yang ditampilkan.</div>';
+          return;
+        }
+        saranEl.innerHTML = saranItems.map(s => {
+          const isDone = String(s.status || '').toLowerCase() === 'sudah';
+          const badgeStyle = isDone
+            ? 'background:rgba(16,185,129,0.16); color:#10b981; border:1px solid rgba(16,185,129,0.35);'
+            : 'background:rgba(245,158,11,0.14); color:#f59e0b; border:1px solid rgba(245,158,11,0.35);';
+          return `
+            <div class="p-4 rounded-2xl surface-soft border space-y-2" style="border-color: var(--border-card);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <strong>${esc(s.nama || 'Pengunjung')}</strong>
+                  <span class="text-muted-theme">${esc(s.tanggal || '')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold surface-card text-muted-theme">${esc(s.kategori || 'Saran')} • ${esc(s.level || 'Umum')}</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold" style="${badgeStyle}">${esc(s.status || 'Proses')}</span>
+              </div>
+              <p class="text-xs sm:text-sm">${esc(s.pesan)}</p>
+              ${s.balasan_admin ? `
+                <div class="mt-2 p-3 rounded-xl surface-card border-l-4 text-xs" style="border-color: var(--accent);">
+                  <div class="font-bold mb-0.5" style="color: var(--accent);">Balasan Admin 一意専心</div>
+                  <div class="text-muted-theme">${esc(s.balasan_admin)}</div>
+                </div>` : ''}
+            </div>`;
+        }).join('');
+      }
+    }
+
+    window.openFaqView = function() {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const faqPanel = document.getElementById('view-faq');
+      if (faqPanel) {
+        faqPanel.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      document.getElementById('nav-faq-btn')?.classList.add('active');
+    };
+
+    renderFaqAndSaran(DEFAULT_FAQ, DEFAULT_SARAN);
+    fetch(`data/faq/faq_saran.json?t=${Date.now()}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && (Array.isArray(data.faq) || Array.isArray(data.saran))) {
+          renderFaqAndSaran(data.faq && data.faq.length ? data.faq : DEFAULT_FAQ, data.saran || []);
+        }
+      })
+      .catch(() => {});
+
+    document.getElementById('saran-submit-btn')?.addEventListener('click', () => {
+      const msgEl = document.getElementById('saran-status-msg');
+      const nama = censorText((document.getElementById('saran-nama')?.value || '').trim().toUpperCase());
+      const kategori = document.getElementById('saran-kategori')?.value || 'Request Materi';
+      const level = document.getElementById('saran-level')?.value || 'Umum';
+      const pesan = censorText((document.getElementById('saran-pesan')?.value || '').trim().toUpperCase());
+      if (!pesan) { msgEl.textContent = 'Mohon tulis pesan saran terlebih dahulu.'; return; }
+
+      if (!ISNC_SARAN_ENDPOINT) {
+        msgEl.textContent = 'Form siap! Hubungkan URL Web App Apps Script ke ISNC_SARAN_ENDPOINT agar saran langsung masuk ke Google Sheet.';
+        return;
+      }
+      msgEl.textContent = 'Mengirim saran...';
+      fetch(ISNC_SARAN_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'submitSaran', nama, kategori, level, pesan })
+      }).then(() => {
+        document.getElementById('saran-pesan').value = '';
+        msgEl.textContent = 'Terima kasih! Saran berhasil dikirim dan akan ditinjau admin.';
+      }).catch(() => {
+        msgEl.textContent = 'Gagal mengirim saran. Coba lagi nanti.';
+      });
+    });
+  })();
+</script>
+
 </body>
 </html>
