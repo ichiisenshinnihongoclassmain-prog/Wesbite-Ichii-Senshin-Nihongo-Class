@@ -1144,7 +1144,11 @@
           <div class="flip-face surface-card shadow-2xl">
             <button id="fc-audio-front" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full surface-soft border flex items-center justify-center hover:scale-105 transition" style="border-color: var(--border-card); color: var(--accent);" title="Putar audio kanji" aria-label="Putar audio kanji"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
             <span id="fc-badge-front" class="px-3 py-1 rounded-full text-xs font-bold mb-4" style="background: var(--accent-soft); color: var(--accent);">JLPT N5</span>
-            <div id="fc-kanji" class="font-jp text-5xl sm:text-6xl font-bold tracking-wider notranslate" translate="no">時間</div>
+            <div class="flex items-center justify-center gap-2.5 flex-wrap">
+              <div id="fc-kanji" class="font-jp text-5xl sm:text-6xl font-bold tracking-wider notranslate" translate="no" lang="ja">時間</div>
+              <button type="button" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('fc-kanji').textContent, 1.0)" title="Dengarkan pelafalan (Normal)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold surface-soft hover:opacity-90 border border-white/15">🔊</button>
+              <button type="button" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('fc-kanji').textContent, 0.7)" title="Dengarkan pelafalan (Lambat)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold surface-soft hover:opacity-90 border border-white/15">🐢</button>
+            </div>
             <p class="text-xs text-muted-theme mt-6">Ketuk kartu untuk melihat cara baca &amp; arti ↻</p>
           </div>
           <div class="flip-face flip-back surface-card shadow-2xl text-left">
@@ -1157,7 +1161,10 @@
               <div id="fc-arti" class="text-base sm:text-lg font-semibold">Waktu, jam</div>
               <p id="fc-nuansa" class="text-xs text-muted-theme leading-relaxed notranslate" translate="no">Romaji: JIKAN</p>
               <div id="fc-example-wrap" class="mt-2 p-2.5 rounded-xl surface-soft text-xs space-y-0.5">
-                <div id="fc-example-jp" class="font-jp font-bold notranslate" translate="no">「時間」を使います。</div>
+                <div class="flex items-center justify-center gap-2 flex-wrap">
+                  <div id="fc-example-jp" class="font-jp font-bold notranslate" translate="no" lang="ja">「時間」を使います。</div>
+                  <button type="button" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('fc-example-jp').textContent, 0.95)" title="Dengarkan contoh kalimat" class="px-2 py-0.5 rounded-md text-[11px] font-semibold border border-white/15 hover:opacity-90">🔊 Kalimat</button>
+                </div>
                 <div id="fc-example-id" class="text-muted-theme">Contoh penggunaan kata Waktu, jam.</div>
               </div>
             </div>
@@ -1432,6 +1439,11 @@
     <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
     <button type="button" class="dev-btn" data-device="tv">TV</button>
   </div>
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+      <button type="button" onclick="eksporProgresBelajar()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-slate-900/70 text-slate-200 hover:opacity-90">💾 Ekspor Progres (.json)</button>
+      <button type="button" onclick="document.getElementById('input-impor-json').click()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-slate-900/70 text-slate-200 hover:opacity-90">📂 Impor Progres (.json)</button>
+      <input type="file" id="input-impor-json" accept=".json,application/json" style="display:none;" onchange="imporProgresBelajar(event)" />
+    </div>
     <p class="text-[11px] text-slate-400">© Ichii Senshin Nihongo Class · 一意専心日本語クラス</p>
   </footer>
 
@@ -4339,5 +4351,127 @@
       }
     })();
   </script>
+
+<script>
+  // === 1. Web Speech API TTS Bahasa Jepang (ja-JP) ===
+  let __isncJaVoice = null;
+  function __initIsncJaVoice() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices() || [];
+    __isncJaVoice =
+      voices.find(v => v.lang === 'ja-JP' && /Google/i.test(v.name)) ||
+      voices.find(v => v.lang === 'ja-JP' && /(Kyoko|Nanami|Haruka|O-Ren)/i.test(v.name)) ||
+      voices.find(v => v.lang === 'ja-JP' || (v.lang && v.lang.startsWith('ja')));
+  }
+  if ('speechSynthesis' in window) {
+    __initIsncJaVoice();
+    window.speechSynthesis.onvoiceschanged = __initIsncJaVoice;
+  }
+  window.ucapkanJepang = function(teks, kecepatan) {
+    if (!('speechSynthesis' in window)) {
+      alert('Maaf, browser Anda belum mendukung fitur suara otomatis (Text-to-Speech).');
+      return;
+    }
+    const clean = String(teks || '').replace(/[「」『』]/g, '').trim();
+    if (!clean) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'ja-JP';
+    u.rate = Math.min(1.5, Math.max(0.5, Number(kecepatan) || 1.0));
+    u.pitch = 1.0;
+    if (__isncJaVoice) u.voice = __isncJaVoice;
+    window.speechSynthesis.speak(u);
+  };
+  // Pintasan keyboard "R" untuk memutar ulang suara Flashcard
+  document.addEventListener('keydown', function(e) {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'r' || e.key === 'R') {
+      const el = document.getElementById('fc-kanji');
+      if (el && el.offsetParent !== null) {
+        window.ucapkanJepang(el.textContent, 1.0);
+      }
+    }
+  });
+
+  // === 2. Hardened Ekspor & Impor Progres Belajar (.json) ===
+  const __ISNC_BACKUP_PREFIXES = ['isnc_', 'ichii_', 'jlpt_', 'cbt_', 'fc_'];
+  const __ISNC_BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+  const __ISNC_MAX_BACKUP_BYTES = 2 * 1024 * 1024; // 2 MB
+
+  window.eksporProgresBelajar = function() {
+    try {
+      const dataTersimpan = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || __ISNC_BLOCKED_KEYS.has(key)) continue;
+        if (__ISNC_BACKUP_PREFIXES.some(p => key.startsWith(p))) {
+          dataTersimpan[key] = localStorage.getItem(key);
+        }
+      }
+      if (!Object.keys(dataTersimpan).length) {
+        alert('Belum ada data progres belajar yang tersimpan di perangkat ini.');
+        return;
+      }
+      const paket = {
+        platform: 'Ichii Senshin Nihongo Class',
+        versiBackup: '1.1',
+        tanggalEkspor: new Date().toISOString(),
+        data: dataTersimpan
+      };
+      const blob = new Blob([JSON.stringify(paket, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'progres-ichii-senshin-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      alert('Terjadi kesalahan saat mengekspor data progres.');
+    }
+  };
+
+  window.imporProgresBelajar = function(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (file.size > __ISNC_MAX_BACKUP_BYTES) {
+      alert('Ukuran file backup melebihi batas aman 2 MB.');
+      event.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(String(e.target.result || ''));
+        if (!parsed || parsed.platform !== 'Ichii Senshin Nihongo Class' || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) {
+          alert('Format file tidak valid. Pastikan memilih file backup dari Ichii Senshin Nihongo Class.');
+          return;
+        }
+        const tgl = String(parsed.tanggalEkspor || '').slice(0, 10) || '-';
+        if (!confirm('Ditemukan file backup tertanggal ' + tgl + '. Impor akan memperbarui progres belajar di perangkat ini. Lanjutkan?')) {
+          return;
+        }
+        let restored = 0;
+        Object.keys(parsed.data).forEach(key => {
+          if (__ISNC_BLOCKED_KEYS.has(key)) return;
+          if (!__ISNC_BACKUP_PREFIXES.some(p => key.startsWith(p))) return;
+          const val = parsed.data[key];
+          if (typeof val !== 'string') return;
+          localStorage.setItem(key, val);
+          restored++;
+        });
+        alert('Berhasil memulihkan ' + restored + ' item progres belajar. Halaman akan dimuat ulang.');
+        location.reload();
+      } catch (err) {
+        alert('File rusak atau bukan format JSON yang valid.');
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  };
+</script>
 </body>
 </html>
