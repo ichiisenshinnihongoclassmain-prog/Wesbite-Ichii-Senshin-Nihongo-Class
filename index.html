@@ -2075,7 +2075,13 @@
                 <div class="flip-face surface-soft border text-center" style="border-color: var(--border-card);">
                   <button id="mg-audio-btn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full surface-card border flex items-center justify-center hover:scale-105 transition" style="border-color: var(--border-card); color: var(--accent);" title="Putar audio kosakata" aria-label="Putar audio kosakata"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                   <div class="text-xs font-semibold text-muted-theme notranslate mb-3" translate="no" id="mg-fc-meta">Memuat...</div>
-                  <div class="font-jp text-4xl sm:text-5xl font-bold notranslate" translate="no" id="mg-fc-front">—</div>
+                  <div class="flex flex-col items-center gap-3">
+                    <div class="font-jp text-4xl sm:text-5xl font-bold notranslate" translate="no" lang="ja" id="mg-fc-front">—</div>
+                    <div class="flex items-center justify-center gap-2">
+                      <button type="button" id="mg-audio-front-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 1.0)" title="Dengarkan pelafalan (Normal)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🔊 Normal</button>
+                      <button type="button" id="mg-audio-front-slow-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 0.7)" title="Dengarkan pelafalan (Lambat)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🐢 Lambat</button>
+                    </div>
+                  </div>
                   <div class="text-[11px] text-muted-theme mt-6">Ketuk kotak untuk membalik Flashcard ↻</div>
                 </div>
                 <div class="flip-face flip-back mg-flip-back surface-soft border" style="border-color: var(--border-card);">
@@ -2587,7 +2593,13 @@
                 <div class="flip-face surface-soft border text-center" style="border-color: var(--border-card);">
                   <button id="mg-audio-btn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full surface-card border flex items-center justify-center hover:scale-105 transition" style="border-color: var(--border-card); color: var(--accent);" title="Putar audio kosakata" aria-label="Putar audio kosakata"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                   <div class="text-xs font-semibold text-muted-theme notranslate mb-3" translate="no" id="mg-fc-meta">Memuat...</div>
-                  <div class="font-jp text-4xl sm:text-5xl font-bold notranslate" translate="no" id="mg-fc-front">—</div>
+                  <div class="flex flex-col items-center gap-3">
+                    <div class="font-jp text-4xl sm:text-5xl font-bold notranslate" translate="no" lang="ja" id="mg-fc-front">—</div>
+                    <div class="flex items-center justify-center gap-2">
+                      <button type="button" id="mg-audio-front-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 1.0)" title="Dengarkan pelafalan (Normal)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🔊 Normal</button>
+                      <button type="button" id="mg-audio-front-slow-btn" onclick="event.stopPropagation(); ucapkanJepang(document.getElementById('mg-fc-front').textContent, 0.7)" title="Dengarkan pelafalan (Lambat)" class="px-3 py-1 rounded-full text-xs font-semibold surface-card border hover:opacity-90" style="border-color: var(--border-card);">🐢 Lambat</button>
+                    </div>
+                  </div>
                   <div class="text-[11px] text-muted-theme mt-6">Ketuk kotak untuk membalik Flashcard ↻</div>
                 </div>
                 <div class="flip-face flip-back mg-flip-back surface-soft border" style="border-color: var(--border-card);">
@@ -3876,9 +3888,38 @@
       async function loadInitialData() {
         loadSavedEmails();
         // Muat Flashcard 4.500+ kata secara paralel di background agar tidak memperlambat tampilan awal
+        (async function loadFlashcardsFromGithubFirst() {
+          const lvls = ['N5', 'N4', 'N3', 'N2', 'N1'];
+          const loaded = {};
+          let anyOk = false;
+          await Promise.all(lvls.map(async lv => {
+            try {
+              const resp = await fetch('data/flashcard_' + lv + '.json', { cache: 'no-store' });
+              if (!resp.ok) return;
+              const j = await resp.json();
+              const arr = Array.isArray(j) ? j : (Array.isArray(j.flashcards) ? j.flashcards : (Array.isArray(j.items) ? j.items : null));
+              if (arr && arr.length > 0) {
+                loaded[lv] = arr;
+                anyOk = true;
+              }
+            } catch (e) {}
+          }));
+          if (anyOk) {
+            window.__ISNC_GH_FC_LEVELS = Object.keys(loaded);
+            const merged = Object.assign({}, flashcardBank);
+            Object.keys(loaded).forEach(lv => { merged[lv] = loaded[lv]; });
+            flashcardBank = merged;
+            shuffleAllFlashcards();
+            currentFcIdx = 0;
+            renderFlashcard();
+          }
+        })();
         fetch(API_URL + '?action=getKanjiFlashcards').then(r => r.json()).then(resFc => {
           if (resFc && resFc.ok && resFc.flashcards) {
-            flashcardBank = resFc.flashcards;
+            const ghLvls = window.__ISNC_GH_FC_LEVELS || [];
+            const nextBank = Object.assign({}, resFc.flashcards);
+            ghLvls.forEach(lv => { if (flashcardBank[lv]) nextBank[lv] = flashcardBank[lv]; });
+            flashcardBank = nextBank;
             shuffleAllFlashcards();
             currentFcIdx = 0;
             renderFlashcard();
@@ -3910,7 +3951,7 @@
               applyHeroBgForTheme(document.documentElement.getAttribute('data-theme') || 'dark');
             }
           }
-          if (resFc && resFc.ok && resFc.flashcards) { flashcardBank = resFc.flashcards; shuffleAllFlashcards(); currentFcIdx = 0; renderFlashcard(); }
+          if (resFc && resFc.ok && resFc.flashcards) { const ghLvls = window.__ISNC_GH_FC_LEVELS || []; const nextBank = Object.assign({}, resFc.flashcards); ghLvls.forEach(lv => { if (flashcardBank[lv]) nextBank[lv] = flashcardBank[lv]; }); flashcardBank = nextBank; shuffleAllFlashcards(); currentFcIdx = 0; renderFlashcard(); }
           if (resLinks && resLinks.ok) {
             const bar = document.getElementById('home-sosmed-bar');
             if (bar && Array.isArray(resLinks.sosmed)) {
@@ -4332,7 +4373,7 @@
       // SAKLAR MAINTENANCE:
       // Ubah false -> true untuk menutup website sementara ke publik.
       // Tambahkan ?preview=1 di akhir URL agar KAMU tetap bisa lihat & tes tampilan asli.
-      const MAINTENANCE_MODE = true;
+      const MAINTENANCE_MODE = false;
       const isPreview = new URLSearchParams(window.location.search).get('preview') === '1';
 
       if (MAINTENANCE_MODE && !isPreview) {
