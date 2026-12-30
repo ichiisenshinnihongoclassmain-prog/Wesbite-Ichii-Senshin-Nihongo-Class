@@ -489,13 +489,15 @@
 
     #site-footer {
       width: 100%;
-      padding: 20px 16px 28px;
-      margin-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 24px 16px 32px;
+      margin-top: 28px;
+      border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
       text-align: center;
     }
     .device-bar {
@@ -505,14 +507,110 @@
       justify-content: center;
       align-items: center;
       gap: 4px;
-      padding: 5px 10px;
+      max-width: 100%;
+      padding: 5px 8px;
       border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
+      box-sizing: border-box;
     }
-    .dev-btn { padding: 5px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600; color: #cbd5e1; background: transparent; border: none; cursor: pointer; }
+    .dev-btn {
+      padding: 6px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
     .dev-btn.active { background: var(--accent); color: #ffffff; }
+    .isnc-backup-box {
+      width: 100%;
+      max-width: 560px;
+      box-sizing: border-box;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .light-mode .isnc-backup-box,
+    body.light .isnc-backup-box {
+      background: rgba(248, 250, 252, 0.96);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    .isnc-backup-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .light-mode .isnc-backup-title,
+    body.light .isnc-backup-title { color: #0f172a; }
+    .isnc-backup-desc {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #94a3b8;
+      margin: 0;
+      max-width: 480px;
+    }
+    .light-mode .isnc-backup-desc,
+    body.light .isnc-backup-desc { color: #475569; }
+    .isnc-backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .isnc-backup-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f1f5f9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 180px;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .isnc-backup-btn:hover { opacity: 0.94; border-color: var(--accent, #e11d48); }
+    .isnc-backup-btn small { font-size: 10px; font-weight: 500; color: #94a3b8; }
+    .light-mode .isnc-backup-btn,
+    body.light .isnc-backup-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.16);
+    }
+    .light-mode .isnc-backup-btn small,
+    body.light .isnc-backup-btn small { color: #475569; }
+    @media (max-width: 640px) {
+      #site-footer { padding: 20px 12px 28px; }
+      .device-bar { border-radius: 14px; padding: 6px; gap: 3px; width: 100%; }
+      .dev-btn { padding: 6px 9px; font-size: 11px; flex: 1 1 auto; text-align: center; }
+      .isnc-backup-box { padding: 12px; border-radius: 14px; }
+      .isnc-backup-actions { flex-direction: column; }
+      .isnc-backup-btn { width: 100%; min-width: 0; }
+    }
+    #device-shell.sim-mobile #site-footer { padding: 18px 10px 24px; }
+    #device-shell.sim-mobile .device-bar { border-radius: 14px; padding: 5px; width: 100%; }
+    #device-shell.sim-mobile .dev-btn { padding: 5px 8px; font-size: 10.5px; }
+    #device-shell.sim-mobile .isnc-backup-actions { flex-direction: column; }
+    #device-shell.sim-mobile .isnc-backup-btn { width: 100%; min-width: 0; }
 
 
     /* Mobile & Simulator Responsive Fixes */
@@ -1430,20 +1528,36 @@
   </main>
 
   <footer id="site-footer" class="no-print">
-  <!-- Device Preview Switcher -->
-  <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
-    <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
-    <button type="button" class="dev-btn active" data-device="full">Penuh</button>
-    <button type="button" class="dev-btn" data-device="mobile">HP</button>
-    <button type="button" class="dev-btn" data-device="tablet">Tab</button>
-    <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
-    <button type="button" class="dev-btn" data-device="tv">TV</button>
-  </div>
-    <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
-      <button type="button" onclick="eksporProgresBelajar()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-slate-900/70 text-slate-200 hover:opacity-90">💾 Ekspor Progres (.json)</button>
-      <button type="button" onclick="document.getElementById('input-impor-json').click()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-slate-900/70 text-slate-200 hover:opacity-90">📂 Impor Progres (.json)</button>
+    <!-- Device Preview Switcher -->
+    <div class="device-bar no-print" role="group" aria-label="Preview Ukuran Layar">
+      <span class="text-[11px] text-slate-300 pl-2 pr-1 hidden sm:inline">Layar:</span>
+      <button type="button" class="dev-btn active" data-device="full">Penuh</button>
+      <button type="button" class="dev-btn" data-device="mobile">HP</button>
+      <button type="button" class="dev-btn" data-device="tablet">Tab</button>
+      <button type="button" class="dev-btn" data-device="laptop">Laptop</button>
+      <button type="button" class="dev-btn" data-device="tv">TV</button>
+    </div>
+
+    <!-- Backup & Pindah Perangkat (Ekspor / Impor Progres .json) -->
+    <div class="isnc-backup-box" aria-label="Backup Progres Belajar">
+      <p class="isnc-backup-title">Backup Progres Belajar</p>
+      <p class="isnc-backup-desc">
+        Riwayat nilai Tryout CBT dan daftar kata <strong>Sudah Hafal</strong> tersimpan di browser perangkat ini saja.
+        Gunakan tombol di bawah untuk menyimpan cadangan atau memindahkannya ke HP/laptop lain.
+      </p>
+      <div class="isnc-backup-actions">
+        <button type="button" onclick="eksporProgresBelajar()" class="isnc-backup-btn">
+          <span>💾 Ekspor Progres (.json)</span>
+          <small>Simpan cadangan dari browser ini</small>
+        </button>
+        <button type="button" onclick="document.getElementById('input-impor-json').click()" class="isnc-backup-btn">
+          <span>📂 Impor Progres (.json)</span>
+          <small>Pulihkan atau pindah dari perangkat lain</small>
+        </button>
+      </div>
       <input type="file" id="input-impor-json" accept=".json,application/json" style="display:none;" onchange="imporProgresBelajar(event)" />
     </div>
+
     <p class="text-[11px] text-slate-400">© Ichii Senshin Nihongo Class · 一意専心日本語クラス</p>
   </footer>
 
