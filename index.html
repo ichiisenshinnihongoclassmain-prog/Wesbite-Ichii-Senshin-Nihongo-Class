@@ -1125,6 +1125,25 @@
       box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.38), 0 0 22px rgba(22, 163, 74, 0.22) !important;
     }
 
+  
+    /* Clickable stat level tiles */
+    #stats-kanji-box .surface-card,
+    #stats-memorized-box .surface-card,
+    #stats-bunpou-box .surface-card,
+    #stats-dokkai-box .surface-card,
+    #stats-choukai-box .surface-card {
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    #stats-kanji-box .surface-card:hover,
+    #stats-memorized-box .surface-card:hover,
+    #stats-bunpou-box .surface-card:hover,
+    #stats-dokkai-box .surface-card:hover,
+    #stats-choukai-box .surface-card:hover {
+      border-color: var(--accent) !important;
+      transform: translateY(-1px);
+    }
+
   </style>
 </head>
 <body>
@@ -1221,7 +1240,9 @@
       </div>
       <div class="nav-item-wrap">
         <button type="button" class="nav-pill" data-view="stats">Statistik PDF</button>
-      <button type="button" class="nav-pill" id="nav-faq-btn" onclick="window.openFaqView()">FAQ &amp; Saran</button>
+      </div>
+      <div class="nav-item-wrap">
+        <button type="button" class="nav-pill" id="nav-faq-btn" onclick="window.openFaqView()">FAQ &amp; Saran</button>
       </div>
     </nav>
   </header>
@@ -1253,6 +1274,7 @@
     <div class="nav-item-wrap"><a href="cbt.html" class="nav-pill">Tryout CBT</a></div>
     <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="artikel">Tentang Jepang</button></div>
     <div class="nav-item-wrap"><button type="button" class="nav-pill" data-view="stats">Statistik PDF</button></div>
+    <div class="nav-item-wrap"><button type="button" class="nav-pill" onclick="window.openFaqView()">FAQ &amp; Saran</button></div>
   </div>
 
 
@@ -1567,48 +1589,59 @@
           <button type="submit" class="px-5 py-3 rounded-xl btn-accent font-semibold text-sm">Cek Statistik</button>
         </form>
 
-        <div id="stats-memorized-box" class="mt-5 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold">Progres Hafalan Kosakata (N5 ~ N1)</div>
-              <div class="text-xs text-muted-theme">Otomatis tersimpan dari tombol Tandai Sudah Hafal di Flashcard &amp; Moji Goi</div>
-            </div>
-            <span id="stats-mem-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Kata</span>
-          </div>
-          <div id="stats-mem-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
-        </div>
-
-        <div id="stats-bunpou-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-sm font-bold">Progres Penguasaan Bunpou (N5 ~ N1)</div>
-              <div class="text-xs text-muted-theme">Otomatis tersimpan dari tombol Tandai Sudah Paham di menu Bunpou</div>
-            </div>
-            <span id="stats-bp-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Pola</span>
-          </div>
-          <div id="stats-bp-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
-        </div>
-
-        <div id="stats-kanji-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+        <div id="stats-kanji-box" data-jump-sec="Kanji" class="mt-5 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-bold">Progres Penguasaan Kanji (N5 ~ N1)</div>
-              <div class="text-xs text-muted-theme">Otomatis tersimpan dari latihan &amp; tanda hafal di menu Kanji</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari latihan &amp; tanda hafal di menu Kanji • Klik level untuk membuka</div>
             </div>
             <span id="stats-kj-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Kanji</span>
           </div>
           <div id="stats-kj-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
         </div>
 
-        <div id="stats-dokkai-box" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+        <div id="stats-memorized-box" data-jump-sec="Moji Goi" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Hafalan Kosakata / Moji Goi (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari tombol Tandai Sudah Hafal di Flashcard &amp; Moji Goi • Klik level untuk membuka</div>
+            </div>
+            <span id="stats-mem-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Kata</span>
+          </div>
+          <div id="stats-mem-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
+        <div id="stats-bunpou-box" data-jump-sec="Bunpou" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Penguasaan Bunpou (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari tombol Tandai Sudah Paham di menu Bunpou • Klik level untuk membuka</div>
+            </div>
+            <span id="stats-bp-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Pola</span>
+          </div>
+          <div id="stats-bp-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
+        <div id="stats-dokkai-box" data-jump-sec="Dokkai" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-bold">Progres Latihan Dokkai (N5 ~ N1)</div>
-              <div class="text-xs text-muted-theme">Otomatis tersimpan dari bacaan yang selesai dikerjakan di menu Dokkai</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari bacaan yang selesai dikerjakan di menu Dokkai • Klik level untuk membuka</div>
             </div>
             <span id="stats-dk-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Bacaan</span>
           </div>
           <div id="stats-dk-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
+        </div>
+
+        <div id="stats-choukai-box" data-jump-sec="Choukai" class="mt-4 p-4 rounded-2xl surface-soft border space-y-3" style="border-color: var(--border-card);">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold">Progres Latihan Choukai (N5 ~ N1)</div>
+              <div class="text-xs text-muted-theme">Otomatis tersimpan dari latihan menyimak di menu Choukai • Klik level untuk membuka</div>
+            </div>
+            <span id="stats-ck-total" class="px-3 py-1 rounded-full text-xs font-extrabold btn-accent">0 Soal</span>
+          </div>
+          <div id="stats-ck-bars" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs"></div>
         </div>
 
         <div id="stats-history" class="mt-5 space-y-2"></div>
@@ -2194,9 +2227,11 @@
           }
         });
 
+        document.getElementById('nav-faq-btn')?.classList.toggle('active', viewName === 'faq');
         const mm = document.getElementById('mobile-menu');
         if (mm) { mm.classList.add('hidden'); mm.classList.remove('flex'); }
-        updateLocationHash(viewName, lvl, sec);
+        try { localStorage.setItem('isnc_last_view_v1', JSON.stringify({ view: viewName, lvl: activeProgLvl || 'N5', sec: activeProgSec || 'ALL' })); } catch (e) {}
+        try { updateLocationHash(viewName, activeProgLvl || 'N5', activeProgSec || 'ALL'); } catch (e) {}
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -4787,6 +4822,10 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
       }
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
       document.getElementById('nav-faq-btn')?.classList.add('active');
+      const mm = document.getElementById('mobile-menu');
+      if (mm) { mm.classList.add('hidden'); mm.classList.remove('flex'); }
+      try { localStorage.setItem('isnc_last_view_v1', JSON.stringify({ view: 'faq', lvl: 'N5', sec: 'ALL' })); } catch (e) {}
+      try { history.replaceState(null, '', '#faq'); } catch (e) { location.hash = 'faq'; }
     };
 
     renderFaqAndSaran(DEFAULT_FAQ, DEFAULT_SARAN);
@@ -4822,6 +4861,93 @@ Artinya: ～際（に） sama seperti ～時（に）, tetapi lebih sopan/formal
         msgEl.textContent = 'Terima kasih! Saran berhasil dikirim dan akan ditinjau admin.';
       }).catch(() => {
         msgEl.textContent = 'Gagal mengirim saran. Coba lagi nanti.';
+      });
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    function restoreSavedTab() {
+      const h = (location.hash || '').replace(/^#/, '').trim();
+      if (h === 'faq' && typeof window.openFaqView === 'function') {
+        window.openFaqView();
+        return;
+      }
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('isnc_last_view_v1') || 'null'); } catch (e) {}
+      if (!saved && h) {
+        const parts = h.split('-');
+        const v = parts[0];
+        if (['home','program','flashcard','kanken','artikel','stats','faq'].includes(v)) {
+          saved = { view: v, lvl: parts[1] || 'N5', sec: parts[2] || 'ALL' };
+        }
+      }
+      if (!saved || !saved.view || saved.view === 'home') return;
+      if (saved.view === 'faq' && typeof window.openFaqView === 'function') {
+        window.openFaqView();
+        return;
+      }
+      // Trigger the matching nav button so switchView runs cleanly inside its closure
+      if (saved.view === 'program') {
+        const btn = document.querySelector(`.nav-sub-btn[data-lvl-pick="${saved.lvl}"][data-sec-pick="${saved.sec}"]`)
+          || document.querySelector(`.nav-pill[data-view="program"][data-lvl-pick="${saved.lvl}"]`)
+          || document.querySelector(`.nav-pill[data-view="program"]`);
+        if (btn) btn.click();
+      } else {
+        const btn = document.querySelector(`.nav-pill[data-view="${saved.view}"]`);
+        if (btn) btn.click();
+      }
+    }
+    window.addEventListener('DOMContentLoaded', () => setTimeout(restoreSavedTab, 60));
+  })();
+</script>
+
+
+<script>
+  (function() {
+    window.jumpToProgram = function(lvl, sec) {
+      const btn = document.querySelector(`.nav-sub-btn[data-lvl-pick="${lvl}"][data-sec-pick="${sec}"]`)
+        || document.querySelector(`.nav-pill[data-view="program"][data-lvl-pick="${lvl}"]`)
+        || document.querySelector(`.nav-pill[data-view="program"]`);
+      if (btn) btn.click();
+    };
+
+    // Render Choukai stats tiles (N5-N1) matching Kanji & Dokkai
+    function renderChoukaiTiles() {
+      const badge = document.getElementById('stats-ck-total');
+      const bars = document.getElementById('stats-ck-bars');
+      if (!badge || !bars) return;
+      const levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+      let doneArr = [];
+      try { doneArr = JSON.parse(localStorage.getItem('isnc_choukai_mastered_v1') || '[]'); } catch (e) {}
+      let grand = 0;
+      bars.innerHTML = levels.map(lv => {
+        const cnt = doneArr.filter(id => String(id).startsWith(lv + '-')).length;
+        grand += cnt;
+        return `
+          <div class="p-2.5 rounded-xl surface-card border text-center" style="border-color: var(--border-card);">
+            <div class="font-extrabold text-xs" style="color: var(--accent);">${lv}</div>
+            <div class="font-bold text-sm mt-0.5">${cnt > 0 ? cnt : '<span style="font-size:10.5px; color:var(--text-muted); font-weight:600;">Coming Soon</span>'}</div>
+            <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden" style="background: rgba(255,255,255,0.08);">
+              <div class="h-full rounded-full" style="width:${cnt > 0 ? 100 : 0}%; background: var(--accent);"></div>
+            </div>
+          </div>`;
+      }).join('');
+      badge.textContent = grand + ' Soal';
+    }
+    renderChoukaiTiles();
+
+    // Event delegation: clicking any N5–N1 card inside any of the 5 stat boxes jumps straight there
+    document.querySelectorAll('[data-jump-sec]').forEach(box => {
+      const sec = box.getAttribute('data-jump-sec');
+      box.addEventListener('click', (e) => {
+        const card = e.target.closest('.surface-card');
+        if (!card || !box.contains(card)) return;
+        const txt = (card.textContent || '').trim();
+        const m = txt.match(/\b(N[1-5])\b/);
+        if (m) window.jumpToProgram(m[1], sec);
       });
     });
   })();
