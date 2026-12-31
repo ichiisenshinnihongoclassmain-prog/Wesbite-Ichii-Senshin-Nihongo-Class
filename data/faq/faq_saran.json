@@ -1,0 +1,47 @@
+{
+  "updatedAt": "2026-12-31T03:53:58.055Z",
+  "faq": [
+    {
+      "no": 1,
+      "pertanyaan": "Kenapa progres hafalan & nilai saya hilang saat ganti HP/browser?",
+      "jawaban": "Semua progres tersimpan lokal di browser perangkat kamu. Sebelum ganti perangkat, klik tombol Ekspor Progres (.json) di bagian footer lalu klik Impor Progres (.json) di perangkat baru.",
+      "kategori": "Progres & Data"
+    },
+    {
+      "no": 2,
+      "pertanyaan": "Kenapa beberapa level atau materi masih bertuliskan Coming Soon?",
+      "jawaban": "Materi JLPT N5–N1 diisi bertahap agar kualitas penjelasan Yasashii Nihongo, furigana, dan latihan tetap rapi. Cek berkala atau kirim request level/materi di kotak Saran.",
+      "kategori": "Materi"
+    },
+    {
+      "no": 3,
+      "pertanyaan": "Bagaimana cara mematikan furigana di halaman Bunpou?",
+      "jawaban": "Di bagian atas daftar Bunpou, klik tombol 'あ Furigana: ON' untuk menyembunyikan furigana sementara saat kamu ingin latihan membaca kanji langsung.",
+      "kategori": "Bunpou"
+    },
+    {
+      "no": 4,
+      "pertanyaan": "Bagaimana cara kerja sistem FSRS pada Flashcard?",
+      "jawaban": "Flashcard memakai preset FSRS (35 kartu baru/hari, target retensi 95%, steps 10m/35m/4h, timer 15 detik, dan audio manual). Tekan Tandai Sudah Hafal agar sudut kartu berubah hijau dan progres tercatat di Statistik.",
+      "kategori": "Flashcard"
+    },
+    {
+      "no": 5,
+      "pertanyaan": "Kenapa audio Choukai di CBT tidak bisa di-skip atau diulang?",
+      "jawaban": "Audio Choukai sengaja dikunci satu kali putar tanpa seekbar agar pengalaman try out sesuai dengan aturan ujian JLPT resmi.",
+      "kategori": "CBT"
+    }
+  ],
+  "saran": [
+    {
+      "no": 1,
+      "tanggal": "2026-12-31",
+      "nama": "Contoh Siswa",
+      "kategori": "Request Materi",
+      "level": "N2",
+      "pesan": "Boleh tambahkan pola Bunpou ～にあたって di N2 ya!",
+      "balasan_admin": "Terima kasih masukannya! Akan kami masukkan di batch Bunpou N2 berikutnya.",
+      "status": "Proses"
+    }
+  ]
+}
